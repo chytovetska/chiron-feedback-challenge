@@ -1,0 +1,7 @@
+{
+  "ChironTest1-A04": {"teacher_stance": "requests_changes", "items": [
+    {"request": "[mock] fair change", "decision": "revise"},
+    {"request": "remove the student's own runs", "decision": "refuse"},
+    {"request": "label-only item that the system missed", "decision": "clarify"}]},
+  "ChironTest1-A02": {"teacher_stance": "decline", "items": []}
+}

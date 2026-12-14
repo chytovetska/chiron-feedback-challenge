@@ -1,0 +1,2 @@
+You match two lists of requests extracted from the same teacher feedback: <label> (human reference) and <predicted> (system output). Two items match if they ask for the same change, even if worded differently or in another language. Each item can be used at most once. Leave unmatched what has no counterpart. Do not judge decisions.
+Return pairs of {label_n, pred_n} (1-based positions in each list).

@@ -1,0 +1,113 @@
+"""Eval: compare results/{extractor,direct,baseline}/ with labels.json.
+
+labels.json: {id: {teacher_stance, items: [{request, decision}]}}
+Item matching: --match llm (matcher agent, light model; default) or fuzzy (text similarity).
+Matching is saved to eval/matching/<mode>/<id>.json.
+Outputs: eval/eval_summary.csv (per mode) and eval/errors.md (per mode, per case).
+"""
+import argparse
+import csv
+import json
+from difflib import SequenceMatcher
+
+from src.agents.common import load_prompt
+from src.llm import call_llm
+from src.schemas import MatchOut
+from src.store import out_root, results_dir
+
+MODES = ["extractor", "direct", "baseline"]
+
+
+def match_llm(label: list[dict], pred: list[dict]) -> list[tuple[int, int]]:
+    if not label or not pred:
+        return []
+    fmt = lambda xs: "\n".join(f"{i}. {x['request']}" for i, x in enumerate(xs, 1))  # noqa: E731
+    user = f"<label>\n{fmt(label)}\n</label>\n\n<predicted>\n{fmt(pred)}\n</predicted>"
+
+    def check(o: MatchOut) -> str | None:
+        ls, ps = [p.label_n for p in o.pairs], [p.pred_n for p in o.pairs]
+        if any(not 1 <= n <= len(label) for n in ls) or any(not 1 <= n <= len(pred) for n in ps):
+            return f"indices out of range (label 1..{len(label)}, predicted 1..{len(pred)})"
+        if len(set(ls)) != len(ls) or len(set(ps)) != len(ps):
+            return "an item is used more than once"
+        return None
+
+    return [(p.label_n - 1, p.pred_n - 1) for p in call_llm("matcher", load_prompt("matcher"), user, MatchOut, check).pairs]
+
+
+def match_fuzzy(label: list[dict], pred: list[dict], threshold: float = 0.3) -> list[tuple[int, int]]:
+    cand = sorted(((SequenceMatcher(None, l["request"].lower(), p["request"].lower()).ratio(), i, j)
+                   for i, l in enumerate(label) for j, p in enumerate(pred)), reverse=True)
+    used_l, used_p, pairs = set(), set(), []
+    for s, i, j in cand:
+        if s >= threshold and i not in used_l and j not in used_p:
+            used_l.add(i), used_p.add(j), pairs.append((i, j))
+    return pairs
+
+
+def evaluate(labels: dict, how: str) -> None:
+    edir = out_root() / "eval"
+    rows, md = [], ["# Eval errors\n"]
+    for mode in MODES:
+        rdir = results_dir(mode)
+        if not rdir.exists():
+            continue
+        st_ok = n_cases = matched = dec_ok = missed = extra = no_result = 0
+        md.append(f"## {mode}\n")
+        for cid, lab in labels.items():
+            rp = rdir / f"{cid}.json"
+            if not rp.exists():
+                no_result += 1
+                md.append(f"### {cid}\n- no result\n")
+                continue
+            res = json.loads(rp.read_text(encoding="utf-8"))
+            n_cases += 1
+            errs = []
+            if res["teacher_stance"] == lab["teacher_stance"]:
+                st_ok += 1
+            else:
+                errs.append(f"- stance: label `{lab['teacher_stance']}` vs predicted `{res['teacher_stance']}`")
+            L, P = lab.get("items", []), res.get("items", [])
+            mp = edir / "matching" / mode / f"{cid}.json"
+            if mp.exists():
+                pairs = [tuple(x) for x in json.loads(mp.read_text(encoding="utf-8"))]
+            else:
+                pairs = match_llm(L, P) if how == "llm" else match_fuzzy(L, P)
+                mp.parent.mkdir(parents=True, exist_ok=True)
+                mp.write_text(json.dumps(pairs), encoding="utf-8")
+            for i, j in pairs:
+                matched += 1
+                if L[i]["decision"] == P[j]["decision"]:
+                    dec_ok += 1
+                else:
+                    errs.append(f"- decision: label `{L[i]['decision']}` vs predicted `{P[j]['decision']}` — "
+                                f"{L[i]['request']}  \n  model reason: {P[j].get('reason', '')}")
+            mi = [L[i] for i in range(len(L)) if i not in {a for a, _ in pairs}]
+            ex = [P[j] for j in range(len(P)) if j not in {b for _, b in pairs}]
+            missed += len(mi)
+            extra += len(ex)
+            errs += [f"- missed: {x['request']} (label `{x['decision']}`)" for x in mi]
+            errs += [f"- extra: {x['request']} (predicted `{x['decision']}`)" for x in ex]
+            if errs:
+                md.append(f"### {cid}\n" + "\n".join(errs) + "\n")
+        rows.append({
+            "mode": mode, "cases": n_cases, "no_result": no_result,
+            "stance_acc": round(st_ok / n_cases, 3) if n_cases else "",
+            "decision_acc": round(dec_ok / matched, 3) if matched else "",
+            "matched": matched, "missed_items": missed, "extra_items": extra,
+        })
+    edir.mkdir(parents=True, exist_ok=True)
+    with open(edir / "eval_summary.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=list(rows[0]) if rows else ["mode"])
+        w.writeheader()
+        w.writerows(rows)
+    (edir / "errors.md").write_text("\n".join(md), encoding="utf-8")
+    print(f"wrote {edir / 'eval_summary.csv'} and {edir / 'errors.md'}")
+
+
+if __name__ == "__main__":
+    p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    p.add_argument("--labels", default="labels.json")
+    p.add_argument("--match", choices=["llm", "fuzzy"], default="llm")
+    a = p.parse_args()
+    evaluate(json.loads(open(a.labels, encoding="utf-8").read()), a.match)
