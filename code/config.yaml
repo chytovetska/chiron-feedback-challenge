@@ -1,0 +1,31 @@
+provider: gemini           # anthropic | openai | gemini | mock (fixtures/, no API); env LLM_PROVIDER overrides
+mode: extractor            # extractor | direct
+temperature: 0
+timeout: 120              # seconds per LLM request
+num_retries: 3            # retries on 429/5xx/timeout (backoff 5s, 15s, 45s)
+
+models:                    # provider -> tier -> LiteLLM model id
+  anthropic:
+    light: anthropic/claude-haiku-5-5
+    strong: anthropic/claude-sonnet-5-5
+  openai:                  # IDs to verify before running
+    light: openai/gpt-6-luna
+    strong: openai/gpt-6.3-astra
+  gemini:
+    light: gemini/gemini-3.8-flash
+    strong: gemini/gemini-3.8-flash      # temp: gemini-4-hydrogen overloaded (503); restore later
+  mock:                    # answers from fixtures/<agent>[.<Schema>].json
+    light: mock
+    strong: mock
+
+jury: on                   # on | off (extra agent, block 10)
+
+agents:                    # agent -> tier
+  router: light
+  extractor: light
+  pillar: light            # cached per task
+  referee: strong
+  jury: strong
+  writer: light            # switch to strong if eval shows weak texts
+  baseline: strong         # single-call baseline
+  matcher: light           # eval: matches label items to predicted items
