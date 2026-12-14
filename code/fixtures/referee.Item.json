@@ -1,0 +1,3 @@
+{"n": 1, "request": "[mock] change", "sections": ["{{key:section}}"], "principles": ["agreed_check"],
+ "decision": "revise", "reason": "[mock] keeps the held-out check.",
+ "evidence": {"teacher_quote": "{{q:feedback}}", "proposal_quote": "{{q:section}}"}}

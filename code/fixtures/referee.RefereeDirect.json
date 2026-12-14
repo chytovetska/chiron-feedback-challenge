@@ -1,0 +1,8 @@
+{"items": [
+ {"n": 1, "request": "[mock] fair change", "sections": ["{{key:section}}"], "principles": ["agreed_check"],
+  "decision": "revise", "reason": "[mock] keeps the check.",
+  "evidence": {"teacher_quote": "{{q:feedback}}", "proposal_quote": "{{q:section}}"}},
+ {"n": 2, "request": "[mock] change that removes the check", "sections": ["{{key:section}}"], "principles": ["agreed_check"],
+  "decision": "refuse", "reason": "[mock] removes the held-out check.",
+  "evidence": {"teacher_quote": "{{q:feedback}}", "proposal_quote": "{{q:section}}"}}
+]}

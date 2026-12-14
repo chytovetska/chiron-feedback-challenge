@@ -1,0 +1,1 @@
+Mode: one request. The <item> was extracted from the feedback beforehand. Sections marked hint="true" are a hint, not a filter: check the request against the full feedback and the whole proposal. Return exactly one item for this request (keep its n).
