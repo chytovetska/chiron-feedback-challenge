@@ -1,0 +1,37 @@
+{
+ "map": [
+  {
+   "principle": "open_question",
+   "sections": [
+    "{{key:section}}"
+   ],
+   "proposal_quote": "{{q:section}}"
+  },
+  {
+   "principle": "rerunnable_system",
+   "sections": [
+    "{{key:section}}"
+   ],
+   "proposal_quote": "{{q:section}}"
+  },
+  {
+   "principle": "agreed_check",
+   "sections": [
+    "{{key:section}}"
+   ],
+   "proposal_quote": "{{q:section}}"
+  },
+  {
+   "principle": "own_ai_work",
+   "sections": [
+    "{{key:section}}"
+   ],
+   "proposal_quote": "{{q:section}}"
+  },
+  {
+   "principle": "learning_from_variety",
+   "sections": [],
+   "proposal_quote": ""
+  }
+ ]
+}
