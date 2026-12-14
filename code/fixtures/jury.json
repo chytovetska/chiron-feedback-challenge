@@ -1,0 +1,4 @@
+{"notes": [
+ {"section": "{{key:section}}", "principle": "agreed_check", "issue": "[mock] duplicate of a referee item", "proposal_quote": "{{q:section}}"},
+ {"section": "rails", "principle": "own_ai_work", "issue": "[mock] independent note", "proposal_quote": "{{q:section}}"}
+]}
