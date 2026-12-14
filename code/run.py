@@ -1,0 +1,71 @@
+"""CLI: process one (task, feedback) pair or all 25 cases.
+
+  python run.py --task path/task.md --feedback path/feedback.txt [--id CASE] [--mode extractor|direct]
+  python run.py --all [--mode extractor|direct]
+
+Without --id the feedback file is treated as being about this one task (the Router does not cut it).
+Results: results/<mode>/<id>.json + summary.csv; steps: runs/<mode>/<id>/<step>.json.
+"""
+import argparse
+import traceback
+from pathlib import Path
+
+from src.llm import load_config
+from src.pipeline import process
+from src.store import REPO_DIR, load_case, load_index, step_path, write_summary
+
+
+def resolve(p: str) -> Path:
+    path = Path(p)
+    return path if path.exists() else REPO_DIR / p  # allow paths relative to the repo root
+
+
+def parse_args() -> argparse.Namespace:
+    p = argparse.ArgumentParser(description="Chiron feedback processor")
+    p.add_argument("--task", help="path to task (proposal) .md")
+    p.add_argument("--feedback", help="path to teacher feedback .txt")
+    p.add_argument("--id", help="case id; with --task/--feedback lets the Router cut a shared letter")
+    p.add_argument("--mode", choices=["extractor", "direct"], help="overrides config.yaml mode")
+    p.add_argument("--all", action="store_true", help="run all cases from cases/index.json")
+    args = p.parse_args()
+    if not args.all and not (args.task and args.feedback):
+        p.error("either --all or both --task and --feedback are required")
+    return args
+
+
+def show(r) -> None:
+    print(f"\n== {r.id}: {r.teacher_stance}, {len(r.items)} items "
+          f"({', '.join(f'#{i.n} {i.decision}' for i in r.items) or '-'})")
+    if r.to_chiron:
+        print(f"-> Chiron:\n{r.to_chiron}")
+    print(f"-> Teacher: {r.to_teacher}")
+
+
+def main() -> None:
+    args = parse_args()
+    mode = args.mode or load_config()["mode"]
+    if args.all:
+        failed = []
+        for c in load_index():
+            cid = c["id"]
+            try:
+                case = load_case(cid)
+                r = process(cid, case["task"], case["feedback"], mode, cut=True)
+                print(f"{cid}: {r.teacher_stance}, {len(r.items)} items")
+            except Exception as e:  # one case must not stop --all
+                failed.append(cid)
+                err = step_path(mode, cid, "error").with_suffix(".txt")
+                err.parent.mkdir(parents=True, exist_ok=True)
+                err.write_text(traceback.format_exc(), encoding="utf-8")
+                print(f"{cid}: FAILED {type(e).__name__}: {str(e)[:150]}")
+        print(f"\nsummary: {write_summary(mode)}; failed: {failed or 'none'}")
+    else:
+        task_p, fb_p = resolve(args.task), resolve(args.feedback)
+        cid = args.id or f"new-{task_p.parent.name}-{task_p.stem}"
+        r = process(cid, task_p.read_text(encoding="utf-8"), fb_p.read_text(encoding="utf-8"), mode, cut=bool(args.id))
+        write_summary(mode)
+        show(r)
+
+
+if __name__ == "__main__":
+    main()

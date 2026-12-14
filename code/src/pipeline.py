@@ -1,0 +1,53 @@
+"""Pipeline (architecture_v4.md, section 1):
+struct -> router -> approve/decline/unclear -> writer
+                  -> requests_changes -> [extractor] -> referee -> writer
+pillar and jury start in parallel with the router. Every step: runs/<mode>/<id>/<step>.json
+(existing step files are reused, so a failed run resumes where it stopped)."""
+from concurrent.futures import ThreadPoolExecutor
+
+from src.agents.extractor import run_extractor
+from src.agents.jury import run_jury
+from src.agents.pillar import run_pillar
+from src.agents.referee import referee_direct, referee_item
+from src.agents.router import run_router
+from src.agents.writer import run_writer
+from src.dedup import dedup
+from src.llm import load_config
+from src.schemas import ExtractorOut, Item, JuryOut, OrgFeedback, PillarMap, RefereeDirect, WriterOut, set_addressees
+from src.sections import split_task
+from src.store import cached_step, save_result, save_step
+
+
+def process(case_id: str, task_md: str, feedback_raw: str, mode: str, cut: bool) -> OrgFeedback:
+    step = lambda name, fn, schema=None: cached_step(mode, case_id, name, fn, schema)  # noqa: E731
+    struct = split_task(task_md)
+    save_step(mode, case_id, "struct", struct)
+    jury_on = str(load_config().get("jury", "on")).lower() in ("on", "true")
+
+    with ThreadPoolExecutor(max_workers=3) as pool:
+        f_pillar = pool.submit(step, "pillar", lambda: run_pillar(task_md, struct, case_id if cut else None), PillarMap)
+        f_jury = pool.submit(step, "jury", lambda: run_jury(task_md, struct), JuryOut) if jury_on else None
+        org = step("router", lambda: run_router(feedback_raw, struct, case_id, cut), OrgFeedback)
+
+        items: list[Item] = []
+        if org.teacher_stance == "requests_changes":
+            pillar = f_pillar.result()
+            if mode == "extractor":
+                ext = step("extractor", lambda: run_extractor(org.feedback, struct), ExtractorOut)
+                for it in ext.items:
+                    items.append(step(f"referee_{it.n}",
+                                      lambda it=it: referee_item(it, org.feedback, struct, pillar, task_md), Item))
+            else:
+                items = step("referee",
+                             lambda: RefereeDirect(items=referee_direct(org.feedback, struct, pillar, task_md)),
+                             RefereeDirect).items
+            set_addressees(items)
+            save_step(mode, case_id, "referee_all", RefereeDirect(items=items))
+        jury = f_jury.result().notes if f_jury else []
+
+    org.items = items
+    org.jury_notes = dedup(jury, items)
+    w = step("writer", lambda: run_writer(org, items, org.jury_notes), WriterOut)
+    org.to_chiron, org.to_teacher = w.to_chiron, w.to_teacher
+    save_result(mode, org)
+    return org
