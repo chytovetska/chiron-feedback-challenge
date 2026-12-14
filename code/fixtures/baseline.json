@@ -1,0 +1,4 @@
+{"id": "", "teacher_stance": "requests_changes",
+ "items": [{"n": 1, "request": "[mock] change", "sections": ["question"], "principles": ["agreed_check"], "decision": "revise",
+            "reason": "[mock] keeps the check.", "evidence": {"teacher_quote": "{{q:feedback}}", "proposal_quote": ""}}],
+ "to_chiron": "- [mock] change", "to_teacher": "[mock] Правку прийнято.", "jury_notes": []}
