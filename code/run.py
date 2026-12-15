@@ -29,6 +29,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--all", action="store_true", help="run all cases from cases/index.json")
     p.add_argument("--out", help="folder name for runs/ and results/ (default: the mode), e.g. direct_sonnet_ref")
     p.add_argument("--config", help="config file in code/ (default config.yaml), e.g. config_sonnet_ref.yaml")
+    p.add_argument("--jury", action="store_true", help="turn on the jury agent (off by default, see eval/jury.md)")
     p.add_argument("--fresh", default="", help="comma-separated steps to recompute despite the cache, e.g. router,referee,writer")
     args = p.parse_args()
     if not args.all and not (args.task and args.feedback):
@@ -46,6 +47,9 @@ def show(r) -> None:
 
 def main() -> None:
     args = parse_args()
+    if args.jury:
+        import os
+        os.environ["JURY"] = "on"
     if args.config:
         import os
         os.environ["CHIRON_CONFIG"] = args.config

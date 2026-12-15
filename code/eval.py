@@ -20,7 +20,7 @@ from src.llm import call_llm
 from src.schemas import MatchOut
 from src.store import out_root, results_dir
 
-MODES = ["extractor", "direct", "direct_sonnet_ref", "baseline"]
+MODES = ["extractor", "direct", "direct_sonnet_ref", "baseline", "baseline_sonnet"]
 
 
 def match_llm(label: list[dict], pred: list[dict]) -> list[tuple[int, int]]:

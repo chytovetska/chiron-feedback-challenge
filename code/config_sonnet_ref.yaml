@@ -33,5 +33,5 @@ agents:                    # agent -> tier
   referee: strong          # Sonnet in this config
   jury: strong             # Sonnet in this config
   writer: light            # switch to strong if eval shows weak texts
-  baseline: light          # not used in this config run
+  baseline: strong         # Sonnet: baseline.py --config config_sonnet_ref.yaml --out baseline_sonnet
   matcher: light           # eval: matches label items to predicted items

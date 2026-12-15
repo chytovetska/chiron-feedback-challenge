@@ -26,6 +26,7 @@ def load_config() -> dict:
     # env overrides, e.g. LLM_PROVIDER=mock python run.py ...
     cfg["provider"] = os.getenv("LLM_PROVIDER", cfg["provider"])
     cfg["mode"] = os.getenv("PIPELINE_MODE", cfg["mode"])
+    cfg["jury"] = os.getenv("JURY", str(cfg.get("jury", "off")))
     return cfg
 
 
@@ -82,13 +83,15 @@ def _completion(model: str, messages: list[dict], cfg: dict, max_tokens: int | N
             time.sleep(wait)
 
 
-def _log_usage(agent: str, model: str, resp) -> None:
+def _log_usage(agent: str, model: str, resp, seconds: float | None = None) -> None:
     """Append token usage of one call to usage.jsonl (see scripts/usage.py for totals)."""
     u = getattr(resp, "usage", None)
     if u is None:
         return
     rec = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "agent": agent, "model": model,
            "input_tokens": getattr(u, "prompt_tokens", 0), "output_tokens": getattr(u, "completion_tokens", 0)}
+    if seconds is not None:
+        rec["seconds"] = round(seconds, 1)
     with _USAGE_LOCK, open(ROOT / "usage.jsonl", "a", encoding="utf-8") as f:
         f.write(json.dumps(rec) + "\n")
 
@@ -155,8 +158,9 @@ def call_llm(
         if cfg["provider"] == "mock":
             raw = _mock_reply(agent, user, schema)
         else:
+            t0 = time.monotonic()
             resp = _completion(model_for(agent), messages, cfg, (cfg.get("max_tokens") or {}).get(agent))
-            _log_usage(agent, model_for(agent), resp)
+            _log_usage(agent, model_for(agent), resp, time.monotonic() - t0)
             raw = resp.choices[0].message.content or ""
         try:
             obj = schema.model_validate_json(_extract_json(raw))

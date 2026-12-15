@@ -19,3 +19,4 @@
 | A13 | Поле request англійською | Правило мови в промпті (частково: T4-A06) |
 | A14 | Порожній фідбек → падіння Router (T6-A05) | Код: requests_changes + clarify без LLM |
 | A15 | Кирилична «А» в ID спільного листа | Нормалізація ID кодом |
+| A17 | Jury (independent principle check) — dropped. Haiku: precision 0.22, recall 0.40; Sonnet: 0/2. Cause: jury sees task + principles but not teacher feedback, while all pipeline errors are about reading teacher intent. Adds cost (~50% of Sonnet run) and noise, no signal. | `jury: off` у config.yaml; код лишився, вмикається `run.py --jury`; деталі в `eval/jury.md` |

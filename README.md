@@ -24,22 +24,23 @@ flowchart LR
   E -- no --> S[split proposal into 16 sections]:::code
   S --> R[Router: cut this task's part of a shared letter, teacher stance]:::ai
   S --> P[Pillar: where each principle lives in the proposal]:::ai
-  S --> J[Jury: independent principle check, no feedback]:::ai
+  S -.-> J[Jury: disabled]:::off
   L[find task label, e.g. Cyrillic А02]:::code --> R
   R -- requests_changes --> F[Referee: items revise / refuse / clarify]:::ai
   P --> F
   R -- approve / decline --> W
   F --> Q[checks: quotes verbatim, length, principle keys, addressee]:::code
-  J --> D[dedup jury vs items]:::code
+  J -.-> D[dedup jury vs items]:::off
   Q --> W[Writer: to_chiron, to_teacher]:::ai
-  D --> W
+  D -.-> W
   W --> WC[checks: ≤3 sentences, ≤5 bullets, no Chiron text without revise]:::code
   WC --> OUT[/results/&lt;mode&gt;/&lt;id&gt;.json/]
   classDef ai fill:#e8f0ff,stroke:#4a6fd0
   classDef code fill:#eef7ea,stroke:#4c9a3c
+  classDef off fill:#f4f4f4,stroke:#999,stroke-dasharray:4 3,color:#888
 ```
 
-Blue boxes are LLM calls and green boxes are code. When a code check fails, the model gets one retry with the error text; if that also fails, the case fails visibly instead of returning unchecked output.
+Blue boxes are LLM calls, green boxes are code, and dashed grey boxes are disabled by default. When a code check fails, the model gets one retry with the error text; if that also fails, the case fails visibly instead of returning unchecked output.
 
 ## Quickstart
 
@@ -65,7 +66,7 @@ Example (`ChironTest2-A07`: "I'm not happy with stage 2, I'll write details tomo
 -> Teacher: Поки не можу прийняти зміни до другого етапу, бо з відгуку не видно, що саме треба змінити. Уточніть, будь ласка, що саме змінити в другому етапі: дедлайн, обсяг робіт чи вимоги ...
 ```
 
-The full result goes to `results/<mode>/<id>.json`: stance, items with decision, reason, principles, sections and quotes, plus `to_chiron`, `to_teacher` and jury notes. Every step is also saved to `runs/<mode>/<id>/<step>.json` and reused as a cache; `--fresh router,referee,...` recomputes the listed steps. Tests run without API calls: `python -m unittest discover tests`.
+The full result goes to `results/<mode>/<id>.json`: stance, items with decision, reason, principles, sections and quotes, plus `to_chiron` and `to_teacher` (and jury notes when the jury is on). Every step is also saved to `runs/<mode>/<id>/<step>.json` and reused as a cache; `--fresh router,referee,...` recomputes the listed steps. Tests run without API calls: `python -m unittest discover tests`.
 
 ## Config
 
@@ -73,7 +74,7 @@ The full result goes to `results/<mode>/<id>.json`: stance, items with decision,
 - `provider`: anthropic, gemini, openai via LiteLLM, or mock.
 - `models.light` / `models.strong` and a model tier per agent.
 - `mode`: `direct` (main) or `extractor` (old, kept for comparison).
-- `jury`: on or off.
+- `jury`: off by default (see [Jury](#jury)); `run.py --jury` turns it on.
 - `max_tokens` per agent.
 
 `baseline.py` is a single-prompt baseline: one LLM call per case. `CHIRON_CONFIG=<file>` or `--config <file>` picks another config, for example `config_sonnet_ref.yaml`, and `--out <name>` writes to a separate results folder.
@@ -115,14 +116,20 @@ Both direct runs make the same 2 decision errors: T5-A04 and T5-A06, where the l
 
 ## Jury
 
-The Jury reads only the proposal, never the feedback, and reports explicit principle violations. Its notes are passed to the Writer, minus the notes that a Referee item already covers. The notes are optional context and never decide anything. `code/eval/jury.md` checks whether a jury flag predicts the cases where eval found an error:
+Disabled by default, see `code/eval/jury.md`.
+
+**What it did.** The Jury read only the proposal and the principles, never the feedback, and reported explicit principle violations. Its notes went to the Writer as optional context, minus the notes a Referee item already covered. They never decided anything.
+
+**Why it is off.** `code/eval/jury.md` checks whether a jury flag predicts the cases where eval found an error:
 
 | run | jury notes | cases flagged | eval error cases | precision | recall |
 |---|---|---|---|---|---|
 | direct, Haiku jury | 12 | 9 / 25 | 5 | 2/9 = 0.22 | 2/5 = 0.40 |
 | direct, Sonnet jury | 2 | 2 / 25 | 2 | 0/2 = 0.00 | 0/2 = 0.00 |
 
-The jury does not predict pipeline errors. That is expected: the errors are about reading the teacher's intent (revise vs clarify), which the jury never sees. The Sonnet jury is much stricter (2 notes against 12). The jury is useful as a second, independent look at the proposal, not as a confidence signal.
+The jury gave no signal: every pipeline error is about reading the teacher's intent (revise vs clarify), which the jury never sees. It also cost about half of the Sonnet run ($0.46 of $0.96) and added noise to the Writer's input. The code stays; `run.py --jury` turns it on.
+
+**What it would need to come back.** The jury would have to see the teacher's feedback and check the Referee's decisions against it, not the proposal alone. That makes it a second referee, and it would have to be evaluated against the labels again.
 
 ## What the agent refuses
 
@@ -171,5 +178,4 @@ code/
   tests/                            unittest, no API calls
 dev_log.md                          engineering log + process errors (spotted by human / by AI)
 ai_logs/                            exports of the AI conversations used during development
-architecture_v4.md, roadmap.md      design notes
 ```

@@ -22,7 +22,7 @@ max_tokens:                # per-agent output cap INCLUDING thinking tokens; abo
   writer: 1500
   referee: 3500
 
-jury: on                   # on | off (extra agent, block 10)
+jury: off                  # on | off; dropped 2026-12-15 (see eval/jury.md), enable with run.py --jury
 
 agents:                    # agent -> tier
   router: light
