@@ -1,0 +1,14 @@
+{
+ "label": [
+  "Додати в приклад вхідних даних таблицю прив’язки «область → вузол» і список незіставлених рядків, видимі до запуску AMPL"
+ ],
+ "pred": [
+  "Before the AMPL run, show which Derzhstat oblast row was matched to which node in the coordinates file, and which rows or nodes were left without a match. Add this to the example input data."
+ ],
+ "pairs": [
+  [
+   0,
+   0
+  ]
+ ]
+}

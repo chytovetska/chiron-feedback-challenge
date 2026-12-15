@@ -1,0 +1,28 @@
+{
+  "id": "ChironTest5-A06",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Fit the defence into a single class session for the whole group, keeping the live certification of a new map, as an alternative to the assistant's idea of sending the examples in advance and only reviewing ready certificates.",
+      "sections": [
+        "The check",
+        "The outcome and its test"
+      ],
+      "principles": [
+        "agreed_check",
+        "own_ai_work"
+      ],
+      "decision": "clarify",
+      "addressee": "teacher",
+      "reason": "What can be trimmed from the defence to fit one session depends on the group size and the minutes available per student, which the proposal does not state.",
+      "evidence": {
+        "teacher_quote": "Із захистом поки не домовились. Маю одну пару на всіх.",
+        "proposal_quote": "In the defence the student certifies a new map in the room without AI."
+      }
+    }
+  ],
+  "to_chiron": null,
+  "to_teacher": "Новий приклад на місці (посунута точка чи інша функція) лишається ядром захисту: інакше ми не побачимо, чи студент сам розуміє сертифікат, тож заздалегідь розіслані приклади не підійдуть. Але сам захист можна скоротити, наприклад до запуску системи на новому прикладі та пояснення однієї сталої. Скільки студентів у групі і скільки хвилин на кожного дає ваша пара?",
+  "jury_notes": []
+}

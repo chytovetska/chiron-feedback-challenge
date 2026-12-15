@@ -1,0 +1,14 @@
+{
+ "label": [
+  "Лишити у здачі тільки векторний графік наближення однієї функції викладачки, без репозиторію і зміни входу"
+ ],
+ "pred": [
+  "Reduce the hand-in to a single vector-format graph for one function chosen by the teacher and sent to everyone; the teacher will not open repositories or change the input at grading."
+ ],
+ "pairs": [
+  [
+   0,
+   0
+  ]
+ ]
+}

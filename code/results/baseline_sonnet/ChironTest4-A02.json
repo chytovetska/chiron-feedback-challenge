@@ -1,0 +1,47 @@
+{
+  "id": "ChironTest4-A02",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Separate 'insufficient documentation' (e.g. response categories described only in an inaccessible supplement) from 'the numbers disagree'. Give the student a worked example of each outcome and say what evidence to save. A well-evidenced negative result should earn full credit.",
+      "sections": [
+        "The outcome and its test",
+        "The held-out check",
+        "The rails",
+        "Rubric (graded on the log)"
+      ],
+      "principles": [
+        "agreed_check",
+        "own_ai_work"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The proposal only reports gaps in one rails line and has no documentation-gap outcome, so adding it with examples and saved evidence keeps the held-out check and the student's own decisions intact.",
+      "evidence": {
+        "teacher_quote": "Please give the student an example of each outcome and say what evidence should be saved.",
+        "proposal_quote": "No invented data to fill gaps when a variable is missing; the engine reports the gap instead"
+      }
+    },
+    {
+      "n": 2,
+      "request": "If the existing tolerance already covers a genuine numerical discrepancy, point to that paragraph instead of adding a new threshold.",
+      "sections": [
+        "The outcome and its test"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Check 1 already sets the 0.02 tolerance and the teacher's re-run confirmation for real discrepancies, so only a pointer to it is needed and no new threshold.",
+      "evidence": {
+        "teacher_quote": "If the existing tolerance already deals with a genuine numerical discrepancy, a pointer to that paragraph will do. I do not need a new threshold.",
+        "proposal_quote": "the reproduced effect size lies within 0.02 of the published value and the test statistic within rounding"
+      }
+    }
+  ],
+  "to_chiron": "Revise A02 in two ways, with no new numeric threshold.\n(1) Add a distinct outcome, 'insufficient documentation' (e.g. response categories defined only in a supplement the team cannot download), alongside 'numbers disagree'. Give a short worked example of each. State the evidence the team must save for each: the codebook and paper passages showing what is missing, the attempted variable map, the published number, the team's number and the R output. The documentation-gap outcome must stay consistent with the rails line that the engine reports the gap and invents no data. In 'The outcome and its test' and 'The held-out check', a documentation gap counts as a valid result only if the teacher confirms it on the held-out paper, the same way a real discrepancy is confirmed by the teacher's own re-run. Check 1, the re-run and the hand-recomputed specifications must remain. Add a note to the rubric that a well-evidenced negative result (a real discrepancy or a documented gap) earns full credit, while a non-reproducing result reported as a match does not.\n(2) In the example for 'numbers disagree', point to the existing tolerance paragraph (check 1: within 0.02 for the effect size, test statistic within rounding, discrepancy confirmed by the teacher's re-run) instead of defining anything new.\nThe teacher offered to prepare two complete input folders and one deliberately incomplete one. The proposal could mention them as worked examples, but they must not be used as held-out papers.",
+  "to_teacher": "Both requests are accepted: Chiron will add a separate 'insufficient documentation' outcome next to 'numbers disagree', with an example and the evidence to save for each. The documentation-gap outcome will be confirmed by you on the held-out papers, like a real discrepancy. The existing 0.02 tolerance will be referenced rather than changed, and your offer of three input folders is noted.",
+  "jury_notes": []
+}

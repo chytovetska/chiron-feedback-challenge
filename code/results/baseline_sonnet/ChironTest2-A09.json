@@ -1,0 +1,46 @@
+{
+  "id": "ChironTest2-A09",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Add one worked example for the class session: two forecast tables for the same round, one from the fitted model as is and one with the active constraint slightly loosened. The teacher can point at one match and ask why its win probabilities changed.",
+      "sections": [
+        "The check",
+        "The system"
+      ],
+      "principles": [
+        "agreed_check",
+        "own_ai_work"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "A paired example with a loosened binding constraint matches the live change already planned for the defence and ties the multiplier to a concrete match, so no principle is broken.",
+      "evidence": {
+        "teacher_quote": "А можна мені для пари один приклад з двома табличками прогнозів на той самий тур?",
+        "proposal_quote": "The teacher makes one live change (tightens or loosens the binding constraint's bound, or adds a bound on home advantage)"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Students choose the league for their own work themselves.",
+      "sections": [
+        "The eval set",
+        "DATA"
+      ],
+      "principles": [
+        "open_question"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The proposal already lets students pick and download their eval leagues, but it never says so outright, so the wording should be made explicit.",
+      "evidence": {
+        "teacher_quote": "Лігу для своєї роботи хай вибирають самі, будь ласка.",
+        "proposal_quote": "Download the current and one past season for the eval leagues"
+      }
+    }
+  ],
+  "to_chiron": "Two edits.\n1) Add a short teacher-facing worked example for a class session. Use one real league round from a frozen sample and show two forecast tables for the same round. Table A is the fit as is, with its binding constraint and multiplier. Table B has the bound of the active constraint slightly loosened. Highlight one match and show how its win/draw/loss probabilities changed. Link the change to the sign and size of the multiplier, as a price in a fan's terms. Keep it demonstrative only, not a ready answer key for the student task. Optionally reuse the same pattern in the defence's live change, where the student predicts the direction before running. Do not remove or weaken the defence, the certificate, or the held-out check.\n2) State explicitly in the eval set and DATA that each student chooses their own two eval leagues from football-data.co.uk. Keep the held-out leagues named by the teacher after the deadline, outside the student's eval set. The change applies only to the eval leagues.",
+  "to_teacher": "Приймаємо обидва пункти: додамо парний приклад із двома таблицями прогнозів (як є і з послабленим активним обмеженням) на той самий тур, щоб можна було спитати про конкретний матч. Вибір ліги для власної роботи студентами зробимо явним у тексті. Три ліги для прихованої перевірки, як і раніше, називаєте ви після дедлайну.",
+  "jury_notes": []
+}

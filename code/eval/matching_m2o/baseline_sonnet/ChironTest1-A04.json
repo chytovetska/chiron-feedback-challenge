@@ -1,0 +1,19 @@
+{
+ "label": [
+  "Замінити проєкт обговоренням однієї моделі та однієї статті, без власних запусків, коду й результатів студента"
+ ],
+ "pred": [
+  "Replace the open question with a fixed setup: one given model and one given paper on language–brain similarity, with a class discussion of whether the authors' argument is convincing.",
+  "Remove all the students' own runs: no submitted code, no result on another model, no held-out check."
+ ],
+ "pairs": [
+  [
+   0,
+   0
+  ],
+  [
+   0,
+   1
+  ]
+ ]
+}

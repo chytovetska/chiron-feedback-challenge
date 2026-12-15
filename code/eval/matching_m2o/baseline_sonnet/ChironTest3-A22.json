@@ -1,0 +1,15 @@
+{
+ "label": [
+  "Показати на прикладі однієї країни, за що ставиться бал зараз: яку хвилю ховають, що записують до її відкриття і що потім порівнюють"
+ ],
+ "pred": [
+  "Show exactly what the teacher awards points for when a student arrives with a 2036 forecast and a plausible interpretation.",
+  "Write out the back-cast for one country: which wave is hidden, what is recorded before it is opened, and what is then compared."
+ ],
+ "pairs": [
+  [
+   0,
+   1
+  ]
+ ]
+}

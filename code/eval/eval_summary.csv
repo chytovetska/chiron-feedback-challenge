@@ -2,3 +2,4 @@ mode,cases,no_result,stance_acc,decision_acc,matched,mixed_groups,split_items,mi
 direct,25,0,1.0,0.913,23,1,5,0,3
 direct_sonnet_ref,25,0,1.0,0.913,23,0,3,0,0
 baseline,25,0,1.0,0.789,19,1,6,4,2
+baseline_sonnet,25,0,1.0,0.952,21,0,4,2,1

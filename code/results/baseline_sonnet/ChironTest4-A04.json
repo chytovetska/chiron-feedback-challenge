@@ -1,0 +1,47 @@
+{
+  "id": "ChironTest4-A04",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Add a worked toy example of the split-half step (10 respondents split into 5 and 5) that shows whose labels go into the adjusted Rand index, down to the two label columns.",
+      "sections": [
+        "The system",
+        "The agents and prompts"
+      ],
+      "principles": [
+        "agreed_check",
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The proposal's 'matches solutions' step is underspecified, and a worked example makes the stability check clearer without weakening the held-out check or the student's choices.",
+      "evidence": {
+        "teacher_quote": "Could you walk me through one toy example, right down to the two columns I would put into the calculation?",
+        "proposal_quote": "re-clusters each half, matches solutions, computes the adjusted Rand index"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Show what a split-half score just below the student's chosen threshold means for the verdict.",
+      "sections": [
+        "The outcome and its test",
+        "The agents and prompts"
+      ],
+      "principles": [
+        "agreed_check",
+        "open_question"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Spelling out how a below-threshold score becomes a verdict (including 'no stable types') makes the agreed meaning of 'works' explicit while the threshold stays the student's own decision.",
+      "evidence": {
+        "teacher_quote": "I’d also like to see what a score just below the student’s chosen threshold would mean for the verdict.",
+        "proposal_quote": "applies the student's threshold to return the verdict"
+      }
+    }
+  ],
+  "to_chiron": "Two edits to A04, both about making the split-half stability step concrete. (1) Add a toy example: 10 respondents split into two halves of 5. State one explicit procedure that puts both clusterings on the same people. For example, cluster half A, assign half B's respondents to A's clusters (nearest centroid), cluster half B independently, then compare the two label columns on half B's 5 respondents. Show those two columns and the adjusted Rand index computed from them, and say that cluster labels need no matching because the index ignores label names. Replace the vague 'matches solutions' wording with this procedure in 'The system' and 'The agents and prompts'. (2) Add a short illustration of the verdict rule: with the student's threshold at, say, 0.80, a score of 0.78 at the chosen k returns 'no stable types' with the number reported. Say that this negative verdict is a valid, fully creditable outcome. Constraints: the algorithm, stopping rule and threshold stay the student's choices (the teacher leaves the algorithm to them), and the example values are illustrations only. Keep the held-out check (planted-k file, null file, real held-out file) and the live defence unchanged.",
+  "to_teacher": "Both parts of your A04 question will go into the revised brief: a toy example showing which two label columns enter the adjusted Rand index, and what a score just below the threshold does to the verdict. The algorithm, stopping rule and threshold stay the student's choices, and the held-out check is unchanged.",
+  "jury_notes": []
+}

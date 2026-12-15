@@ -1,0 +1,31 @@
+{
+  "id": "ChironTest5-A05",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Reduce the hand-in to a single vector-format graph for one function chosen by the teacher and sent to everyone; the teacher will not open repositories or change the input at grading.",
+      "sections": [
+        "The hand-in",
+        "The held-out check",
+        "The check"
+      ],
+      "principles": [
+        "re-runnable system",
+        "agreed meaning of works on new examples",
+        "visible own work with AI",
+        "open question with student choice"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "A single graph for one given function removes the re-runnable system, the check on unseen target-system pairs, the AI log and the student's own choices (quadrature, Gram-Schmidt family).",
+      "evidence": {
+        "teacher_quote": "Давайте залишимо у здачі тільки графік для неї у векторному форматі. Репозиторії відкривати й змінювати вхід при оцінюванні не буду.",
+        "proposal_quote": "a README to run everything from a clean clone with no model and no key"
+      }
+    }
+  ],
+  "to_chiron": null,
+  "to_teacher": "Замінити здачу одним графіком для вашої функції не можна: тоді зникають система, яку можна перезапустити, перевірка на нових парах і видима робота студента з ШІ. Відкривати репозиторії вам не потрібно: чисте клонування, еталонні похибки й вісім прихованих пар запускає асистент, а ви лише називаєте пару на захисті. Якщо вам потрібна ілюстрація для лекції, її можна взяти з готових сертифікатів студентів або окремо попросити векторний графік як один із результатів системи.",
+  "jury_notes": []
+}

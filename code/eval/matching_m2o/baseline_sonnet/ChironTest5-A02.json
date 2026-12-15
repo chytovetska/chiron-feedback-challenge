@@ -1,0 +1,14 @@
+{
+ "label": [
+  "Звузити завдання до відображень інтервалу в себе, прибрати прямокутник на площині; один приклад на інтервалі викладачка лишає для захисту"
+ ],
+ "pred": [
+  "Limit the task to self-maps of a closed interval only and drop the boxes in the plane, so the time goes to the question of why the iteration converges."
+ ],
+ "pairs": [
+  [
+   0,
+   0
+  ]
+ ]
+}

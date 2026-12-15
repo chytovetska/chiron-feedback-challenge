@@ -1,0 +1,15 @@
+{
+ "label": [
+  "Відкрити весь банк досліджень з результатами реплікацій у понеділок і в п’ятницю прийняти найкращий бал на цьому ж банку",
+  "Загальна нотатка: показати приклад гідного негативного результату, за який можна дати повний бал"
+ ],
+ "pred": [
+  "Publish the whole bank of studies with their replication outcomes on Monday, let teams develop against it, and have them report their best score on that same bank on Friday, instead of preparing new studies for the check."
+ ],
+ "pairs": [
+  [
+   0,
+   0
+  ]
+ ]
+}

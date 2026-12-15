@@ -1,0 +1,48 @@
+{
+  "id": "ChironTest3-A22",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Show exactly what the teacher awards points for when a student arrives with a 2036 forecast and a plausible interpretation.",
+      "sections": [
+        "The outcome and its test",
+        "Rubric (graded on the log)"
+      ],
+      "principles": [
+        "agreed_check",
+        "own_ai_work"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The grading basis is already in the proposal (three checks, a pass mark and a log rubric), but it is spread over several sections, so a short plain summary near the top keeps the check and makes it easier to find.",
+      "evidence": {
+        "teacher_quote": "За що конкретно я сьогодні поставлю бал?",
+        "proposal_quote": "Pass (at least 10/20) when all three recomputed numbers fall inside the sampling interval the student reports"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Write out the back-cast for one country: which wave is hidden, what is recorded before it is opened, and what is then compared.",
+      "sections": [
+        "The outcome and its test",
+        "The eval set",
+        "The system"
+      ],
+      "principles": [
+        "agreed_check",
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The back-cast is described only abstractly, so a worked example for one country makes the agreed check concrete without changing it.",
+      "evidence": {
+        "teacher_quote": "яку хвилю він ховає, що записує до її відкриття і що потім порівнює",
+        "proposal_quote": "the system hides the latest wave, forecasts it from earlier waves, and prints the forecast range next to the observed value for each of the three measures."
+      }
+    }
+  ],
+  "to_chiron": "Two edits, both keeping the proposal's logic.\n1) Add a 2-3 sentence plain-language summary of what is graded, placed in 'The outcome and its test'. It should say that points go for reproducible numbers (three recomputed values inside the reported interval), the back-cast covering the latest wave for at least two of three measures, the refusal on a single-wave country, and the log rubric. It should also say that the plausibility or persuasiveness of the interpretation is not what earns the score. Do not change the pass mark or the three checks.\n2) Add a short worked example of the back-cast for one named country with at least three waves (not Poland, and not the country reserved for the held-out check). It should state which wave is hidden (the latest, for example the 2017-2022 wave), which earlier waves are used, what is fixed and committed before the observed value is read (the central path and range for believing, belonging and practising, with the expected behaviour written earlier), and what is compared afterwards (range against observed value, range width printed, coverage counted out of three). Use no invented survey numbers: describe the steps and use placeholders for values. Keep the no-leakage rule, the held-out country run from a clean clone, and the live defence unchanged.",
+  "to_teacher": "Відповідь на перше питання вже є в тексті, в розділі «The outcome and its test»: бал дають за відтворювані числа, back-cast і відмову на країні з однією хвилею, а не за переконливість інтерпретації. Я попрошу Хірона винести це коротким поясненням на початок і додати розписаний приклад back-cast для однієї країни: яку хвилю ховаємо, що фіксуємо до її відкриття і що порівнюємо потім. Перевірки й прохідний бал залишаються без змін.",
+  "jury_notes": []
+}

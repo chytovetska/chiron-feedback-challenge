@@ -1,0 +1,27 @@
+{
+  "id": "ChironTest5-A03",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Повернути завдання: воно не збігається з тим, що викладачка хотіла перевіряти в цій темі; конкретної зміни не названо.",
+      "sections": [
+        "The question",
+        "The gap"
+      ],
+      "principles": [
+        "open question"
+      ],
+      "decision": "clarify",
+      "addressee": "teacher",
+      "reason": "Відгук не пояснює, що саме мало б перевіряти завдання, тому неможливо визначити, що змінювати, і чи це відмова від завдання.",
+      "evidence": {
+        "teacher_quote": "не збігається з тим, що я хотіла перевіряти в цій темі",
+        "proposal_quote": "Does it matter which way you measure the distance between two objects, and when does the choice start to matter?"
+      }
+    }
+  ],
+  "to_chiron": null,
+  "to_teacher": "Дякую, завдання повернуто, змін я поки не вношу. Що саме ви хотіли б перевіряти в цій темі (яке вміння чи результат), щоб я міг(-ла) запропонувати завдання, яке цьому відповідає? Або ви відмовляєтеся від цього завдання до обговорення на кафедрі?",
+  "jury_notes": []
+}

@@ -105,8 +105,11 @@ Labels: `code/labels.json`, 25 cases, 23 items: 15 revise, 4 refuse, 4 clarify; 
 | direct, Haiku | 1.00 | 0.913 | 23/23 | 5 | 0 | 3 | $0.18 (direct + baseline) |
 | direct, Sonnet on Referee + Jury | 1.00 | 0.913 | 23/23 | 3 | 0 | 0 | $0.96 |
 | baseline (1 prompt), Haiku | 1.00 | 0.789 | 19/23 | 6 | 4 | 2 | included above |
+| baseline (1 prompt), Sonnet | 1.00 | 0.952 | 21/23 | 4 | 2 | 1 | $0.75 |
 
 Both direct runs make the same 2 decision errors: T5-A04 and T5-A06, where the label is clarify and the agent chose revise. With Sonnet on Referee and Jury there are no extra items and fewer splits, but decision accuracy is the same, at 5x the cost of the Haiku direct + baseline runs together. The Sonnet run uses the current code (Router fixes and length limits): its requests average 12.5 words (max 15), against 22.2 (max 45) in the Haiku run.
+
+`decision acc` is computed on matched items only. On all 23 label items, correct decisions are: direct Haiku 21, direct Sonnet-ref 21, baseline Sonnet 20, baseline Haiku 15. The single-prompt baseline on Sonnet decides well on what it finds, but it misses 2 label items (two T4-A06 / T5-A06 requests that it folded into others), while both direct runs match all 23. The main configuration stays direct on Haiku: same correct decisions as direct with Sonnet, at about 1/5 of the cost.
 
 **Synthetic blind test** (`code/eval/cases_synthetic`, gold in `code/eval/gold_synthetic.json`): 5 new pairs, written after the system was built and run without code changes.
 
@@ -130,6 +133,22 @@ Disabled by default, see `code/eval/jury.md`.
 The jury gave no signal: every pipeline error is about reading the teacher's intent (revise vs clarify), which the jury never sees. It also cost about half of the Sonnet run ($0.46 of $0.96) and added noise to the Writer's input. The code stays; `run.py --jury` turns it on.
 
 **What it would need to come back.** The jury would have to see the teacher's feedback and check the Referee's decisions against it, not the proposal alone. That makes it a second referee, and it would have to be evaluated against the labels again.
+
+## Latency
+
+Seconds per case, average / max, from the step files' write times in `runs/` (`code/scripts/latency.py`; newer runs also log `seconds` per call in `usage.jsonl`). Router, Pillar and Jury run in parallel, so `total` is less than the sum.
+
+| run | router | pillar | jury | referee | writer | baseline call | total |
+|---|---|---|---|---|---|---|---|
+| direct, Haiku | 4 / 7 | 7 / 9 | 10 / 15 | 7 / 13 | 3 / 6 | – | 16 / 25 |
+| direct, Sonnet Referee + Jury | 5 / 23 | cached | 6 / 10 | 13 / 132 | 3 / 7 | – | 19 / 162 |
+| baseline, Haiku | – | – | – | – | – | 8 / 15 | 8 / 15 |
+| baseline, Sonnet | – | – | – | – | – | 10 / 20 | 10 / 20 |
+
+- The Referee runs only for `requests_changes` (19 of 25 cases).
+- The 132 s maximum is one Sonnet Referee call that needed a retry.
+- With the jury off (the default now), a direct case no longer waits for the jury, the slowest parallel step on Haiku.
+- Baseline rows skip the first case of each run, which has no start mark (n = 24).
 
 ## What the agent refuses
 

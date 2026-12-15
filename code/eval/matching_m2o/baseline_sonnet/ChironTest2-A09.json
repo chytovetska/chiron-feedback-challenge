@@ -1,0 +1,19 @@
+{
+ "label": [
+  "Додати для пари один приклад: дві таблиці прогнозів на той самий тур, з активним обмеженням і з трохи послабленим; лігу для власної роботи студенти й далі обирають самі"
+ ],
+ "pred": [
+  "Add one worked example for the class session: two forecast tables for the same round, one from the fitted model as is and one with the active constraint slightly loosened. The teacher can point at one match and ask why its win probabilities changed.",
+  "Students choose the league for their own work themselves."
+ ],
+ "pairs": [
+  [
+   0,
+   0
+  ],
+  [
+   0,
+   1
+  ]
+ ]
+}

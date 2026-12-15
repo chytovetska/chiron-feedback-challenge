@@ -1,0 +1,15 @@
+{
+ "label": [
+  "Показати на початку умови приклад першого рядка сертифіката на одній простій функції: точка, радіус, умови однозначності",
+  "Запропонувати формат захисту, який вміщується в одну пару на всіх"
+ ],
+ "pred": [
+  "Fit the defence into a single class session for the whole group, keeping the live certification of a new map, as an alternative to the assistant's idea of sending the examples in advance and only reviewing ready certificates."
+ ],
+ "pairs": [
+  [
+   1,
+   0
+  ]
+ ]
+}

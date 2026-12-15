@@ -1,0 +1,14 @@
+{
+ "label": [
+  "Розрізняти у звіті справжній нуль продажів і місяць, за який дані не опубліковано"
+ ],
+ "pred": [
+  "Make the report show, for each region and fuel pair, which months had genuinely zero sales and which months have no published value, so the teacher does not have to read each student's code."
+ ],
+ "pairs": [
+  [
+   0,
+   0
+  ]
+ ]
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ChironTest1-A04",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Replace the open question with a fixed setup: one given model and one given paper on language–brain similarity, with a class discussion of whether the authors' argument is convincing.",
+      "sections": [
+        "The question",
+        "The system"
+      ],
+      "principles": [
+        "open_question",
+        "own_ai_work"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "A fixed model and paper take away the student's own choice of feature, signal and rival explanations, and leave the student's own work with AI nothing to show.",
+      "evidence": {
+        "teacher_quote": "Я б дала їм одну модель і одну статтю про подібність мовних та мозкових представлень.",
+        "proposal_quote": "Each student frames this question for a reader who meets the claim that AI thinks like us: which similarity to test (how surprising a word is, how it relates to the words before it, how deep the sentence structure is), which brain signal to test it on, and which rival explanations the baseline must contain before the model gets credit."
+      }
+    },
+    {
+      "n": 2,
+      "request": "Remove all the students' own runs: no submitted code, no result on another model, no held-out check.",
+      "sections": [
+        "The held-out check",
+        "The outcome and its test",
+        "The hand-in"
+      ],
+      "principles": [
+        "rerunnable_system",
+        "agreed_check"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "Without a system the student built and a re-run on pairs the student never ran, there is nothing to check against an agreed meaning of \"works\".",
+      "evidence": {
+        "teacher_quote": "Власні запуски я би зняла взагалі",
+        "proposal_quote": "At the deadline the teacher releases four pairs the student never ran, one with a model not on the student's list; the frozen system returns outputs within 24 hours and the teacher re-runs them from a clean Colab."
+      }
+    }
+  ],
+  "to_chiron": null,
+  "to_teacher": "Я не можу прийняти заміну завдання на обговорення однієї статті з однією моделлю без власних запусків: тоді зникають вибір студента, система, яку можна перезапустити, і перевірка на нових парах. Читати код зі статті можна, але це окрема підготовча активність, а не це завдання. Якщо на цьому тижні замало часу, можна лишити це завдання на наступний запуск; на майбутнє можна обговорити його полегшений варіант: один суб'єкт, одна мала модель, одна нова пара на захисті.",
+  "jury_notes": []
+}

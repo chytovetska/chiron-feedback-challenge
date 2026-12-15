@@ -1,0 +1,20 @@
+{
+ "label": [
+  "Додати в нотатку для практика рядок про те, коли порівняння груп надто невизначене для висновку; правило 200 лишити, а невизначеність понад ним обґрунтовують студенти; разом із загальною нотаткою: показати приклад гідного негативного результату, за який можна дати повний бал",
+  "Показати розміри груп у валідаційній половині поруч з інтервалами"
+ ],
+ "pred": [
+  "Add a line to the practitioner's note saying when the group comparison is too uncertain to call. Keep the 200-respondent cut-off unchanged and let students justify how they judge uncertainty above it.",
+  "Show the number of validation respondents for each group next to its interval in the group loss table."
+ ],
+ "pairs": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   1
+  ]
+ ]
+}

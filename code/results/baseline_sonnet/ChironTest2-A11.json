@@ -1,0 +1,28 @@
+{
+  "id": "ChironTest2-A11",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Make the report show, for each region and fuel pair, which months had genuinely zero sales and which months have no published value, so the teacher does not have to read each student's code.",
+      "sections": [
+        "The system",
+        "The agents and prompts"
+      ],
+      "principles": [
+        "rerunnable_system",
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The proposal only says suppressed cells are flagged in the panel and not that the one-page report shows them, and adding this is a small change that keeps the held-out check and the student's own decisions.",
+      "evidence": {
+        "teacher_quote": "давайте одразу додамо це у звіт",
+        "proposal_quote": "flags suppressed cells"
+      }
+    }
+  ],
+  "to_chiron": "The teacher asks that the report let her tell a true zero in sales from a month where nothing was published, without opening each student's code. The proposal only has panel_builder 'flags suppressed cells' and the README documents missing cells, and the one-page report does not show them. Changes: (1) In the Outputs of 'The system', add a short data-coverage block to the one-page report and its machine-readable output. For the requested region, fuel and cut-off month it lists the months with a reported value (including a reported zero), the months not published or suppressed, and how the student treated them. (2) In the panel_builder description, require two distinct statuses per cell, 'reported zero' and 'missing/suppressed', never merged into one number or filled silently. (3) Add a line to the hand-in or the README rule that the student states, and defends in the README, how missing months enter the fit and the back-cast, for example by dropping them and saying so. Missing months must not be counted as zero sales and must not be scored in the MAPE. Keep unchanged: the held-out check by new pairs and cut-off months, the KKT certificate, the leakage test, the student's own choice of constraints and method, and the log requirements. The teacher is still choosing a region for the independent check and will name it later, so do not invent a specific region or gap.",
+  "to_teacher": "Прийнято: додамо до звіту блок про покриття даних, де видно справжні нулі продажів окремо від місяців без публікації, тож лізти в код не доведеться. Регіон і місяць для незалежної перевірки зачекаємо від вас, вони не змінюють завдання.",
+  "jury_notes": []
+}

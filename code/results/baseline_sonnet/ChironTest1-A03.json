@@ -1,0 +1,28 @@
+{
+  "id": "ChironTest1-A03",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Add one sentence at the start saying that no device needs to be bought, that the work uses ready-made recordings, and what in the recording is changed for comparison.",
+      "sections": [
+        "The question",
+        "DATA"
+      ],
+      "principles": [
+        "open_question",
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "This is a clarifying sentence that leaves the student's choice of inferences, the held-out check and the method unchanged; the proposal names the varied conditions only deeper in the question paragraph, so the opening can state them plainly.",
+      "evidence": {
+        "teacher_quote": "Можна додати на початку одне речення, що купувати прилад не треба і що саме в готовому записі ми змінюємо для порівняння?",
+        "proposal_quote": "which inferences to test (the kind of object, whether it is alive, its size, the exact picture) and under which conditions they hold or fail (fewer trials, fewer electrodes, a shorter time window, a brain the system never saw)"
+      }
+    }
+  ],
+  "to_chiron": "Teacher request: add ONE sentence at the very start of the proposal, before the question paragraph, saying (a) no EEG cap or other hardware needs to be bought, because students work with the ready-made, preprocessed THINGS-EEG2 recordings, and (b) what is varied in the recordings for comparison: the number of averaged trials, the electrode subset, the time window, and which subject (including a subject the system never saw). Keep it factual and short. Do not claim that subsampling reproduces a real cheap cap; say only that the recordings stay fixed and the conditions are varied. Preserve everything else unchanged: the open question with the student's choice of inferences and conditions, the pre-registration, the shuffled-pairing control and computed chance levels, the held-out check with three unseen inputs including an unlisted model, the defence, the rails, the AI log and the rubric. Do not change the methodology, dates or grading.",
+  "to_teacher": "Дякуємо, речення додамо на початок: купувати прилад не треба, працюємо з готовими записами THINGS-EEG2, а для порівняння змінюємо кількість усереднених проб, набір електродів, часове вікно та випробуваного (зокрема нового). Решту методики, перевірку на нових вхідних даних і захист не чіпаємо.",
+  "jury_notes": []
+}

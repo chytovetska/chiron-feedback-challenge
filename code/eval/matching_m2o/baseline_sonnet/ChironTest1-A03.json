@@ -1,0 +1,14 @@
+{
+ "label": [
+  "Додати на початку одне речення: прилад купувати не треба і що саме в готовому записі змінюють для порівняння; решту методики не чіпати"
+ ],
+ "pred": [
+  "Add one sentence at the start saying that no device needs to be bought, that the work uses ready-made recordings, and what in the recording is changed for comparison."
+ ],
+ "pairs": [
+  [
+   0,
+   0
+  ]
+ ]
+}

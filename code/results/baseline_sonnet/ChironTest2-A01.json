@@ -1,0 +1,31 @@
+{
+  "id": "ChironTest2-A01",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Before the AMPL run, show which Derzhstat oblast row was matched to which node in the coordinates file, and which rows or nodes were left without a match. Add this to the example input data.",
+      "sections": [
+        "DATA",
+        "The agents and prompts",
+        "The eval set",
+        "Weekly log"
+      ],
+      "principles": [
+        "rerunnable_system",
+        "own_ai_work",
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The proposal records the source row and date but has no oblast-to-node mapping or list of unmatched items, and adding it keeps the student's own work and the held-out check intact.",
+      "evidence": {
+        "teacher_quote": "Хочу перед запуском AMPL бачити, яку область до якого вузла прив’язали і що залишилось без пари.",
+        "proposal_quote": "convert it to the supply vector with the source row and date recorded in the file header"
+      }
+    }
+  ],
+  "to_chiron": "Teacher's request: before the AMPL run she wants to see which Derzhstat oblast row was matched to which node in the coordinates file (e.g. 'Вінницька область' vs 'Вінниця'), and which rows or nodes got no match. A failed merge gave zero rows, and a lost oblast would not show up in the certificate. Edits: (1) DATA and the example input: show a mapping table (Derzhstat row -> node id, tonnes) and a list of unmatched Derzhstat rows and unmatched nodes, with the tonnes left without a match. (2) table_builder: write this mapping and the unmatched list as a file the student produces, record it with the other cleaning steps, and stop with a clear message if any harvest tonnes stay unmatched or are dropped silently. (3) Weekly log: add the mapping file to the first milestone and to the eval instances, before the model is solved. (4) Held-out check: the pipeline must produce the same mapping report for the new combinations built from raw tables. Preserve: the student builds and justifies the mapping themselves; the mapping is a visible check, not a replacement for the certificate, held-out scenarios or defence. Do not change the grade weight, dates or the rest of the check.",
+  "to_teacher": "Ми приймаємо вашу правку: додамо у вхідні дані та в table_builder звіт про відповідність «область у Держстаті → вузол» і список рядків та вузлів без пари, який студент складає сам до запуску AMPL. Збережемо сертифікат, перевірку на нових сценаріях і захист без змін. Інших прохань у відгуку немає.",
+  "jury_notes": []
+}

@@ -1,0 +1,27 @@
+{
+  "id": "ChironTest4-A06",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Publish the whole bank of studies with their replication outcomes on Monday, let teams develop against it, and have them report their best score on that same bank on Friday, instead of preparing new studies for the check.",
+      "sections": [
+        "The held-out check",
+        "The outcome and its test"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "Scoring on a bank whose outcomes teams have already seen removes the check on new, unseen studies, so the score would show only fit to known data, not forecasting ability.",
+      "evidence": {
+        "teacher_quote": "Could I publish the entire bank with the replication outcomes on Monday, let teams develop against it, and ask them to report their best score on that same bank on Friday?",
+        "proposal_quote": "After the deadline the teacher picks studies the student never saw, from a replication project with known outcomes, runs the pipeline and scores the forecasts with a Brier score against a base-rate guess."
+      }
+    }
+  ],
+  "to_chiron": null,
+  "to_teacher": "Ми не можемо прийняти цей варіант: якщо весь банк з результатами відтворення відкритий і оцінюється на тому самому банку, зникає перевірка на нових даних («The held-out check»: 8 досліджень, яких студент не бачив). Про команду з високим балом на такому банку можна стверджувати лише, що вона побудувала відтворюване правило, яке добре описує вже відомі дослідження, але не що воно прогнозує невідоме. Прийнятна альтернатива з тим самим малим банком: відкрити для розробки лише частину, а решту результатів тримати закритою до п'ятниці та оцінити на ній; у пропозиції для цього потрібно лише 8 нових досліджень із Many Labs 2 або SSRP, а не нова стаття для кожної демонстрації.",
+  "jury_notes": []
+}

@@ -1,0 +1,25 @@
+{
+  "id": "ChironTest2-A07",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Teacher says the task cannot fit in time \"with the second stage as it is\", but does not say which stage or what to cut.",
+      "sections": [
+        "Weekly log",
+        "Dates"
+      ],
+      "principles": [],
+      "decision": "clarify",
+      "addressee": "teacher",
+      "reason": "The feedback does not say whether \"the second stage\" is the launch+2 weeks milestone, the held-out run or the defence, or what should change, so no edit can be made without inventing one.",
+      "evidence": {
+        "teacher_quote": "З другим етапом у такому вигляді не встигнемо.",
+        "proposal_quote": "Final tag; Newton and a second first-order method added; convergence curves against theory"
+      }
+    }
+  ],
+  "to_chiron": null,
+  "to_teacher": "Дякуємо, поки жодних змін не вносимо, бо з коментаря незрозуміло, що саме потрібно змінити. Уточніть, будь ласка: що ви маєте на увазі під «другим етапом» (тиждень 2 із Newton і кривими збіжності, held-out запуск чи захист) і що саме в ньому не вміститься в час?",
+  "jury_notes": []
+}

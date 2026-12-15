@@ -1,0 +1,32 @@
+{
+  "id": "ChironTest5-A02",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Limit the task to self-maps of a closed interval only and drop the boxes in the plane, so the time goes to the question of why the iteration converges.",
+      "sections": [
+        "The question",
+        "The system",
+        "The eval set",
+        "The held-out check",
+        "DATA"
+      ],
+      "principles": [
+        "open question",
+        "re-runnable system",
+        "agreed meaning of works"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Narrowing the scope to the interval keeps the open question, the student's choices, the re-runnable certifier and the held-out check on new maps.",
+      "evidence": {
+        "teacher_quote": "Давайте цього разу тільки відображення інтервалу в себе.",
+        "proposal_quote": "Self-maps of closed intervals in R and of closed boxes in R^2 given by elementary expressions"
+      }
+    }
+  ],
+  "to_chiron": "The teacher asks to narrow the task to self-maps of a closed interval in R and to remove the boxes in the plane (R^2). She says the number of examples is not the problem, so do not reduce the number of maps. Make these changes: (1) In The question, The system (inputs, scope, outputs), The outcome and its test, DATA and the dates/weekly log, replace 'closed interval or closed box' with 'closed interval' only. The Lipschitz constant is then a rigorous interval-arithmetic bound on |f'| over the interval. (2) In The eval set and DATA, remove 'at least one on a box in the plane' and the box wording. Keep at least 8 maps, with contractions, non-contractions and one Newton iteration, each with a reference and a source. (3) In The held-out check and the Hidden test suite, keep 8 maps (5 contractions, 3 non-contractions), all on intervals. Remove 'at least one on a box'. Keep the four checks, the pass mark of 6 of 8 and the TA clean-clone re-run. (4) In the witness finder, keep the two fixed points, the divergent orbit and a point pair whose distance grows. Keep the student-designed rescue, with a smaller set as the main option. Drop the weighted metric if it has no meaning in one dimension, and do not invent a replacement. (5) Keep the defence (the teacher names one held-out map, the student runs the certifier and explains why the constant is valid, then shrinks the set live). In the plain-English page, put the most weight on explaining why the iteration converges. Keep the student's choices (expression class, bounding method, rescue), the log and verification table, and the rubric, with its wording adjusted only where it mentions boxes.",
+  "to_teacher": "Прийнято: звузимо завдання до відображень замкненого інтервалу в себе і прибираємо прямокутники (площину), а кількість прикладів і перевірку на прихованих відображеннях залишаємо, тож на пояснення «чому збігається» буде більше часу. Захист у пропозиції вже побудований на одному відображенні, яке називає викладач, тож ваш приклад на інтервалі для захисту туди вписується без додаткових змін.",
+  "jury_notes": []
+}

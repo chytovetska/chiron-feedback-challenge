@@ -1,0 +1,47 @@
+{
+  "id": "ChironTest4-A07",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Add a line to the practitioner's note saying when the group comparison is too uncertain to call. Keep the 200-respondent cut-off unchanged and let students justify how they judge uncertainty above it.",
+      "sections": [
+        "The system",
+        "The held-out check",
+        "The hand-in"
+      ],
+      "principles": [
+        "agreed_check",
+        "own_ai_work"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The note only says for whom the form can and cannot be used and does not state when a group comparison is too uncertain to call; adding this keeps the 200 rule, the student's own decision and the check on new data.",
+      "evidence": {
+        "teacher_quote": "Could we ask for a line in the practitioner’s note saying when the comparison is too uncertain to call?",
+        "proposal_quote": "a one-page note for a practitioner who administers questionnaires, saying for whom the short form can and cannot be used."
+      }
+    },
+    {
+      "n": 2,
+      "request": "Show the number of validation respondents for each group next to its interval in the group loss table.",
+      "sections": [
+        "The system",
+        "The outcome and its test"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The table already requires an interval for every group of 200 or more but does not require the validation count beside it, so this is a small addition that does not weaken the held-out check.",
+      "evidence": {
+        "teacher_quote": "I’d like the validation counts next to the intervals.",
+        "proposal_quote": "the group loss table reports every group with at least 200 validation respondents, with an interval"
+      }
+    }
+  ],
+  "to_chiron": "Two edits for A07, both keeping the 200-respondent rule and the held-out re-run unchanged.\n1) Practitioner's note: add a required line stating when a comparison between groups is too uncertain to call, for example when the interval is too wide to separate the groups. Do not set a new numeric threshold. The student states in their own words, and justifies, how they judge uncertainty for groups above 200. Place this rule in the launch README next to the fairness constraint and the loss target. In the note, mark each group comparison as 'clear' or 'too uncertain to call' by that rule. Update the rubric and the defence only as needed.\n2) Group loss table: add the number of validation respondents per group next to each interval. Add this to the Outputs list, the pass mark and the held-out check where the table is described.\nPreserve: the 200 cut-off, selection on the training half only, the re-run with a new seed, the tolerances 0.02 and 0.05, the launch prediction rule (a failed prediction reported as failed passes), and the student's choice of groups and fairness rule.",
+  "to_teacher": "Обидва прохання щодо A07 прийнято: у записку для практика додамо рядок про те, коли порівняння груп надто непевне, а до таблиці — кількість респондентів поруч з інтервалами. Поріг 200 лишається, а студент сам обґрунтовує, як судить про непевність вище нього. Щодо «поважного негативного результату»: у завданні вже сказано, що прогноз, який не підтвердився й чесно так поданий, дістає залік.",
+  "jury_notes": []
+}
