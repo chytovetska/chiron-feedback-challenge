@@ -2,15 +2,17 @@
 from src.agents.common import load_prompt
 from src.llm import call_llm
 from src.schemas import OrgFeedback, RouterOut
-from src.text import is_verbatim
+from src.text import find_label, is_verbatim
 
 PROMPT = load_prompt("router")
 
 
 def run_router(feedback_raw: str, struct: dict[str, str], case_id: str, cut: bool) -> OrgFeedback:
     """cut=False (new pair without --id): the whole file is this task's feedback, only stance."""
+    label = find_label(feedback_raw, case_id) if cut else None
     user = (
         f"<case_id>{case_id}</case_id>\n<cut>{'yes' if cut else 'no'}</cut>\n"
+        f"<task_label_in_feedback>{label or 'not found'}</task_label_in_feedback>\n"
         f"<task_title>{struct['title']}</task_title>\n"
         f"<task_question>{struct['question']}</task_question>\n\n"
         f"<feedback>\n{feedback_raw}\n</feedback>"

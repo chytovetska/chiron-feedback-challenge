@@ -1,0 +1,3 @@
+run.py --task eval/cases_synthetic/ChironTest6/A05.md --feedback eval/cases_synthetic/ChironTest6/A05.feedback.txt --id ChironTest6-A05 --mode direct
+feedback file: 0 bytes
+ValueError: [router] invalid output after retry: teacher_quote is not a verbatim substring of the feedback: '\n'

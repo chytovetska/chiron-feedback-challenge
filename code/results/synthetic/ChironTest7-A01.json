@@ -1,0 +1,17 @@
+{
+  "id": "ChironTest7-A01",
+  "teacher_stance": "approve",
+  "items": [],
+  "to_chiron": null,
+  "to_teacher": "The task is closed as approved and nothing changes. The proposal goes to the group as it is.",
+  "jury_notes": [
+    {
+      "section": "eval_set",
+      "principle": "agreed_check",
+      "issue": "The pass rule is satisfied whenever the weak flaw is missed and reported as undetectable, so the student's own eval set can be passed regardless of the auditor's performance.",
+      "proposal_quote": "A pass means the verdict matches the expected one, or the weak flaw is missed and reported as outside the detectable size."
+    }
+  ],
+  "feedback": "Happy with this one, please send it to the group.\n\nTwo notes for my own calendar, so nothing for you to change. I will prepare the nine sequences on the Monday after the deadline. The defence moves to room 3.12, ours is being repainted that week.\n\nA student has already asked whether tossing a coin in a phone app counts as random. I told her to build the thing and find out :)",
+  "teacher_quote": "Happy with this one, please send it to the group."
+}

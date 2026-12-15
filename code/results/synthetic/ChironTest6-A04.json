@@ -1,0 +1,74 @@
+{
+  "id": "ChironTest6-A04",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Змінити середовище: усе має запускатися в браузері (Colab), без встановлення чого-небудь, зокрема через pip.",
+      "sections": [
+        "system",
+        "hand_in"
+      ],
+      "principles": [
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Запуск у Colab зберігає можливість повторного запуску системи з конфігурацією, тому це можна зробити без порушення принципів, якщо README описує запуск у браузері.",
+      "evidence": {
+        "teacher_quote": "все, що беремо, має запускатися в браузері. Colab підійде",
+        "proposal_quote": "README that runs a new authority with one command after a local install (Python 3.11, `pip install -r requirements.txt`, at least 16 GB of memory for the full file)"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Замінити файл зіткнень на 1979–останній рік на файл за останні п'ять років з тієї самої сторінки, і переписати завдання під нього.",
+      "sections": [
+        "data",
+        "system",
+        "outcome_and_test"
+      ],
+      "principles": [
+        "agreed_check",
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Звуження даних є допустимою правкою, але потрібно зберегти перевірку на прихованому році та повторний запуск, а також узгодити вікно навчання з п'ятьма роками, бо поточний опис вимагає шести років.",
+      "evidence": {
+        "teacher_quote": "На тій самій сторінці лежить файл за останні п’ять років, його цілком досить",
+        "proposal_quote": "the collisions file covering 1979 to the latest published year"
+      }
+    },
+    {
+      "n": 3,
+      "request": "Показати в тексті, хто і як перевіряє, що прогноз кращий за торішній список.",
+      "sections": [
+        "question",
+        "outcome_and_test"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Перевірка вже є в тексті (back-cast на прихованому році проти наївного списку та тест на held-out), тож достатньо винести її на видиме місце.",
+      "evidence": {
+        "teacher_quote": "Це хтось перевіряє? Я в тексті не знайшла.",
+        "proposal_quote": "a back-cast that reports the share of the latest year's collisions captured by the list; and the same share for a naive list made of the twenty places with most collisions in the last year of the fitting window"
+      }
+    }
+  ],
+  "to_chiron": "- Item 1 (system, hand_in): Replace the local install instructions (Python 3.11, pip install -r requirements.txt) with a browser-only run in Google Colab. Nothing may be installed locally, including via pip. Keep the rerunnable_system principle: the README must still run the system with a single documented procedure, now in Colab.\n- Item 2 (data, system, outcome_and_test): Replace the collisions file covering 1979 to the latest year with the file covering the last five years from the same page. Rewrite the task around it, and change the training window from six years to five so the text matches the data. Keep the agreed_check principle: the hidden-year test must still hold on the five-year file. Keep rerunnable_system.\n- Item 3 (question, outcome_and_test): State in the text who checks that the forecast beats last year's list and how. Make visible the back-cast on the hidden year, comparing the share of the latest year's collisions captured by the forecast list against a naive list of the twenty places with the most collisions in the last year of the fitting window, plus the held-out test on authorities outside the student's eval set. Keep agreed_check.",
+  "to_teacher": "Беремо з правками: запуск лише в браузері (Colab) без жодного встановлення, зокрема через pip, і файл за останні п'ять років з тієї самої сторінки замість файлу з 1979 року, з вікном навчання на п'ять років. Перевірка є: прогноз порівнюється з торішнім списком на прихованому році, і цей порівняльний показник винесемо в текст разом із тестом на окремих ділянках, що не входили в набір для оцінки. Після переписування задача піде в план.",
+  "jury_notes": [
+    {
+      "section": "held_out_check",
+      "principle": "agreed_check",
+      "issue": "The held-out authorities come from the same full STATS19 file the student already downloaded, so the post-deadline test does not require data the student has not seen.",
+      "proposal_quote": "Three authorities not in the student's eval set."
+    }
+  ],
+  "feedback": "Практичні в нас у комп’ютерному класі, ставити там нічого не можна, навіть через pip. Приблизно третина групи свого ноутбука не має. Тому все, що беремо, має запускатися в браузері. Colab підійде.\n\nА04. У такому вигляді не беру. Файл із зіткненнями качала пів вечора, а потім ноутбук просто завис, бо там усе з 1979 року. На тій самій сторінці лежить файл за останні п’ять років, його цілком досить. Перепишіть під нього, і ставлю в план.\n\nЩе питання. Найлегше взяти торішній список небезпечних місць і видати його за прогноз. Це хтось перевіряє? Я в тексті не знайшла.",
+  "teacher_quote": "Перепишіть під нього, і ставлю в план."
+}

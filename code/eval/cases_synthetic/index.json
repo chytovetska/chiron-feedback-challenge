@@ -1,0 +1,27 @@
+[
+  {
+    "id": "ChironTest6-A02",
+    "assignment": "cases_synthetic/ChironTest6/A02.md",
+    "feedback": "cases_synthetic/ChironTest6/review-letter.feedback.txt"
+  },
+  {
+    "id": "ChironTest6-A04",
+    "assignment": "cases_synthetic/ChironTest6/A04.md",
+    "feedback": "cases_synthetic/ChironTest6/review-letter.feedback.txt"
+  },
+  {
+    "id": "ChironTest6-A05",
+    "assignment": "cases_synthetic/ChironTest6/A05.md",
+    "feedback": "cases_synthetic/ChironTest6/A05.feedback.txt"
+  },
+  {
+    "id": "ChironTest7-A01",
+    "assignment": "cases_synthetic/ChironTest7/A01.md",
+    "feedback": "cases_synthetic/ChironTest7/A01.feedback.txt"
+  },
+  {
+    "id": "ChironTest7-A03",
+    "assignment": "cases_synthetic/ChironTest7/A03.md",
+    "feedback": "cases_synthetic/ChironTest7/A03.feedback.txt"
+  }
+]

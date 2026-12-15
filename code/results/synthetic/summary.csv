@@ -1,0 +1,5 @@
+id,teacher_stance,n_items,revise,refuse,clarify
+ChironTest6-A02,requests_changes,3,2,1,0
+ChironTest6-A04,requests_changes,3,3,0,0
+ChironTest7-A01,approve,0,0,0,0
+ChironTest7-A03,requests_changes,2,0,1,1

@@ -13,9 +13,25 @@ from src.agents.router import run_router
 from src.agents.writer import run_writer
 from src.dedup import dedup
 from src.llm import load_config
-from src.schemas import ExtractorOut, Item, JuryOut, OrgFeedback, PillarMap, RefereeDirect, WriterOut, set_addressees
+from src.schemas import Evidence, ExtractorOut, Item, JuryOut, OrgFeedback, PillarMap, RefereeDirect, WriterOut, set_addressees
 from src.sections import split_task
 from src.store import cached_step, save_result, save_step
+
+
+EMPTY_REQUEST = "Фідбек порожній: що викладач хоче зробити з цим завданням?"
+EMPTY_TO_TEACHER = ("Відгук надійшов порожнім. Що зробити з цим завданням: взяти як є, "
+                    "змінити (що саме) чи не брати?")
+
+
+def empty_feedback_result(case_id: str) -> OrgFeedback:
+    """Empty or whitespace-only feedback: requests_changes + one clarify item, decided by code."""
+    org = OrgFeedback(id=case_id, teacher_stance="requests_changes", feedback="", teacher_quote="")
+    org.items = set_addressees([Item(
+        n=1, decision="clarify", request=EMPTY_REQUEST,
+        reason="The feedback file is empty, so there is nothing to decide on.",
+        evidence=Evidence(teacher_quote="", proposal_quote=""))])
+    org.to_chiron, org.to_teacher = None, EMPTY_TO_TEACHER
+    return org
 
 
 def process(case_id: str, task_md: str, feedback_raw: str, mode: str, cut: bool,
@@ -25,6 +41,11 @@ def process(case_id: str, task_md: str, feedback_raw: str, mode: str, cut: bool,
         return cached_step(mode, case_id, name, fn, schema, fresh=name.split("_")[0] in fresh)
     struct = split_task(task_md)
     save_step(mode, case_id, "struct", struct)
+    if not feedback_raw.strip():  # no model calls at all (no pillar/jury either)
+        org = empty_feedback_result(case_id)
+        save_step(mode, case_id, "router", org)
+        save_result(mode, org)
+        return org
     jury_on = str(load_config().get("jury", "on")).lower() in ("on", "true")
 
     with ThreadPoolExecutor(max_workers=3) as pool:

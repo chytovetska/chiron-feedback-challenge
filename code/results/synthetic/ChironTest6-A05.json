@@ -1,0 +1,24 @@
+{
+  "id": "ChironTest6-A05",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Фідбек порожній: що викладач хоче зробити з цим завданням?",
+      "sections": [],
+      "principles": [],
+      "decision": "clarify",
+      "addressee": "teacher",
+      "reason": "The feedback file is empty, so there is nothing to decide on.",
+      "evidence": {
+        "teacher_quote": "",
+        "proposal_quote": ""
+      }
+    }
+  ],
+  "to_chiron": null,
+  "to_teacher": "Відгук надійшов порожнім. Що зробити з цим завданням: взяти як є, змінити (що саме) чи не брати?",
+  "jury_notes": [],
+  "feedback": "",
+  "teacher_quote": ""
+}
