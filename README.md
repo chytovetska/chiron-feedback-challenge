@@ -185,6 +185,7 @@ These are known errors from the eval (`code/eval/errors.md`):
 - **Haiku run predates the last fixes.** The main Haiku run on the 25 cases was made before the Router fixes (label normalization, empty feedback) and before the output length limits. Only the synthetic T6-A05 and the Sonnet reference run use the current code.
 - **Small sample.** 25 + 5 cases is enough to see failure types, not for stable percentages: one item is about 4 points of decision accuracy.
 - **No live dialogue.** The teacher's answer to a clarify question is not handled; the system only produces the question.
+- **Verbosity.** Even with code-enforced length limits (to_teacher ≤ 3 sentences, to_chiron ≤ 5 lines), outputs are still wordier than I want: polite filler, restating the request. Not fixed due to time. Next step: a stricter Writer prompt with 1–2 target examples of the ideal terse reply, and a word budget (e.g. to_teacher ≤ 40 words) checked by code.
 
 ## Repo map
 
