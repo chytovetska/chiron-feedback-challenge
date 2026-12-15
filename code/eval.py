@@ -80,12 +80,15 @@ def evaluate(labels: dict, how: str) -> None:
                 errs.append(f"- stance: label `{lab['teacher_stance']}` vs predicted `{res['teacher_stance']}`")
             L, P = lab.get("items", []), res.get("items", [])
             mp = edir / "matching_m2o" / mode / f"{cid}.json"
-            if mp.exists():
-                pairs = [tuple(x) for x in json.loads(mp.read_text(encoding="utf-8"))]
+            # cache is valid only for the same label and predicted requests (labels get edited)
+            key = {"label": [x["request"] for x in L], "pred": [x["request"] for x in P]}
+            cached = json.loads(mp.read_text(encoding="utf-8")) if mp.exists() else None
+            if isinstance(cached, dict) and {k: cached.get(k) for k in key} == key:
+                pairs = [tuple(x) for x in cached["pairs"]]
             else:
                 pairs = match_llm(L, P) if how == "llm" else match_fuzzy(L, P)
                 mp.parent.mkdir(parents=True, exist_ok=True)
-                mp.write_text(json.dumps(pairs), encoding="utf-8")
+                mp.write_text(json.dumps({**key, "pairs": pairs}, ensure_ascii=False, indent=1), encoding="utf-8")
             groups: dict[int, list[int]] = {}
             for i, j in pairs:
                 groups.setdefault(i, []).append(j)

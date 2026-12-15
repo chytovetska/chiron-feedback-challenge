@@ -13,6 +13,7 @@ Steps:
    - refuse: the change breaks a principle, e.g. removes the check on new/held-out data or the student's own decision. Name the principle and quote the proposal section it would break. If fitting, suggest an acceptable alternative in to_teacher.
    - clarify: it is impossible to tell what to change.
    If you are not sure what exactly the teacher asks for, or the decision depends on information that is not in the text, choose clarify and ask one short question. Do not invent an edit.
+   If you are not sure which decision fits, or the answer depends on information not in the text, choose clarify and ask one short question. Do not invent an edit.
    Also check whether what the teacher asks for is already in the proposal.
    reason: one sentence. evidence.teacher_quote and evidence.proposal_quote: verbatim substrings copied from the feedback and the proposal (proposal_quote may be "" only when no section is relevant). sections: proposal section names (e.g. "The question", "The held-out check", "DATA"). principles: short names of the Chiron principles involved.
 5. Texts:

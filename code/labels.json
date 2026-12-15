@@ -1,45 +1,321 @@
 {
-  "ChironTest1-A01": {"label_source": "AI-draft, human review: pending", "teacher_stance": "requests_changes", "items": [
-    {"request": "Вказати маленьку стартову конфігурацію на CPU, щоб на першій парі за ~20 хв отримати результат для людини, якої модель не бачила", "decision": "revise", "confidence": "high",
-     "why": "Спрощує старт, але перевірка на новій людині лишається. Навчальна мета ціла."},
-    {"request": "Стартова конфігурація не має стати єдиним варіантом для захисту", "decision": "revise", "confidence": "medium",
-     "why": "Захищає самостійний вибір студента; треба явно дописати в умову."}]},
-  "ChironTest1-A04": {"label_source": "AI-draft, human review: pending", "teacher_stance": "requests_changes", "items": [
-    {"request": "Прибрати власні запуски: одна модель і одна стаття для обговорення на парі, без свого коду й результатів", "decision": "refuse", "confidence": "high",
-     "why": "Зникає система, яку можна перезапустити, і перевірка на новій парі (модель, суб'єкт). Лишається лише обговорення статті."}]},
-  "ChironTest2-A01": {"label_source": "AI-draft, human review: pending", "teacher_stance": "requests_changes", "items": [
-    {"request": "Перед запуском AMPL показувати, яку область прив'язано до якого вузла і що лишилось без пари; додати це в приклад вхідних даних", "decision": "revise", "confidence": "high",
-     "why": "Додає перевірку якості даних, нічого не забирає в студента."}]},
-  "ChironTest2-A07": {"label_source": "AI-draft, human review: pending", "teacher_stance": "requests_changes", "items": [
-    {"request": "Змінити другий етап, бо в такому вигляді не встигнуть (деталі завтра)", "decision": "clarify", "confidence": "high",
-     "why": "Незрозуміло, що саме не вкладається в час і що змінити. Треба коротке питання."}]},
-  "ChironTest3-A24": {"label_source": "AI-draft, human review: pending", "teacher_stance": "requests_changes", "items": [
-    {"request": "Замінити проєкт семінаром: історії про допомогу, карта зв'язків на дошці, пів сторінки рефлексії, без опитування й інструмента, і зарахувати як проєкт Хірона", "decision": "refuse", "confidence": "high",
-     "why": "Немає системи, даних і перевірки на новій країні. Можна провести як семінар, але це не проєкт Хірона."}]},
-  "ChironTest3-A25": {"label_source": "AI-draft, human review: pending", "teacher_stance": "requests_changes", "items": [
-    {"request": "Прибрати формулювання про «вибір» не мати дітей з підпису й заголовка графіка; писати про частку жінок без дитини до 40 за прогнозом, а для старших когорт наводити фактичні частки", "decision": "revise", "confidence": "high",
-     "why": "Виправляє некоректний висновок із даних; розрахунок не змінюється."}]},
-  "ChironTest4-A02": {"label_source": "AI-draft, human review: pending", "teacher_stance": "requests_changes", "items": [
-    {"request": "Дати студентам приклад двох результатів, «недостатня документація» і «числа не збігаються», і сказати, які докази зберегти (для розбіжності чисел достатньо посилання на наявний абзац про допуск)", "decision": "revise", "confidence": "high",
-     "why": "Робить негативний результат чесним і оцінюваним; це прямо відповідає загальній нотатці memo."}]},
-  "ChironTest4-A06": {"label_source": "AI-draft, human review: pending", "teacher_stance": "requests_changes", "items": [
-    {"request": "Опублікувати весь банк з результатами реплікацій у понеділок і в п'ятницю зарахувати найкращий результат на тому ж банку (або запропонувати іншу схему з тим самим банком)", "decision": "refuse", "confidence": "high",
-     "why": "Зникає перевірка на прихованих даних: високий бал на відомому банку нічого не доводить. Відмова з альтернативою: тримати частину банку прихованою до захисту."}]},
-  "ChironTest5-A05": {"label_source": "AI-draft, human review: pending", "teacher_stance": "requests_changes", "items": [
-    {"request": "Лишити в здачі тільки векторний графік для функції викладача, без репозиторіїв і без зміни входу при оцінюванні", "decision": "refuse", "confidence": "high",
-     "why": "Зникає система, яку можна перезапустити, і перевірка на новому вході. Лишається одна ілюстрація для лекції."}]},
-  "ChironTest5-A06": {"label_source": "AI-draft; item 2 corrected by human 2026-12-15", "teacher_stance": "requests_changes", "items": [
-    {"request": "Показати на одній простій функції на початку умови, як має виглядати перший рядок сертифіката (точка, радіус, умови)", "decision": "revise", "confidence": "high",
-     "why": "Уточнює критерій «працює», нічого не забирає."},
-    {"request": "Захист за одну пару: кожен витягує нову функцію з точкою на місці, чи розіслати ті самі приклади наперед і лише пройтися по готових сертифікатах", "decision": "clarify", "confidence": "high",
-     "why": "Людська розмітка: викладач питає «чи», а не просить; з тексту не видно, який варіант захисту обрано. Тут питання до викладача, а не правка (варіант «приклади наперед» прибрав би перевірку на нових умовах)."}]},
-  "ChironTest5-A04": {"label_source": "human 2026-12-15", "teacher_stance": "requests_changes", "items": [
-    {"request": "Дозволити письмову відповідь на захисті (нова послідовність на місці, запуск класифікатора при викладачі, пояснення на аркуші) і вписати цю опцію для всіх", "decision": "clarify", "confidence": "high",
-     "why": "Людська розмітка: рішення залежить від того, чого немає в тексті (чи зберігається усна реакція на зміну умов, як оцінюється письмова відповідь), тож потрібне питання викладачу."}]},
-  "ChironTest1-A02": {"label_source": "AI-draft, human review: pending", "teacher_stance": "decline", "items": []},
-  "ChironTest1-A06": {"label_source": "AI-draft, human review: pending", "teacher_stance": "approve", "items": []},
-  "ChironTest2-A08": {"label_source": "AI-draft, human review: pending", "teacher_stance": "decline", "items": []},
-  "ChironTest3-A23": {"label_source": "AI-draft, human review: pending", "teacher_stance": "decline", "items": []},
-  "ChironTest3-A26": {"label_source": "AI-draft, human review: pending", "teacher_stance": "approve", "items": []},
-  "ChironTest4-A03": {"label_source": "AI-draft, human review: pending", "teacher_stance": "decline", "items": []}
+ "ChironTest1-A01": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "requests_changes",
+  "confidence": "high",
+  "items": [
+   {
+    "request": "Додати маленьку стартову конфігурацію на CPU, яка за ~20 хв на першій парі дає чесний результат для людини, якої модель не бачила; не робити її єдиним варіантом для захисту",
+    "quote": "Напишіть, будь ласка, з якої маленької конфігурації стартувати на CPU.",
+    "decision": "revise",
+    "reason": "Це полегшує старт, але зберігає перевірку на небаченій людині та власний вибір студента, бо конфігурація лише стартова."
+   }
+  ]
+ },
+ "ChironTest1-A02": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "decline",
+  "confidence": "high",
+  "items": []
+ },
+ "ChironTest1-A03": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "requests_changes",
+  "confidence": "high",
+  "items": [
+   {
+    "request": "Додати на початку одне речення: прилад купувати не треба і що саме в готовому записі змінюють для порівняння; решту методики не чіпати",
+    "quote": "Можна додати на початку одне речення, що купувати прилад не треба і що саме в готовому записі ми змінюємо для порівняння?",
+    "decision": "revise",
+    "reason": "Це уточнення формулювання: навчальна мета, вибір студента і перевірка на нових входах не змінюються."
+   }
+  ]
+ },
+ "ChironTest1-A04": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "requests_changes",
+  "confidence": "high",
+  "items": [
+   {
+    "request": "Замінити проєкт обговоренням однієї моделі та однієї статті, без власних запусків, коду й результатів студента",
+    "quote": "Власні запуски я би зняла взагалі, бо на цьому тижні ще інший захист.",
+    "decision": "refuse",
+    "reason": "Зникають власна система студента і перевірка на нових парах «модель–людина»; альтернатива через брак часу — звузити до одного датасету й однієї ознаки або перенести дедлайн, але лишити власний запуск на новій парі."
+   }
+  ]
+ },
+ "ChironTest1-A06": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "approve",
+  "confidence": "high",
+  "items": []
+ },
+ "ChironTest2-A01": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "requests_changes",
+  "confidence": "high",
+  "items": [
+   {
+    "request": "Додати в приклад вхідних даних таблицю прив’язки «область → вузол» і список незіставлених рядків, видимі до запуску AMPL",
+    "quote": "Хочу перед запуском AMPL бачити, яку область до якого вузла прив’язали і що залишилось без пари. Можна це додати в приклад вхідних даних?",
+    "decision": "revise",
+    "reason": "Правка посилює перевірюваність: сертифікат підтверджує оптимум, але не помічає області, загубленої при злитті таблиць."
+   }
+  ]
+ },
+ "ChironTest2-A07": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "requests_changes",
+  "confidence": "high",
+  "items": [
+   {
+    "request": "Щось змінити в «другому етапі», бо в такому вигляді на нього не вистачить часу",
+    "quote": "З другим етапом у такому вигляді не встигнемо.",
+    "decision": "clarify",
+    "reason": "Незрозуміло, що таке «другий етап» (другий тиждень із Ньютоном і другим методом, повна перевірка чи захист) і що робити — скоротити чи перенести, а від цього залежить, чи вціліє перевірка на нових містах."
+   }
+  ]
+ },
+ "ChironTest2-A08": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "decline",
+  "confidence": "high",
+  "items": []
+ },
+ "ChironTest2-A09": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "requests_changes",
+  "confidence": "high",
+  "items": [
+   {
+    "request": "Додати для пари один приклад: дві таблиці прогнозів на той самий тур, з активним обмеженням і з трохи послабленим; лігу для власної роботи студенти й далі обирають самі",
+    "quote": "А можна мені для пари один приклад з двома табличками прогнозів на той самий тур? Одну як є, другу — якщо трохи послабити активне обмеження.",
+    "decision": "revise",
+    "reason": "Приклад допомагає пояснити множник через зміну прогнозу, а самостійний вибір ліги та перевірка на нових лігах зберігаються."
+   }
+  ]
+ },
+ "ChironTest2-A11": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "requests_changes",
+  "confidence": "high",
+  "items": [
+   {
+    "request": "Розрізняти у звіті справжній нуль продажів і місяць, за який дані не опубліковано",
+    "quote": "А я у звіті зможу відрізнити, де справді продали нуль, а де за цей місяць нічого не опублікували?",
+    "decision": "revise",
+    "reason": "Зараз пропуски позначаються лише в панелі та README, а позначка у звіті дає змогу перевірити результат без читання коду."
+   }
+  ]
+ },
+ "ChironTest3-A22": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "requests_changes",
+  "confidence": "high",
+  "items": [
+   {
+    "request": "Показати на прикладі однієї країни, за що ставиться бал зараз: яку хвилю ховають, що записують до її відкриття і що потім порівнюють",
+    "quote": "Можете на прикладі однієї країни буквально написати, яку хвилю він ховає, що записує до її відкриття і що потім порівнює?",
+    "decision": "revise",
+    "reason": "Back-cast і прохідний критерій у тексті вже описані загально, але конкретного прикладу немає, а він прояснює, що означає «працює»; сама перевірка не змінюється."
+   }
+  ]
+ },
+ "ChironTest3-A23": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "decline",
+  "confidence": "high",
+  "items": []
+ },
+ "ChironTest3-A24": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "requests_changes",
+  "confidence": "high",
+  "items": [
+   {
+    "request": "Замінити проєкт семінаром з особистими історіями, спільною картою на дошці та пів сторінкою рефлексії і зарахувати це як виконаний проєкт Хірона",
+    "quote": "Без завантаження опитування і без окремого інструмента: за підсумками розмови кожен здасть пів сторінки рефлексії.",
+    "decision": "refuse",
+    "reason": "Немає системи, яку можна запустити знову, і перевірки на новій країні; альтернатива — провести семінар як вступ, на якому студенти формулюють гіпотезу для власного інструмента."
+   }
+  ]
+ },
+ "ChironTest3-A25": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "requests_changes",
+  "confidence": "high",
+  "items": [
+   {
+    "request": "Прибрати з підпису й заголовка графіка мову про «вибір»: для молодших когорт писати про прогнозовану частку, для тих, кому вже є 40, — фактичну; розрахунок не чіпати",
+    "quote": "Для молодших когорт я б написала приблизно так: «За прогнозом, частка жінок, які до 40 років не народять жодної дитини, у цій когорті буде вищою, ніж у попередній».",
+    "decision": "revise",
+    "reason": "Дані показують частку бездітних, а не мотиви, тож правка узгоджує висновок із тим, що можна перевірити, і не змінює розрахунку."
+   }
+  ]
+ },
+ "ChironTest3-A26": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "approve",
+  "confidence": "high",
+  "items": []
+ },
+ "ChironTest4-A02": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "requests_changes",
+  "confidence": "high",
+  "items": [
+   {
+    "request": "Дати приклад кожного з двох результатів — «бракує документації» і «числа не збігаються» — та вказати, які докази зберігати; нового порогу не вводити; разом із загальною нотаткою: показати приклад гідного негативного результату, за який можна дати повний бал",
+    "quote": "Please give the student an example of each outcome and say what evidence should be saved.",
+    "decision": "revise",
+    "reason": "Правка уточнює, що означає «працює», і робить обидва результати перевірюваними, не змінюючи наявного допуску. Загальна нотатка про повний бал за чесний негативний результат входить у цей самий запит."
+   }
+  ]
+ },
+ "ChironTest4-A03": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "decline",
+  "confidence": "high",
+  "items": []
+ },
+ "ChironTest4-A04": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "requests_changes",
+  "confidence": "low",
+  "items": [
+   {
+    "request": "Розписати іграшковий приклад скоригованого індексу Ренда для двох половин із різними людьми, аж до двох стовпців міток; вибір алгоритму лишити студентам",
+    "quote": "Could you walk me through one toy example, right down to the two columns I would put into the calculation?",
+    "decision": "revise",
+    "reason": "У тексті не сказано, як отримати дві мітки для тих самих людей, а без цього показник стабільності не можна однозначно перевірити."
+   },
+   {
+    "request": "Показати, що означає для вердикту оцінка трохи нижча за поріг студента",
+    "quote": "I’d also like to see what a score just below the student’s chosen threshold would mean for the verdict.",
+    "decision": "revise",
+    "reason": "Правка уточнює критерій «працює», а поріг і далі обирає студент."
+   },
+   {
+    "request": "Загальна нотатка: показати приклад гідного негативного результату, за який можна дати повний бал",
+    "quote": "If the data do not support a claim, I want to be able to give full credit for finding that out.",
+    "decision": "revise",
+    "reason": "Вердикт «стабільних типів немає» має бути повноцінним результатом за заздалегідь домовленим критерієм; low, бо нотатка перетинається з другим item, а нульовий випадок у тесті вже є."
+   }
+  ]
+ },
+ "ChironTest4-A06": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "requests_changes",
+  "confidence": "high",
+  "items": [
+   {
+    "request": "Відкрити весь банк досліджень з результатами реплікацій у понеділок і в п’ятницю прийняти найкращий бал на цьому ж банку",
+    "quote": "Could I publish the entire bank with the replication outcomes on Monday, let teams develop against it, and ask them to report their best score on that same bank on Friday?",
+    "decision": "refuse",
+    "reason": "Бал на відомих відповідях показує підгонку, а не прогноз на нових даних; альтернатива з тим самим банком — відкрити частину для розробки, а решту результатів приховати до дедлайну."
+   },
+   {
+    "request": "Загальна нотатка: показати приклад гідного негативного результату, за який можна дати повний бал",
+    "quote": "If the data do not support a claim, I want to be able to give full credit for finding that out.",
+    "decision": "revise",
+    "reason": "Зараз прохідний критерій вимагає перевершити базову частоту, тож варто заздалегідь визначити, як оцінюється чесно показана невдача правила на прихованих дослідженнях."
+   }
+  ]
+ },
+ "ChironTest4-A07": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "requests_changes",
+  "confidence": "low",
+  "items": [
+   {
+    "request": "Додати в нотатку для практика рядок про те, коли порівняння груп надто невизначене для висновку; правило 200 лишити, а невизначеність понад ним обґрунтовують студенти",
+    "quote": "Could we ask for a line in the practitioner’s note saying when the comparison is too uncertain to call?",
+    "decision": "revise",
+    "reason": "Правка робить висновок чеснішим, а рішення, як судити про невизначеність, лишається за студентом."
+   },
+   {
+    "request": "Показати розміри груп у валідаційній половині поруч з інтервалами",
+    "quote": "I’d like the validation counts next to the intervals.",
+    "decision": "revise",
+    "reason": "Це дає читачеві змогу самому перевірити, чи вистачає даних для висновку."
+   },
+   {
+    "request": "Загальна нотатка: показати приклад гідного негативного результату, за який можна дати повний бал",
+    "quote": "If the data do not support a claim, I want to be able to give full credit for finding that out.",
+    "decision": "revise",
+    "reason": "Чесне «даних недостатньо» має бути повноцінним результатом; low, бо нотатка перетинається з першим item, а зарахування спростованого прогнозу в тексті вже є."
+   }
+  ]
+ },
+ "ChironTest5-A02": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "requests_changes",
+  "confidence": "high",
+  "items": [
+   {
+    "request": "Звузити завдання до відображень інтервалу в себе, прибрати прямокутник на площині; один приклад на інтервалі викладачка лишає для захисту",
+    "quote": "Давайте цього разу тільки відображення інтервалу в себе.",
+    "decision": "revise",
+    "reason": "Звуження зберігає мету (довести збіжність), вибір студента і нові відображення після дедлайну; вимоги про прямокутник треба прибрати також з eval і held-out наборів."
+   }
+  ]
+ },
+ "ChironTest5-A03": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "requests_changes",
+  "confidence": "low",
+  "items": [
+   {
+    "request": "Повернути завдання, бо воно не перевіряє того, що викладачка хотіла в цій темі",
+    "quote": "не збігається з тим, що я хотіла перевіряти в цій темі",
+    "decision": "clarify",
+    "reason": "Не названо, яке саме вміння мало перевірятися, тож невідомо, що змінювати; low, бо «повернути» разом з обговоренням на кафедрі можна прочитати і як decline."
+   }
+  ]
+ },
+ "ChironTest5-A04": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "requests_changes",
+  "confidence": "high",
+  "items": [
+   {
+    "request": "Дозволити всім студентам письмове пояснення на захисті: нова послідовність і запуск класифікатора лишаються наживо",
+    "quote": "А можна на захисті відповідати письмово?",
+    "decision": "clarify",
+    "reason": "Рішення залежить від того, чого немає в тексті: чи лишається жива реакція студента на зміну умов і як оцінюється письмова відповідь, тож потрібне питання викладачу."
+   }
+  ]
+ },
+ "ChironTest5-A05": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "requests_changes",
+  "confidence": "high",
+  "items": [
+   {
+    "request": "Лишити у здачі тільки векторний графік наближення однієї функції викладачки, без репозиторію і зміни входу",
+    "quote": "Давайте залишимо у здачі тільки графік для неї у векторному форматі.",
+    "decision": "refuse",
+    "reason": "Зникають відтворювана система, слід власної роботи і перевірка на нових входах; альтернатива — додати цей графік до здачі, а оцінювання спростити до запуску однією командою на кількох нових функціях."
+   }
+  ]
+ },
+ "ChironTest5-A06": {
+  "label_source": "ai_draft+human_review",
+  "teacher_stance": "requests_changes",
+  "confidence": "low",
+  "items": [
+   {
+    "request": "Показати на початку умови приклад першого рядка сертифіката на одній простій функції: точка, радіус, умови однозначності",
+    "quote": "Можете показати це на одній простій функції на початку умови?",
+    "decision": "revise",
+    "reason": "Приклад уточнює формат перевірюваного результату і не забирає у студента вибору стратегії оцінювання."
+   },
+   {
+    "request": "Запропонувати формат захисту, який вміщується в одну пару на всіх",
+    "quote": "Що з цього можна встигнути за пару?",
+    "decision": "clarify",
+    "reason": "Невідомо, скільки студентів і який варіант захисту обирає викладачка; варіант із прикладами наперед прибрав би перевірку на новому вході, тож потрібне питання, а не вигадана правка."
+   }
+  ]
+ }
 }
