@@ -35,9 +35,9 @@ flowchart LR
   D -.-> W
   W --> WC[checks: ≤3 sentences, ≤5 bullets, no Chiron text without revise]:::code
   WC --> OUT[/results/&lt;mode&gt;/&lt;id&gt;.json/]
-  classDef ai fill:#e8f0ff,stroke:#4a6fd0
-  classDef code fill:#eef7ea,stroke:#4c9a3c
-  classDef off fill:#f4f4f4,stroke:#999,stroke-dasharray:4 3,color:#888
+  classDef ai fill:#dbe7ff,stroke:#3b5bb5,color:#0b1f4d
+  classDef code fill:#dff0d8,stroke:#3d7d2f,color:#12320b
+  classDef off fill:#ececec,stroke:#777,stroke-dasharray:4 3,color:#444
 ```
 
 Blue boxes are LLM calls, green boxes are code, and dashed grey boxes are disabled by default. When a code check fails, the model gets one retry with the error text; if that also fails, the case fails visibly instead of returning unchecked output.
