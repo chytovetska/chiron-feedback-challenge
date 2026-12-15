@@ -13,7 +13,7 @@ models:                    # provider -> tier -> LiteLLM model id
   openai:                  # IDs to verify before running
     light: openai/gpt-6-luna
     strong: openai/gpt-6.3-astra
-  google:                  # Google AI (Gemini models); LiteLLM route prefix is gemini/, key GEMINI_API_KEY
+  google:                  # Google AI (Gemini models); LiteLLM route prefix is gemini/, key GOOGLE_API_KEY
     light: gemini/gemini-3.8-flash
     strong: gemini/gemini-3.8-flash      # temp: gemini-4-hydrogen overloaded (503); restore later
   mock:                    # answers from fixtures/<agent>[.<Schema>].json

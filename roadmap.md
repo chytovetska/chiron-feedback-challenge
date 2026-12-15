@@ -15,7 +15,7 @@
 Прочитай architecture_v4.md (розділ 5), INSTRUCTIONS.md, CHIRON.md, cases/index.json.
 Створи скелет Python-проєкту:
 - requirements.txt (litellm, pyyaml, python-dotenv, pydantic)
-- .env.example (ANTHROPIC_API_KEY / OPENAI_API_KEY / GEMINI_API_KEY), .gitignore з .env
+- .env.example (ANTHROPIC_API_KEY / OPENAI_API_KEY / GOOGLE_API_KEY), .gitignore з .env
 - config.yaml: provider, mode (extractor|direct), temperature 0, мапа provider→{light,strong}, мапа agent→tier (з розділу 5)
 - src/llm.py: call_llm(agent: str, system: str, user: str, schema: type[BaseModel]) -> BaseModel. Модель за config. JSON-вихід, валідація pydantic, 1 ретрай з текстом помилки при невалідному JSON.
 - src/io.py: load_case(id) з cases/index.json; save_step(mode, id, step, obj) -> runs/<mode>/<id>/<step>.json

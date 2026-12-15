@@ -16,6 +16,9 @@ from pydantic import BaseModel, ValidationError
 ROOT = Path(__file__).resolve().parent.parent
 _USAGE_LOCK = Lock()
 load_dotenv(ROOT / ".env")
+# provider google: the key is GOOGLE_API_KEY in .env; LiteLLM's gemini/ route reads it under another name
+if os.getenv("GOOGLE_API_KEY"):
+    os.environ.setdefault("GEMINI_API_KEY", os.environ["GOOGLE_API_KEY"])
 
 
 @lru_cache
