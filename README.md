@@ -109,7 +109,7 @@ Labels: `code/labels.json`, 25 cases, 23 items: 15 revise, 4 refuse, 4 clarify; 
 
 Both direct runs make the same 2 decision errors: T5-A04 and T5-A06, where the label is clarify and the agent chose revise. With Sonnet on Referee and Jury there are no extra items and fewer splits, but decision accuracy is the same, at 5x the cost of the Haiku direct + baseline runs together. The Sonnet run uses the current code (Router fixes and length limits): its requests average 12.5 words (max 15), against 22.2 (max 45) in the Haiku run.
 
-`decision acc` is computed on matched items only. On all 23 label items, correct decisions are: direct Haiku 21, direct Sonnet-ref 21, baseline Sonnet 20, baseline Haiku 15. The single-prompt baseline on Sonnet decides well on what it finds, but it misses 2 label items (two T4-A06 / T5-A06 requests that it folded into others), while both direct runs match all 23. The main configuration stays direct on Haiku: same correct decisions as direct with Sonnet, at about 1/5 of the cost.
+`decision acc` is computed on matched items only. On all 23 label items, correct decisions are: direct Haiku 21, direct Sonnet-ref 21, baseline Sonnet 20, baseline Haiku 15. The single-prompt baseline on Sonnet decides well on what it finds, but it misses 2 label items (the T4-A06 general note and the T5-A06 certificate example), while both direct runs match all 23. The main configuration stays direct on Haiku: same correct decisions as direct with Sonnet, at about 1/5 of the cost.
 
 **Synthetic blind test** (`code/eval/cases_synthetic`, gold in `code/eval/gold_synthetic.json`): 5 new pairs, written after the system was built and run without code changes.
 
