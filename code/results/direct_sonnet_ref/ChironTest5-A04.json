@@ -1,0 +1,29 @@
+{
+  "id": "ChironTest5-A04",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Дозволити письмову відповідь на захисті для всіх студентів, з новою послідовністю на місці.",
+      "sections": [
+        "check"
+      ],
+      "principles": [
+        "agreed_check",
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Письмове пояснення замість усного зберігає живий запуск класифікатора на непобаченій послідовності та власне пояснення студента, тож змінюється лише формат відповіді.",
+      "evidence": {
+        "teacher_quote": "А можна на захисті відповідати письмово?",
+        "proposal_quote": "the teacher names one held-out sequence, the student runs the classifier, explains the dual witness or the epsilon, and makes one live change"
+      }
+    }
+  ],
+  "to_chiron": "- Section 'check': allow a written answer at the defense for all students; the teacher gives a new held-out sequence on site, and the student runs the classifier live in front of the teacher and writes the explanation on the spot. Keep the live rerun on the unseen sequence and the student's own explanation (dual witness or epsilon, one live change).",
+  "to_teacher": "Письмова форма відповіді на захисті приймається для всіх студентів, без окремого погодження. Умова: нову послідовність ви даєте на місці, студент запускає класифікатор при вас і одразу письмово пояснює висновок. Зміну буде внесено в розділ перевірки.",
+  "jury_notes": [],
+  "feedback": "А можна на захисті відповідати письмово? Нову послідовність даю на місці, студент при мені запускає класифікатор і тут же на аркуші пояснює, звідки взявся такий висновок.\n\nМаю конкретну людину на увазі, але я б одразу вписала цю опцію для всіх, щоб не довелося окремо просити при всій групі.",
+  "teacher_quote": "я б одразу вписала цю опцію для всіх"
+}

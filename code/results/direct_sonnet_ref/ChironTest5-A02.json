@@ -1,0 +1,53 @@
+{
+  "id": "ChironTest5-A02",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Звузити область до відображень замкненого інтервалу в себе, без прямокутника в площині.",
+      "sections": [
+        "question",
+        "outcome_and_test",
+        "data",
+        "system",
+        "eval_set",
+        "held_out_check"
+      ],
+      "principles": [
+        "agreed_check",
+        "rerunnable_system",
+        "open_question"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Звуження області до інтервалу зберігає питання про збіжність, власний вибір методу студентом і перевірку на невідомих відображеннях, тож це можна зробити.",
+      "evidence": {
+        "teacher_quote": "Давайте цього разу тільки відображення інтервалу в себе.",
+        "proposal_quote": ""
+      }
+    },
+    {
+      "n": 2,
+      "request": "Залишити один приклад на інтервалі викладачці для захисту.",
+      "sections": [
+        "check",
+        "held_out_check"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Захист на відображенні, яке називає викладачка, уже є в пропозиції, тому достатньо зазначити, що це відображення на інтервалі.",
+      "evidence": {
+        "teacher_quote": "Один приклад на інтервалі я собі залишу на захист.",
+        "proposal_quote": "the teacher names one held-out map, the student runs the certifier"
+      }
+    }
+  ],
+  "to_chiron": "- Sections question, outcome_and_test, data, system, eval_set, held_out_check: narrow the scope to self-maps of a closed interval into itself, with no rectangle in the plane; keep the agreed check, the rerunnable system, and the open question (the student chooses the method and is checked on unseen maps).\n- Sections check, held_out_check: state that the one teacher-named held-out map is a self-map of the interval; keep the agreed check (teacher names the map, student runs the certifier).",
+  "to_teacher": "Приймаємо звуження до відображень замкненого інтервалу в себе та один приклад на інтервалі для вашого захисту; передаємо на переробку. Прямокутник у площині в цій версії не розглядається. Питань немає.",
+  "jury_notes": [],
+  "feedback": "Ні, я, мабуть, невдало пояснила на зустрічі. Прикладів можна хоч десять, я про прямокутник :)\n\nДавайте цього разу тільки відображення інтервалу в себе. Поки ми з ними випишемо все для двох координат, на запитання «а чому воно взагалі збігається?» знову залишиться хвилина в кінці пари. Один приклад на інтервалі я собі залишу на захист.",
+  "teacher_quote": "Давайте цього разу тільки відображення інтервалу в себе"
+}

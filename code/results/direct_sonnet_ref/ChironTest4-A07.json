@@ -1,0 +1,48 @@
+{
+  "id": "ChironTest4-A07",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Додати в записку для практика рядок про випадки, коли порівняння надто невизначене; поріг 200 лишити.",
+      "sections": [
+        "system",
+        "agents_and_prompts",
+        "outcome_and_test"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "A line on when a comparison is too uncertain to call, with the 200 cut-off kept and the student justifying the uncertainty judgement, keeps the student's own criterion and the check on held-out data.",
+      "evidence": {
+        "teacher_quote": "Could we ask for a line in the practitioner’s note saying when the comparison is too uncertain to call?",
+        "proposal_quote": "the group loss table reports every group with at least 200 validation respondents, with an interval"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Показувати кількість респондентів валідаційної половини поруч з інтервалами в таблиці втрат.",
+      "sections": [
+        "system",
+        "outcome_and_test"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Adding validation counts next to each interval only makes the group loss table more transparent and leaves the re-run check unchanged.",
+      "evidence": {
+        "teacher_quote": "I’d like the validation counts next to the intervals.",
+        "proposal_quote": "the group loss table (per-group correlation with the full score, per-group reliability, d on the full scale and on each short form, per-item differential functioning flags, each with an interval)"
+      }
+    }
+  ],
+  "to_chiron": "- Section system, agents_and_prompts, outcome_and_test (practitioner's note): add a line stating when a short-form comparison is too uncertain to call; keep the 200 validation-respondent cut-off; the student justifies their uncertainty judgement above it; the held-out re-run check stays.\n- Section system, outcome_and_test (group loss table): show the validation respondent count next to each interval; the re-run check stays unchanged.",
+  "to_teacher": "Both requests are accepted and passed to Chiron: a line in the practitioner's note on when a comparison is too uncertain to call, with the 200 cut-off kept, and validation counts shown next to the intervals in the group loss table. Nothing is refused in this round, and no clarification is needed.",
+  "jury_notes": [],
+  "feedback": "I tried reading these five briefs as the person who will have to mark the work. What I am missing in several places is an example of a perfectly respectable negative result. The students in this group are quite good at making output look convincing. If the data do not support a claim, I want to be able to give full credit for finding that out. Below are my notes by proposal. The requests are different even where the marking concern is the same.\n\nA07 / Short form of a scale — provisional request\n\nOne of the groups in my trial run had 215 respondents in the validation half, so it cleared the 200 cut-off. The two groups had almost identical correlations with the full scale. My colleague took that as a reason to recommend the short form for both. I’m less sure. The interval for the smaller group was wide enough that I’d hesitate to recommend it to anyone on that evidence. Could we ask for a line in the practitioner’s note saying when the comparison is too uncertain to call? I’d like the validation counts next to the intervals. Keep the 200 rule as it stands and let the students justify how they judge uncertainty above that cut-off.\n\nFor the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs.",
+  "teacher_quote": "Could we ask for a line in the practitioner's note saying when the comparison is too uncertain to call?"
+}

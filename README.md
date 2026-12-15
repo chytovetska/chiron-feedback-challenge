@@ -1,20 +1,175 @@
-# Хірон · Агент для роботи з відгуками викладачів
+# Chiron feedback agent
 
-Викладач прочитав завдання Хірона і написав «забагато». Що саме варто скоротити? А якщо він назвав конкретну проблему, чи можна вже передавати завдання на доопрацювання? Ваше тестове — побудувати систему, яка вирішує, що робити з такими повідомленнями.
+A teacher reads a task proposal written by Chiron and sends feedback. This system takes **one proposal + one feedback text**. It decides what happens to each request and writes the text for whoever acts next. The original assignment is in [README_KSE.md](README_KSE.md) and [INSTRUCTIONS.md](INSTRUCTIONS.md).
 
-1. Прочитайте [інструкцію до тестового](INSTRUCTIONS.md). Дедлайн — **вівторок, 15 грудня 2026 року, 23:59 за Києвом**.
-2. Ознайомтеся з [принципами Хірона](CHIRON.md). Вони допоможуть оцінювати запропоновані зміни.
-3. Відкрийте [індекс кейсів](cases/index.json). Кожен запис містить ID і шляхи до двох файлів від кореня пакета: англомовної пропозиції Хірона та відгуку українською або англійською. Іноді кілька кейсів посилаються на один лист або документ. У такому разі ID завдання підкаже, яку частину відповіді опрацювати.
+**Video (≤ 2 min):** _link to be added_
 
-Для здачі запишіть відео до двох хвилин. Покажіть роботу системи щонайменше на двох різних завданнях (можна на трьох). У Google Drive відкрийте перегляд за посиланням для всіх користувачів із поштою в домені КШЕ.
+## What it does
 
-|Курс|Пропозиції та відгуки|
-|-|-:|
-|[ChironTest1 · Neural Computer Science](cases/ChironTest1/)|5 пар|
-|[ChironTest2 · Quantitative Decision Models](cases/ChironTest2/)|5 пар|
-|[ChironTest3 · Society in Data](cases/ChironTest3/)|5 пар|
-|[ChironTest4 · Behavioural Measurement](cases/ChironTest4/)|5 пар|
-|[ChironTest5 · Mathematical Structures](cases/ChironTest5/)|5 пар|
+- **Teacher stance**, one per case: `approve` (nothing to change), `decline` (the teacher will not take the task), or `requests_changes`.
+- **Decision per request**, one per teacher request:
+  - `revise`: goes to Chiron.
+  - `refuse`: the change would break a Chiron principle, so the teacher gets the reason and, where possible, an alternative.
+  - `clarify`: the teacher gets one short question.
+- **Texts:**
+  - `to_chiron`: bullets for revise items, in English.
+  - `to_teacher`: at most 3 sentences, in the language of the feedback.
+  - `approve` and `decline` close the case with a short confirmation and no Chiron text.
+- **Evidence:** every item carries verbatim quotes from the feedback and from the proposal, so you can see which words drove the decision.
 
-Пропозиції взято з пілотних курсів. Назви й коди курсів замінено, імена викладачів прибрано. Файли містять текст завдань і критерії оцінювання. Службові записи генератора опущено. Усі відгуки вигадані для цього тестового й відтворюють різні формати викладацьких відповідей. Дати, обсяг робіт і вимоги всередині пропозицій стосуються відповідних навчальних курсів. Для вашого тестового діє інструкція вище.
+```mermaid
+flowchart LR
+  IN[/proposal + feedback/] --> E{empty feedback?}
+  E -- yes --> C0[requests_changes + 1 clarify]:::code
+  E -- no --> S[split proposal into 16 sections]:::code
+  S --> R[Router: cut this task's part of a shared letter, teacher stance]:::ai
+  S --> P[Pillar: where each principle lives in the proposal]:::ai
+  S --> J[Jury: independent principle check, no feedback]:::ai
+  L[find task label, e.g. Cyrillic А02]:::code --> R
+  R -- requests_changes --> F[Referee: items revise / refuse / clarify]:::ai
+  P --> F
+  R -- approve / decline --> W
+  F --> Q[checks: quotes verbatim, length, principle keys, addressee]:::code
+  J --> D[dedup jury vs items]:::code
+  Q --> W[Writer: to_chiron, to_teacher]:::ai
+  D --> W
+  W --> WC[checks: ≤3 sentences, ≤5 bullets, no Chiron text without revise]:::code
+  WC --> OUT[/results/&lt;mode&gt;/&lt;id&gt;.json/]
+  classDef ai fill:#e8f0ff,stroke:#4a6fd0
+  classDef code fill:#eef7ea,stroke:#4c9a3c
+```
 
+Blue boxes are LLM calls and green boxes are code. When a code check fails, the model gets one retry with the error text; if that also fails, the case fails visibly instead of returning unchecked output.
+
+## Quickstart
+
+```bash
+cd code
+python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
+cp .env.example .env          # set ANTHROPIC_API_KEY (provider in config.yaml)
+
+# a new pair of texts
+.venv/bin/python run.py --task path/task.md --feedback path/feedback.txt --id ChironTest2-A07
+# all 25 cases from cases/index.json
+.venv/bin/python run.py --all
+# no API key: canned outputs
+LLM_PROVIDER=mock .venv/bin/python run.py --all
+```
+
+`--id` ends with the task label (for example `A07`). With `--id`, the Router cuts that task's part out of a letter that covers several tasks; general remarks in the letter are kept.
+
+Example (`ChironTest2-A07`: "I'm not happy with stage 2, I'll write details tomorrow"):
+
+```
+== ChironTest2-A07: requests_changes, 1 items (#1 clarify)
+-> Teacher: Поки не можу прийняти зміни до другого етапу, бо з відгуку не видно, що саме треба змінити. Уточніть, будь ласка, що саме змінити в другому етапі: дедлайн, обсяг робіт чи вимоги ...
+```
+
+The full result goes to `results/<mode>/<id>.json`: stance, items with decision, reason, principles, sections and quotes, plus `to_chiron`, `to_teacher` and jury notes. Every step is also saved to `runs/<mode>/<id>/<step>.json` and reused as a cache; `--fresh router,referee,...` recomputes the listed steps. Tests run without API calls: `python -m unittest discover tests`.
+
+## Config
+
+`code/config.yaml`:
+- `provider`: anthropic, gemini, openai via LiteLLM, or mock.
+- `models.light` / `models.strong` and a model tier per agent.
+- `mode`: `direct` (main) or `extractor` (old, kept for comparison).
+- `jury`: on or off.
+- `max_tokens` per agent.
+
+`baseline.py` is a single-prompt baseline: one LLM call per case. `CHIRON_CONFIG=<file>` or `--config <file>` picks another config, for example `config_sonnet_ref.yaml`, and `--out <name>` writes to a separate results folder.
+
+Default: every agent on `claude-haiku-5-5`. The reference run puts Referee and Jury on `claude-sonnet-5-5`.
+
+## Rationale
+
+- **Direct, not extractor.** The first design split the feedback into requests and judged each one separately. It cut single requests into pieces: T3-A24 gave 6 items, T1-A04 gave 5, and the pieces got contradicting decisions. Now one Referee call sees the whole (cut) feedback and applies "one request = one item".
+- **Clarify when unsure.** If the decision depends on information that is not in the text, the agent asks one question instead of inventing an edit. An unclear stance is not a separate value: it is `requests_changes` + one clarify item.
+- **Code checks instead of trust:**
+  - every quote must be verbatim, after normalizing quotes, dashes, Markdown and Cyrillic look-alikes;
+  - a refuse needs a principle and a quote of the broken section;
+  - length limits (request ≤ 15 words, reason = 1 sentence, `to_teacher` ≤ 3 sentences, `to_chiron` ≤ 5 one-line bullets);
+  - no Chiron text without a revise item.
+- **Decided by code, no LLM:**
+  - empty or whitespace-only feedback gives `requests_changes` + clarify;
+  - the task label is found by code even when written with a Cyrillic "А" or a space;
+  - addressees: revise goes to Chiron, everything else to the teacher.
+- **Cheap model by default.** Haiku with these checks reaches the numbers below for about $0.18 for all 25 cases (direct + baseline).
+
+## Results
+
+Labels: `code/labels.json`, 25 cases, 23 items: 15 revise, 4 refuse, 4 clarify; stances: 19 requests_changes, 4 decline, 2 approve. Evaluation: `python eval.py --labels labels.json`. Items are matched many-to-one, so one label item can be covered by several predicted items. In the tables, `missed` means a label item with no match, and `extra` means a predicted item with no label.
+
+| run | stance acc | decision acc | matched | split | missed | extra | cost |
+|---|---|---|---|---|---|---|---|
+| direct, Haiku | 1.00 | 0.913 | 23/23 | 5 | 0 | 3 | $0.18 (direct + baseline) |
+| direct, Sonnet on Referee + Jury | 1.00 | 0.913 | 23/23 | 3 | 0 | 0 | $0.96 |
+| baseline (1 prompt), Haiku | 1.00 | 0.789 | 19/23 | 6 | 4 | 2 | included above |
+
+Both direct runs make the same 2 decision errors: T5-A04 and T5-A06, where the label is clarify and the agent chose revise. With Sonnet on Referee and Jury there are no extra items and fewer splits, but decision accuracy is the same, at 5x the cost of the Haiku direct + baseline runs together. The Sonnet run uses the current code (Router fixes and length limits): its requests average 12.5 words (max 15), against 22.2 (max 45) in the Haiku run.
+
+**Synthetic blind test** (`code/eval/cases_synthetic`, gold in `code/eval/gold_synthetic.json`): 5 new pairs, written after the system was built and run without code changes.
+
+- Stance 4/5 at first. The empty feedback in T6-A05 crashed the Router.
+- After the two code fixes (empty feedback, label normalization): stance **5/5**, decisions **9/9**.
+- Cost: $0.023, and the rerun of T6-A05 cost $0 (no model calls).
+
+## Jury
+
+The Jury reads only the proposal, never the feedback, and reports explicit principle violations. Its notes are passed to the Writer, minus the notes that a Referee item already covers. The notes are optional context and never decide anything. `code/eval/jury.md` checks whether a jury flag predicts the cases where eval found an error:
+
+| run | jury notes | cases flagged | eval error cases | precision | recall |
+|---|---|---|---|---|---|
+| direct, Haiku jury | 12 | 9 / 25 | 5 | 2/9 = 0.22 | 2/5 = 0.40 |
+| direct, Sonnet jury | 2 | 2 / 25 | 2 | 0/2 = 0.00 | 0/2 = 0.00 |
+
+The jury does not predict pipeline errors. That is expected: the errors are about reading the teacher's intent (revise vs clarify), which the jury never sees. The Sonnet jury is much stricter (2 notes against 12). The jury is useful as a second, independent look at the proposal, not as a confidence signal.
+
+## What the agent refuses
+
+The agent refuses a teacher's request when it would remove what makes the task a Chiron task (see [CHIRON.md](CHIRON.md)):
+- the open question;
+- a system that another person can re-run;
+- the agreed check on new data;
+- the student's own work with AI;
+- learning from variety.
+
+Examples:
+- T3-A24 replaces the data system with a seminar of stories, so there is nothing to re-run or recompute.
+- A defence format that pre-circulates the examples removes the live check on a new case.
+
+The refusal says which principle breaks and, where possible, suggests an acceptable version. The teacher's own `decline` (not taking the task) is a different thing: the case is closed with a confirmation.
+
+## Failure modes
+
+These are known errors from the eval (`code/eval/errors.md`):
+- **Extra items.** The Referee sometimes turns a remark into an extra request (T1-A04 "read the paper's code", T4-A06 general note about the bank).
+- **Revise vs clarify on borderline requests.** T5-A04: the label is clarify, the agent chose revise. T5-A06: one request was split into refuse + clarify.
+- **The matcher in eval is itself an LLM.** It can mis-match; one known case is T5-A03 in baseline.
+- **Model variance.** Claude 5.5 runs at temperature 1, so a rerun can change a borderline decision.
+
+## Limitations
+
+- **Labels.** The labels were drafted by Claude Opus 5.5 and reviewed by a human only selectively (`code/eval/labels_review.md`), so they are not an independent gold standard.
+- **Haiku run predates the last fixes.** The main Haiku run on the 25 cases was made before the Router fixes (label normalization, empty feedback) and before the output length limits. Only the synthetic T6-A05 and the Sonnet reference run use the current code.
+- **Small sample.** 25 + 5 cases is enough to see failure types, not for stable percentages: one item is about 4 points of decision accuracy.
+- **No live dialogue.** The teacher's answer to a clarify question is not handled; the system only produces the question.
+
+## Repo map
+
+```
+code/
+  run.py, baseline.py, eval.py      entry points
+  config.yaml, config_sonnet_ref.yaml
+  prompts/                          one prompt per agent
+  src/pipeline.py                   orchestration; src/agents/*.py: one module per agent + its code checks
+  src/text.py                       quote normalization, label finding, length helpers
+  src/llm.py                        call_llm: provider-agnostic, JSON schema, retry, usage log
+  labels.json                       labels for the 25 cases
+  eval/                             eval_summary.csv, errors.md, process_errors.md, jury.md, synthetic cases + gold
+  results/<mode>/                   final outputs (direct, direct_sonnet_ref, baseline, synthetic)
+  runs/<mode>/<id>/                 every step's output
+  tests/                            unittest, no API calls
+dev_log.md                          engineering log + process errors (spotted by human / by AI)
+ai_logs/                            exports of the AI conversations used during development
+architecture_v4.md, roadmap.md      design notes
+```

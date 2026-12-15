@@ -18,6 +18,10 @@ models:                    # provider -> tier -> LiteLLM model id
     light: mock
     strong: mock
 
+max_tokens:                # per-agent output cap INCLUDING thinking tokens; above observed max (writer 1302, referee 3034 on Haiku)
+  writer: 1500
+  referee: 3500
+
 jury: on                   # on | off (extra agent, block 10)
 
 agents:                    # agent -> tier

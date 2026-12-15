@@ -4,7 +4,7 @@ import json
 from src.agents.common import load_prompt
 from src.llm import call_llm
 from src.schemas import Item, JuryNote, OrgFeedback, WriterOut
-from src.text import sentence_count
+from src.text import bullet_lines, sentence_count
 
 PROMPT = load_prompt("writer")
 
@@ -30,6 +30,8 @@ def run_writer(org: OrgFeedback, items: list[Item], jury_notes: list[JuryNote]) 
             errs.append(f"to_teacher has {sentence_count(o.to_teacher)} sentences; at most 3")
         if has_revise and not (o.to_chiron or "").strip():
             errs.append("there are revise items but to_chiron is empty")
+        if has_revise and o.to_chiron and len(bullet_lines(o.to_chiron)) > 5:
+            errs.append(f"to_chiron has {len(bullet_lines(o.to_chiron))} lines; at most 5 bullets, one line each")
         return "; ".join(errs) or None
 
     out = call_llm("writer", PROMPT, user, WriterOut, check)

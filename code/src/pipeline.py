@@ -35,8 +35,10 @@ def empty_feedback_result(case_id: str) -> OrgFeedback:
 
 
 def process(case_id: str, task_md: str, feedback_raw: str, mode: str, cut: bool,
-            fresh: frozenset[str] = frozenset()) -> OrgFeedback:
-    """fresh: step names to recompute despite the cache (referee also covers referee_<n>)."""
+            fresh: frozenset[str] = frozenset(), out: str | None = None) -> OrgFeedback:
+    """fresh: step names to recompute despite the cache (referee also covers referee_<n>).
+    out: folder name for runs/ and results/ (default: mode), e.g. direct_sonnet_ref."""
+    logic_mode, mode = mode, out or mode
     def step(name, fn, schema=None):
         return cached_step(mode, case_id, name, fn, schema, fresh=name.split("_")[0] in fresh)
     struct = split_task(task_md)
@@ -56,7 +58,7 @@ def process(case_id: str, task_md: str, feedback_raw: str, mode: str, cut: bool,
         items: list[Item] = []
         if org.teacher_stance == "requests_changes":
             pillar = f_pillar.result()
-            if mode == "extractor":
+            if logic_mode == "extractor":
                 ext = step("extractor", lambda: run_extractor(org.feedback, struct), ExtractorOut)
                 for it in ext.items:
                     items.append(step(f"referee_{it.n}",

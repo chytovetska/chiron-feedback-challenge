@@ -1,0 +1,63 @@
+{
+  "id": "ChironTest3-A24",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Замінити побудову системи семінаром: історії про допомогу і спільна карта на дошці.",
+      "sections": [
+        "question",
+        "system",
+        "outcome_and_test",
+        "agents_and_prompts",
+        "hand_in",
+        "weekly_log"
+      ],
+      "principles": [
+        "rerunnable_system",
+        "agreed_check",
+        "own_ai_work"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "Заміна прибирає систему, яку можна запустити знову, перевірку через числовий файл і захищену роботу студента з ШІ, бо без опитування й інструмента немає що відтворити чи перерахувати.",
+      "evidence": {
+        "teacher_quote": "Без завантаження опитування і без окремого інструмента: за підсумками розмови кожен здасть пів сторінки рефлексії.",
+        "proposal_quote": "Each student builds a small social capital mapper from one data file."
+      }
+    },
+    {
+      "n": 2,
+      "request": "Зарахувати семінарну роботу як виконаний проєкт Хірона.",
+      "sections": [
+        "outcome_and_test",
+        "held_out_check",
+        "hand_in"
+      ],
+      "principles": [
+        "agreed_check",
+        "rerunnable_system",
+        "own_ai_work"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "Зарахування як виконаного проєкту без перерахунку на новій країні, журналу ШІ та пропуску еталонного набору позбавило б проєкт обов'язкових перевірок.",
+      "evidence": {
+        "teacher_quote": "Можемо записати її як виконаний проєкт Хірона?",
+        "proposal_quote": "Test: On the deadline commit, run from a clean clone on the held-out country"
+      }
+    }
+  ],
+  "to_chiron": null,
+  "to_teacher": "Замінити систему семінаром не можна: без опитування й інструмента немає, що запустити повторно і перевірити числовим файлом, а самостійну роботу студента з ШІ не буде підтверджено журналом. Зарахувати семінарну роботу як виконаний проєкт Хірона не можна, бо тоді випадуть перерахунок на новій країні та журнал ШІ. Семінар можна провести окремо від проєкту, а його рефлексії не зараховувати як виконання проєкту.",
+  "jury_notes": [
+    {
+      "section": "eval_set",
+      "principle": "agreed_check",
+      "issue": "The eval set is run on every version against the same country the student already knows and tunes against, so the pass count can rise without the system generalising to data the student has not seen.",
+      "proposal_quote": "The eval runs on every version and the pass count, out of four, is logged per commit."
+    }
+  ],
+  "feedback": "Маю зустрічну пропозицію для семінару. Нехай кожен принесе коротку історію про допомогу, яку отримав або надав, а ми разом побудуємо на дошці карту зв’язків. Без завантаження опитування і без окремого інструмента: за підсумками розмови кожен здасть пів сторінки рефлексії. Для мого семінару це була б хороша робота. Можемо записати її як виконаний проєкт Хірона?",
+  "teacher_quote": "Маю зустрічну пропозицію для семінару"
+}

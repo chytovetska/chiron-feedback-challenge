@@ -1,0 +1,28 @@
+{
+  "id": "ChironTest1-A03",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Додати на початку речення: купувати прилад не треба, у готовому записі змінюємо умови для порівняння.",
+      "sections": [
+        "question"
+      ],
+      "principles": [
+        "open_question"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Це пояснювальне речення на початку не змінює ні питання студента, ні перевірку, ні систему, тож його можна додати, не порушуючи жодного принципу.",
+      "evidence": {
+        "teacher_quote": "Можна додати на початку одне речення, що купувати прилад не треба і що саме в готовому записі ми змінюємо для порівняння?",
+        "proposal_quote": "What could a machine infer about a person from a cheap EEG cap, and under what conditions does that inference stop working?"
+      }
+    }
+  ],
+  "to_chiron": "- Section \"question\": add one opening sentence stating that no device purchase is needed and that the ready recording is where the conditions are changed for comparison; keep the open question and the rest of the methodology unchanged.",
+  "to_teacher": "Прийнято: на початку розділу додамо одне речення, що купувати прилад не потрібно і що в готовому записі змінюємо умови для порівняння. Решта методики залишається без змін.",
+  "jury_notes": [],
+  "feedback": "A03. Тут я сама неправильно прочитала назву й уже встигла сказати групі, що потрібен дешевий шолом :) Бачу тепер, що працюємо із записами. Можна додати на початку одне речення, що купувати прилад не треба і що саме в готовому записі ми змінюємо для порівняння? Решту методики через мій коментар чіпати не варто.",
+  "teacher_quote": "Можна додати на початку одне речення, що купувати прилад не треба і що саме в готовому записі ми змінюємо для порівняння?"
+}

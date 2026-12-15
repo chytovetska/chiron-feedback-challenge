@@ -20,6 +20,16 @@
 - decision: label `clarify` vs predicted `tie` — Запропонувати формат захисту, який вміщується в одну пару на всіх  
   model reason: Pre-circulating the examples and only walking through prepared certificates removes the in-room check on a new map that the defence depends on, which is the agreed test of whether the student can produce the certificate themselves.
 
+## direct_sonnet_ref
+
+### ChironTest5-A04
+- decision: label `clarify` vs predicted `revise` — Дозволити всім студентам письмове пояснення на захисті: нова послідовність і запуск класифікатора лишаються наживо  
+  model reason: Письмове пояснення замість усного зберігає живий запуск класифікатора на непобаченій послідовності та власне пояснення студента, тож змінюється лише формат відповіді.
+
+### ChironTest5-A06
+- decision: label `clarify` vs predicted `revise` — Запропонувати формат захисту, який вміщується в одну пару на всіх  
+  model reason: Живий захист на новій функції без ШІ можна стиснути за часом (проста функція при n=2, одна зміна точки чи стратегії), бо код уже перевіряє TA на шести прихованих картах, а роздавати приклади наперед і лише переглядати готові сертифікати не можна, бо зникне доказ власної роботи.
+
 ## baseline
 
 ### ChironTest1-A04
@@ -52,23 +62,3 @@
 ### ChironTest5-A06
 - decision: label `revise` vs predicted `clarify` — Показати на початку умови приклад першого рядка сертифіката на одній простій функції: точка, радіус, умови однозначності  
   model reason: Приклад сертифіката не змінює перевірку, але зарезервований worked example у правилах не можна показувати студентам, тож неясно, чи можна взяти іншу просту функцію.
-
-## Помилки агента (процес розробки)
-
-### Process errors: spotted by human
-
-| # | Що | Як виправили |
-|---|---|---|
-| H2 | Extractor дробить одне прохання на кілька items (T3-A24: 6, T1-A04: 5) | Extractor вимкнено, основний режим direct + правило «одне прохання = один item» |
-| H4 | stance unclear дублює clarify, eval рахує 2 хибні помилки | unclear прибрано, лишився лише clarify item |
-
-### Process errors: spotted by AI
-
-| # | Що | Як виправили |
-|---|---|---|
-| A3 | Моделі можуть вигадувати цитати | Quote check кодом (quote_ok) |
-| A4 | Агент ніколи не обирає clarify (T2-A07) | Правило clarify. На Sonnet/Haiku T2-A07 → clarify |
-| A5 | Extractor узяв загальну нотатку T4 за головне прохання (T4-A06) | Знято разом з Extractor |
-| A13 | Поле request англійською | Правило мови в промпті (частково: T4-A06) |
-| A14 | Порожній фідбек → падіння Router (T6-A05) | Код: requests_changes + clarify без LLM |
-| A15 | Кирилична «А» в ID спільного листа | Нормалізація ID кодом |

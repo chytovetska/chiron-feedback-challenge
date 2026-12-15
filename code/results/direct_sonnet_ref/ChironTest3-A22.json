@@ -1,0 +1,55 @@
+{
+  "id": "ChironTest3-A22",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Показати, за що саме ставиться бал, якщо прогноз на 2036 не перевірити.",
+      "sections": [
+        "outcome_and_test",
+        "grade_weight",
+        "check"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Бал ставлять за перевірювані речі (відтворення трьох чисел, back-cast на прихованій хвилі, відмову на країні з однією хвилею), тож потрібно зробити це видимим на початку, а не змінювати перевірку.",
+      "evidence": {
+        "teacher_quote": "За що конкретно я сьогодні поставлю бал?",
+        "proposal_quote": "the back-cast range covers the observed latest-wave value for at least two of the three measures and the range width is printed"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Дати приклад back-cast для однієї країни: яку хвилю ховає, що записує, що порівнює.",
+      "sections": [
+        "outcome_and_test",
+        "eval_set"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Back-cast уже описано (прихована остання хвиля, прогноз за попередніми, діапазон поруч зі спостережуваним значенням), тому достатньо додати короткий приклад і вказати, де він у тексті.",
+      "evidence": {
+        "teacher_quote": "Можете на прикладі однієї країни буквально написати, яку хвилю він ховає, що записує до її відкриття і що потім порівнює?",
+        "proposal_quote": "the system hides the latest wave, forecasts it from earlier waves, and prints the forecast range next to the observed value for each of the three measures"
+      }
+    }
+  ],
+  "to_chiron": "- Розділи outcome_and_test, grade_weight, check: на початку показати, за що ставиться бал (відтворення трьох чисел, back-cast на прихованій хвилі, відмова на країні з однією хвилею), без прив'язки до перевірки прогнозу на 2036; зберегти agreed_check.\n- Розділи outcome_and_test, eval_set: додати короткий приклад back-cast для однієї країни (яку хвилю приховано, що записано до відкриття, що порівнюється) на основі вже наявного опису; зберегти agreed_check.",
+  "to_teacher": "Back-cast уже описано в розділах outcome_and_test та eval_set (прихована остання хвиля, прогноз за попередніми, діапазон поруч зі спостережуваним значенням), і до цього додамо конкретний приклад на одній країні. Бал ставитиметься за перевірювані речі (відтворення трьох чисел, back-cast на прихованій хвилі, відмова на країні з однією хвилею), а не за сам прогноз на 2036 рік, і ці умови буде винесено на початок розділу outcome_and_test.",
+  "jury_notes": [
+    {
+      "section": "agents_and_prompts",
+      "principle": "rerunnable_system",
+      "issue": "The system reads only frozen aggregate extracts, yet the unseen held-out country is named after the deadline and respondent-level data may not be committed. A clean clone therefore cannot run a new country without extracts for it.",
+      "proposal_quote": "pulls the country's series by cohort and wave from the frozen aggregate extracts"
+    }
+  ],
+  "feedback": "Думки після читання, можливо, я пропустила потрібний абзац. Приходить до мене студент з прогнозом на 2036 рік. Він дуже добре розповідає, чому сценарій правдоподібний, і мені особисто близька його інтерпретація. За що конкретно я сьогодні поставлю бал? До 2036-го ми обоє не чекатимемо :)\n\nУ тексті далі бачила слово back-cast. Можете на прикладі однієї країни буквально написати, яку хвилю він ховає, що записує до її відкриття і що потім порівнює? Якщо це вже є, просто покажіть де. Поки що не розсилаю групі.",
+  "teacher_quote": "Можете на прикладі однієї країни буквально написати"
+}

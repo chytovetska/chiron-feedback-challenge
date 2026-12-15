@@ -27,6 +27,14 @@ def is_verbatim(quote: str, source: str) -> bool:
     return bool(q) and q in norm(source)
 
 
+def word_count(s: str) -> int:
+    return len(s.split())
+
+
+def bullet_lines(s: str) -> list[str]:
+    return [l for l in s.splitlines() if l.strip()]
+
+
 def norm_label(s: str) -> str:
     """Task label in one form: Cyrillic look-alikes -> Latin, upper case, no spaces,
     no leading zeros: "а 02", "А2", "a02", "A02" -> "A2"."""

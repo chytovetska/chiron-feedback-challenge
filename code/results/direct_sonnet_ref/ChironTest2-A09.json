@@ -1,0 +1,49 @@
+{
+  "id": "ChironTest2-A09",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Додати для пари один приклад: дві таблиці прогнозів на один тур, з послабленим обмеженням.",
+      "sections": [
+        "check",
+        "system",
+        "outcome_and_test"
+      ],
+      "principles": [
+        "agreed_check",
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Приклад із двома таблицями (за замовчуванням і з послабленим активним обмеженням) відповідає живій зміні на захисті й не ламає перевірку на нових даних.",
+      "evidence": {
+        "teacher_quote": "А можна мені для пари один приклад з двома табличками прогнозів на той самий тур? Одну як є, другу — якщо трохи послабити активне обмеження.",
+        "proposal_quote": ""
+      }
+    },
+    {
+      "n": 2,
+      "request": "Нехай студенти самі вибирають лігу для своєї роботи.",
+      "sections": [
+        "data",
+        "eval_set"
+      ],
+      "principles": [
+        "open_question"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "У пропозиції студент уже сам обирає ліги для eval-набору, тож достатньо зробити це явнішим, а контрольні ліги лишаються за викладачем.",
+      "evidence": {
+        "teacher_quote": "Лігу для своєї роботи хай вибирають самі, будь ласка.",
+        "proposal_quote": "Five past league-weeks from two leagues, each forecast only from data before that week by a tested filter"
+      }
+    }
+  ],
+  "to_chiron": "- In sections check, system and outcome_and_test: add one example with two forecast tables for the same round, one with the default setup and one with the active constraint relaxed, keeping the agreed check and the rerunnable system.\n- In sections data and eval_set: state explicitly that students choose the league(s) for their own work, while the control leagues stay set by the teacher.",
+  "to_teacher": "Приклад із двома таблицями прогнозів на один тур (за замовчуванням і з послабленим активним обмеженням) додамо, перевірка на нових даних при цьому не змінюється. Вибір ліги зробимо явним: студенти обирають її самі для своєї роботи, а контрольні ліги лишаються за викладачем.",
+  "jury_notes": [],
+  "feedback": "На полях біля «binding constraints»\n\nА можна мені для пари один приклад з двома табличками прогнозів на той самий тур? Одну як є, другу — якщо трохи послабити активне обмеження. Хочу ткнути в конкретний матч і спитати, чому в них змінилися шанси на перемогу. Бо про множники минулого разу мені всі гарно розказали, а далі тиша.\n\nЛігу для своєї роботи хай вибирають самі, будь ласка.",
+  "teacher_quote": "А можна мені для пари один приклад з двома табличками прогнозів на той самий тур?"
+}

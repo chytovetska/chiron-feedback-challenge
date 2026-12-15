@@ -6,7 +6,7 @@ from src.llm import call_llm
 from src.principles import PRINCIPLES, principles_legend
 from src.schemas import ExtItem, Item, PillarMap, RefereeDirect
 from src.sections import SECTION_KEYS, format_struct
-from src.text import is_verbatim
+from src.text import is_verbatim, sentence_count, word_count
 
 BASE = load_prompt("referee").replace("{principles}", principles_legend())
 PROMPT_ITEM = BASE + "\n\n" + load_prompt("referee_item")
@@ -25,6 +25,10 @@ def _item_errors(it: Item, feedback: str, task_md: str) -> list[str]:
     bad_p = [p for p in it.principles if p not in PRINCIPLES]
     if bad_p:
         errs.append(f"item {it.n}: unknown principle keys {bad_p}; allowed: {list(PRINCIPLES)}")
+    if word_count(it.request) > 15:
+        errs.append(f"item {it.n}: request has {word_count(it.request)} words; at most 15")
+    if sentence_count(it.reason) > 1:
+        errs.append(f"item {it.n}: reason has {sentence_count(it.reason)} sentences; exactly one")
     bad_s = [s for s in it.sections if s not in SECTION_KEYS]
     if bad_s:
         errs.append(f"item {it.n}: unknown section keys {bad_s}")

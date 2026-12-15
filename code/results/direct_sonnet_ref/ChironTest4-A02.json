@@ -1,0 +1,31 @@
+{
+  "id": "ChironTest4-A02",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Add worked examples of 'insufficient documentation' versus 'numbers disagree', and what evidence to save.",
+      "sections": [
+        "outcome_and_test",
+        "held_out_check",
+        "rails"
+      ],
+      "principles": [
+        "agreed_check",
+        "own_ai_work"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Naming a documentation gap as a legitimate negative result, with examples and saved evidence, keeps the held-out check, the tolerance and the logged own work intact, and the proposal already says the engine reports a missing variable instead of filling it.",
+      "evidence": {
+        "teacher_quote": "Please give the student an example of each outcome and say what evidence should be saved.",
+        "proposal_quote": "No invented data to fill gaps when a variable is missing; the engine reports the gap instead"
+      }
+    }
+  ],
+  "to_chiron": "- Sections outcome_and_test, held_out_check, rails: add worked examples of 'insufficient documentation' versus 'numbers disagree' and the evidence to save for each; keep the held-out check, the tolerance and the logged own work unchanged.",
+  "to_teacher": "Accepted: worked examples of 'insufficient documentation' and 'numbers disagree', with the evidence to save for each, will be added to the outcome, held-out check and rails sections. The held-out check, the existing tolerance and the logged own work stay as they are.",
+  "jury_notes": [],
+  "feedback": "I tried reading these five briefs as the person who will have to mark the work. What I am missing in several places is an example of a perfectly respectable negative result. The students in this group are quite good at making output look convincing. If the data do not support a claim, I want to be able to give full credit for finding that out. Below are my notes by proposal. The requests are different even where the marking concern is the same.\n\nA02 / Reproducing a published finding — return for editing\n\nI tested the input instructions with a colleague. We picked an open paper, found a CSV, and only then realised that the response categories were described in a supplement we could not download. Is that a failed reproduction? As an assessor I would record “insufficient documentation”. That is different from “the numbers disagree”. Please give the student an example of each outcome and say what evidence should be saved. If the existing tolerance already deals with a genuine numerical discrepancy, a pointer to that paragraph will do. I do not need a new threshold. I can prepare two complete input folders and one deliberately incomplete one.\n\nFor the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs.",
+  "teacher_quote": "A02 / Reproducing a published finding — return for editing"
+}

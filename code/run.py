@@ -27,6 +27,8 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--id", help="case id; with --task/--feedback lets the Router cut a shared letter")
     p.add_argument("--mode", choices=["extractor", "direct"], help="overrides config.yaml mode")
     p.add_argument("--all", action="store_true", help="run all cases from cases/index.json")
+    p.add_argument("--out", help="folder name for runs/ and results/ (default: the mode), e.g. direct_sonnet_ref")
+    p.add_argument("--config", help="config file in code/ (default config.yaml), e.g. config_sonnet_ref.yaml")
     p.add_argument("--fresh", default="", help="comma-separated steps to recompute despite the cache, e.g. router,referee,writer")
     args = p.parse_args()
     if not args.all and not (args.task and args.feedback):
@@ -44,7 +46,12 @@ def show(r) -> None:
 
 def main() -> None:
     args = parse_args()
+    if args.config:
+        import os
+        os.environ["CHIRON_CONFIG"] = args.config
+        load_config.cache_clear()
     mode = args.mode or load_config()["mode"]
+    out = args.out or mode
     fresh = frozenset(s.strip() for s in args.fresh.split(",") if s.strip())
     if args.all:
         failed = []
@@ -52,20 +59,20 @@ def main() -> None:
             cid = c["id"]
             try:
                 case = load_case(cid)
-                r = process(cid, case["task"], case["feedback"], mode, cut=True, fresh=fresh)
+                r = process(cid, case["task"], case["feedback"], mode, cut=True, fresh=fresh, out=out)
                 print(f"{cid}: {r.teacher_stance}, {len(r.items)} items")
             except Exception as e:  # one case must not stop --all
                 failed.append(cid)
-                err = step_path(mode, cid, "error").with_suffix(".txt")
+                err = step_path(out, cid, "error").with_suffix(".txt")
                 err.parent.mkdir(parents=True, exist_ok=True)
                 err.write_text(traceback.format_exc(), encoding="utf-8")
                 print(f"{cid}: FAILED {type(e).__name__}: {str(e)[:150]}")
-        print(f"\nsummary: {write_summary(mode)}; failed: {failed or 'none'}")
+        print(f"\nsummary: {write_summary(out)}; failed: {failed or 'none'}")
     else:
         task_p, fb_p = resolve(args.task), resolve(args.feedback)
         cid = args.id or f"new-{task_p.parent.name}-{task_p.stem}"
-        r = process(cid, task_p.read_text(encoding="utf-8"), fb_p.read_text(encoding="utf-8"), mode, cut=bool(args.id), fresh=fresh)
-        write_summary(mode)
+        r = process(cid, task_p.read_text(encoding="utf-8"), fb_p.read_text(encoding="utf-8"), mode, cut=bool(args.id), fresh=fresh, out=out)
+        write_summary(out)
         show(r)
 
 

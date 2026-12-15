@@ -20,7 +20,8 @@ load_dotenv(ROOT / ".env")
 
 @lru_cache
 def load_config() -> dict:
-    with open(ROOT / "config.yaml", encoding="utf-8") as f:
+    # CHIRON_CONFIG=config_sonnet_ref.yaml picks another config file (relative to code/)
+    with open(ROOT / os.getenv("CHIRON_CONFIG", "config.yaml"), encoding="utf-8") as f:
         cfg = yaml.safe_load(f)
     # env overrides, e.g. LLM_PROVIDER=mock python run.py ...
     cfg["provider"] = os.getenv("LLM_PROVIDER", cfg["provider"])
@@ -51,7 +52,7 @@ def _extract_json(text: str) -> str:
     return text[start : end + 1] if start != -1 and end > start else text
 
 
-def _completion(model: str, messages: list[dict], cfg: dict):
+def _completion(model: str, messages: list[dict], cfg: dict, max_tokens: int | None = None):
     """litellm.completion with a per-request timeout and retries on transient errors."""
     import litellm  # lazy: slow import
 
@@ -71,6 +72,7 @@ def _completion(model: str, messages: list[dict], cfg: dict):
                 messages=messages,
                 temperature=cfg.get("temperature", 0),
                 timeout=cfg.get("timeout", 120),
+                **({"max_tokens": max_tokens} if max_tokens else {}),
             )
         except transient as e:
             if attempt == retries:
@@ -153,7 +155,7 @@ def call_llm(
         if cfg["provider"] == "mock":
             raw = _mock_reply(agent, user, schema)
         else:
-            resp = _completion(model_for(agent), messages, cfg)
+            resp = _completion(model_for(agent), messages, cfg, (cfg.get("max_tokens") or {}).get(agent))
             _log_usage(agent, model_for(agent), resp)
             raw = resp.choices[0].message.content or ""
         try:

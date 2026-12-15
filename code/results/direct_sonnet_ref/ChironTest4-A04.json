@@ -1,0 +1,49 @@
+{
+  "id": "ChironTest4-A04",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Add a toy example showing which two label columns enter the adjusted Rand index.",
+      "sections": [
+        "agents_and_prompts",
+        "outcome_and_test"
+      ],
+      "principles": [
+        "agreed_check",
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "An explanation of how the two halves' solutions are matched and compared for the split-half index makes the check clearer without changing the student's choices or the held-out test.",
+      "evidence": {
+        "teacher_quote": "Could you walk me through one toy example, right down to the two columns I would put into the calculation?",
+        "proposal_quote": ""
+      }
+    },
+    {
+      "n": 2,
+      "request": "Show what a score just below the student's threshold means for the verdict.",
+      "sections": [
+        "outcome_and_test",
+        "agents_and_prompts"
+      ],
+      "principles": [
+        "agreed_check",
+        "open_question"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Stating that a score below the student's own threshold gives the verdict 'no stable types', a fully creditable negative result, keeps the student's threshold and the null check intact.",
+      "evidence": {
+        "teacher_quote": "I’d also like to see what a score just below the student’s chosen threshold would mean for the verdict.",
+        "proposal_quote": ""
+      }
+    }
+  ],
+  "to_chiron": "- Sections agents_and_prompts and outcome_and_test: add a toy example (ten respondents split into two sets of five) showing the two label columns entered into the adjusted Rand index; preserve agreed_check and rerunnable_system.\n- Sections outcome_and_test and agents_and_prompts: state that a score below the student's own threshold gives the verdict 'no stable types', a creditable negative result; preserve agreed_check and open_question.",
+  "to_teacher": "Both requests are accepted and passed to Chiron for revision: a toy example showing which two label columns enter the adjusted Rand index, and a statement of what a score below the student's threshold means for the verdict. Nothing is refused in this round, and no clarification questions are open.",
+  "jury_notes": [],
+  "feedback": "I tried reading these five briefs as the person who will have to mark the work. What I am missing in several places is an example of a perfectly respectable negative result. The students in this group are quite good at making output look convincing. If the data do not support a claim, I want to be able to give full credit for finding that out. Below are my notes by proposal. The requests are different even where the marking concern is the same.\n\nA04 / Empirical types — question in the margin\n\nI got stuck on “matches solutions”. Suppose I split ten respondents into two sets of five and cluster each set separately. I now have two lists of labels for entirely different people. Whose labels am I comparing when I calculate the adjusted Rand index? Could you walk me through one toy example, right down to the two columns I would put into the calculation? I’d also like to see what a score just below the student’s chosen threshold would mean for the verdict. I’m happy to leave the choice of algorithm to them.\n\nFor the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs.",
+  "teacher_quote": "Could you walk me through one toy example, right down to the two columns I would put into the calculation?"
+}

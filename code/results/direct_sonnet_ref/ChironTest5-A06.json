@@ -1,0 +1,48 @@
+{
+  "id": "ChironTest5-A06",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Показати на простій функції, як виглядає перший рядок сертифіката: точка, радіус, умови.",
+      "sections": [
+        "system",
+        "outcome_and_test"
+      ],
+      "principles": [
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Додати до умови приклад першого рядка сертифіката на простій функції (не на резервному прикладі) лише пояснює вихід системи і не змінює перевірку.",
+      "evidence": {
+        "teacher_quote": "Можете показати це на одній простій функції на початку умови?",
+        "proposal_quote": "the verdict, the certified radius, the chain of inequalities with every constant"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Вмістити захист в одну пару, зберігши живу сертифікацію нової функції студентом.",
+      "sections": [
+        "check",
+        "dates"
+      ],
+      "principles": [
+        "own_ai_work",
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Живий захист на новій функції без ШІ можна стиснути за часом (проста функція при n=2, одна зміна точки чи стратегії), бо код уже перевіряє TA на шести прихованих картах, а роздавати приклади наперед і лише переглядати готові сертифікати не можна, бо зникне доказ власної роботи.",
+      "evidence": {
+        "teacher_quote": "Я за те, щоб кожен на місці витягнув функцію з точкою і при мені отримав сертифікат.",
+        "proposal_quote": "the student, with their own repository and no AI, runs the system on it"
+      }
+    }
+  ],
+  "to_chiron": "- Section system and outcome_and_test: add at the start of the statement a simple-function example of the first certificate line (point, certified radius, conditions); do not replace it with a fallback example; keep the rerunnable-system check unchanged.\n- Sections check and dates: fit the live defense into one pair, with each student drawing a function and point at their seat, working without AI at n=2, and handling one change of point or strategy; keep the own-work and agreed-check principles; do not send examples in advance for reviewing ready certificates.",
+  "to_teacher": "Пункт 1 прийнято: на початку умови з'явиться приклад першого рядка сертифіката на простій функції з точкою, радіусом і умовами. Пункт 2 прийнято частково: живий захист на новій функції без ШІ залишається, але стискається в одну пару, де студент витягує функцію з точкою і при вас отримує сертифікат, а потім наступає одна зміна точки або стратегії при n=2. Розіслати приклади наперед і лише переглядати готові сертифікати не можна, бо тоді зникає доказ власної роботи студента.",
+  "jury_notes": [],
+  "feedback": "1. Нам обом бракує прикладу, як має виглядати перший рядок сертифіката. От я відкриваю студентську роботу і хочу одразу бачити, навколо якої точки, в якому радіусі і за яких умов студент гарантує однозначність. Можете показати це на одній простій функції на початку умови?\n\n2. Із захистом поки не домовились. Маю одну пару на всіх. Я за те, щоб кожен на місці витягнув функцію з точкою і при мені отримав сертифікат. Асистент каже, що до останніх трьох ми так і не дійдемо. Пропонує розіслати ті ж приклади наперед і на парі тільки пройтися по готових сертифікатах.\n\nЙого аргумент — до того часу він уже прожене код на шести нових прикладах. З кодом згодна. Але в мене минулого року студент дуже добре пояснив готовий розв’язок, а коли я посунула точку на одиницю, навіть не знав, з чого почати.\n\nЩо з цього можна встигнути за пару? Прошу окремо відповісти на другий пункт, бо з першим ми й самі якось дамо раду.",
+  "teacher_quote": "Можете показати це на одній простій функції на початку умови?"
+}

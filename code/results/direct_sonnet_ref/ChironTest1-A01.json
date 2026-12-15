@@ -1,0 +1,33 @@
+{
+  "id": "ChironTest1-A01",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Додати маленьку стартову конфігурацію на CPU (до 20 хвилин), не як єдиний варіант.",
+      "sections": [
+        "data",
+        "build",
+        "system",
+        "dates"
+      ],
+      "principles": [
+        "agreed_check",
+        "open_question",
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Невелика стартова конфігурація на одному датасеті з обмеженою кількістю суб'єктів прискорює першу пару і не порушує принципів, доки вона лишається прикладом, а студент сам обирає рамку, міри й сітку для захисту.",
+      "evidence": {
+        "teacher_quote": "Напишіть, будь ласка, з якої маленької конфігурації стартувати на CPU.",
+        "proposal_quote": "Choose their eval pairs from at least two datasets, load them through MOABB, define the paradigm and the task that stands for 'working'"
+      }
+    }
+  ],
+  "to_chiron": "- Sections data, build, system, dates: add a small CPU starter configuration (one dataset, limited subjects, finishes within 20 minutes) as one example only, not the single option; keep the agreed check, the open question for students to choose their own frame, metrics and grid, and the rerunnable system.",
+  "to_teacher": "Додамо маленьку стартову конфігурацію на CPU, яка вкладається у 20 хвилин, як приклад, а не як єдиний варіант для захисту. Студенти й далі самостійно обиратимуть рамку, метрики та сітку, а перевірка на нових даних залишається обов'язковою.",
+  "jury_notes": [],
+  "feedback": "Вчора ми сіли за звичайний ноутбук і спробували пройти шлях студента. До самої роботи з ЕЕГ дісталися хвилин через сорок: з’ясовували, що качати, що вже є у пакеті і що означає «нова людина». Це трохи змінило мою думку про перші три пропозиції.\n\nA01. Я готова дати цей проєкт, якщо на першій парі ми встигнемо отримати хоча б один чесний результат для людини, якої модель не бачила. Напишіть, будь ласка, з якої маленької конфігурації стартувати на CPU. Можу сама один раз прогнати її перед заняттям. Якщо вкладаємось у 20 хвилин — супер, далі нехай розширюють. Не хотілося б, щоб цю стартову конфігурацію потім видали всім як єдиний варіант для захисту.",
+  "teacher_quote": "Я готова дати цей проєкт, якщо"
+}

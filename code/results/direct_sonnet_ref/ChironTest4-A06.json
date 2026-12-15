@@ -1,0 +1,56 @@
+{
+  "id": "ChironTest4-A06",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Add an example of a respectable negative result that earns full credit.",
+      "sections": [
+        "rubric",
+        "outcome_and_test"
+      ],
+      "principles": [
+        "agreed_check",
+        "own_ai_work"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The rubric can state that an honestly shown, verified negative result (a rule that does not beat the base rate) earns full credit without removing the held-out check.",
+      "evidence": {
+        "teacher_quote": "What I am missing in several places is an example of a perfectly respectable negative result.",
+        "proposal_quote": "A rule using only the original p-value, which the back-cast shows is barely better than the base rate"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Publish the whole bank Monday and score teams on that same bank Friday.",
+      "sections": [
+        "held_out_check",
+        "outcome_and_test",
+        "check"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "Scoring on the same bank the teams developed against removes the check on studies the student never saw, so a good score would no longer show real forecasting ability.",
+      "evidence": {
+        "teacher_quote": "Could I publish the entire bank with the replication outcomes on Monday, let teams develop against it, and ask them to report their best score on that same bank on Friday?",
+        "proposal_quote": "8 studies with known replication outcomes, drawn from Many Labs 2 or the Social Sciences Replication Project, outside the student's listed fitting set."
+      }
+    }
+  ],
+  "to_chiron": "- rubric and outcome_and_test: add that an honestly reported, verified negative result (e.g. the original p-value rule that does not beat the base rate in the back-cast) earns full credit; keep the held-out check unchanged.",
+  "to_teacher": "The rubric will state that a verified, honestly reported negative result earns full credit, and the held-out check stays. Publishing the full bank with outcomes on Monday and scoring on that same bank on Friday is refused, because a high score then shows fit to the bank, not forecasting ability, so no claim about forecasting skill can be made. An acceptable alternative is to release only the fitting set on Monday and keep the 8 held-out studies unpublished until Friday, provided their outcomes appear in no file students download; the current briefs should not be distributed in their present form.",
+  "jury_notes": [
+    {
+      "section": "data",
+      "principle": "agreed_check",
+      "issue": "The held-out studies are said to be ones the student never saw, yet the student downloads the full Many Labs 2 and SSRP tables with outcomes, so the hidden check could be matched against data already seen.",
+      "proposal_quote": "download the results tables, code replication outcomes consistently with the first project, decide whether to use them for fitting or for back-casting"
+    }
+  ],
+  "feedback": "I tried reading these five briefs as the person who will have to mark the work. What I am missing in several places is an example of a perfectly respectable negative result. The students in this group are quite good at making output look convincing. If the data do not support a claim, I want to be able to give full credit for finding that out. Below are my notes by proposal. The requests are different even where the marking concern is the same.\n\nA06 / Replication forecast — suggested shortcut from our meeting\n\nPreparing a genuinely new paper for every demonstration will be difficult. Could I publish the entire bank with the replication outcomes on Monday, let teams develop against it, and ask them to report their best score on that same bank on Friday? That would fit our timetable. I realise that the score would mean something different. I would appreciate a concrete account of what I could still claim about a team that scores well, or a different arrangement using the same small bank.\n\nFor the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs.",
+  "teacher_quote": "I would appreciate a concrete account of what I could still claim about a team that scores well, or a different arrangement using the same small bank."
+}
