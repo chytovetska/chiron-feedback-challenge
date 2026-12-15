@@ -138,8 +138,6 @@ Disabled by default, see `code/eval/jury.md`.
 
 The jury gave no signal: every pipeline error is about reading the teacher's intent (revise vs clarify), which the jury never sees. It also cost about half of the Sonnet run ($0.46 of $0.96) and added noise to the Writer's input. The code stays; `run.py --jury` turns it on.
 
-**What it would need to come back.** The jury would have to see the teacher's feedback and check the Referee's decisions against it, not the proposal alone. That makes it a second referee, and it would have to be evaluated against the labels again.
-
 ## Latency
 
 Seconds per case, average / max, from the step files' write times in `runs/` (`code/scripts/latency.py`; newer runs also log `seconds` per call in `usage.jsonl`). Router, Pillar and Jury run in parallel, so `total` is less than the sum.
