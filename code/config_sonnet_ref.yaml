@@ -1,6 +1,6 @@
 # Reference run: referee and jury on claude-sonnet-5-5, everything else on Haiku.
 # python run.py --all --mode direct --config config_sonnet_ref.yaml --out direct_sonnet_ref
-provider: anthropic          # anthropic | openai | gemini | mock (fixtures/, no API); env LLM_PROVIDER overrides
+provider: anthropic          # anthropic | openai | google | mock (fixtures/, no API); env LLM_PROVIDER overrides
 mode: direct               # direct (main) | extractor (dropped 2026-12-15: over-splits requests, see dev_log)
 temperature: 0
 timeout: 120              # seconds per LLM request
@@ -13,7 +13,7 @@ models:                    # provider -> tier -> LiteLLM model id
   openai:                  # IDs to verify before running
     light: openai/gpt-6-luna
     strong: openai/gpt-6.3-astra
-  gemini:
+  google:                  # Google AI (Gemini models); LiteLLM route prefix is gemini/, key GEMINI_API_KEY
     light: gemini/gemini-3.8-flash
     strong: gemini/gemini-3.8-flash      # temp: gemini-4-hydrogen overloaded (503); restore later
   mock:                    # answers from fixtures/<agent>[.<Schema>].json

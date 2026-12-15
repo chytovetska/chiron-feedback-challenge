@@ -71,7 +71,7 @@ The full result goes to `results/<mode>/<id>.json`: stance, items with decision,
 ## Config
 
 `code/config.yaml`:
-- `provider`: anthropic, gemini, openai via LiteLLM, or mock.
+- `provider`: anthropic, openai or google (Google AI, Gemini models) via LiteLLM, or mock.
 - `models.light` / `models.strong` and a model tier per agent.
 - `mode`: `direct` (main) or `extractor` (old, kept for comparison).
 - `jury`: off by default (see [Jury](#jury)); `run.py --jury` turns it on.
