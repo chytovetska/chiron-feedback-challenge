@@ -1,0 +1,62 @@
+{
+  "id": "ChironTest1-A01",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "На першій парі встигнути отримати хоча б один чесний результат для людини, якої модель не бачила.",
+      "sections": [
+        "eval_set"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Це уточнення графіку роботи, яке не порушує принципи, а навпаки, допомагає перевірити систему раніше.",
+      "evidence": {
+        "teacher_quote": "Я готова дати цей проєкт, якщо на першій парі ми встигнемо отримати хоча б один чесний результат для людини, якої модель не бачила.",
+        "proposal_quote": "The eval set is the rehearsal; the pre-registered criteria are judged on it before the deadline so the student knows where they stand."
+      }
+    },
+    {
+      "n": 2,
+      "request": "Написати, з якої маленької конфігурації стартувати на CPU (до 20 хвилин).",
+      "sections": [
+        "system"
+      ],
+      "principles": [
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Визначення мінімальної конфігурації допомагає забезпечити відтворюваність системи на обмежених ресурсах.",
+      "evidence": {
+        "teacher_quote": "Напишіть, будь ласка, з якої маленької конфігурації стартувати на CPU. Можу сама один раз прогнати її перед заняттям. Якщо вкладаємось у 20 хвилин — супер, далі нехай розширюють.",
+        "proposal_quote": "Any motor imagery dataset in MOABB with at least two classes and at least nine subjects that downloads and runs a leave-other-subjects-out protocol inside one hour"
+      }
+    },
+    {
+      "n": 3,
+      "request": "Не видавати цю стартову конфігурацію всім як єдиний варіант для захисту.",
+      "sections": [
+        "question"
+      ],
+      "principles": [
+        "learning_from_variety"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Це підтримує принцип навчання на різноманітних рішеннях, оскільки студенти мають самостійно обирати параметри для своїх задач.",
+      "evidence": {
+        "teacher_quote": "Не хотілося б, щоб цю стартову конфігурацію потім видали всім як єдиний варіант для захисту.",
+        "proposal_quote": "Each student frames this question for a user who wants a decoder to work for them: what working means (the task, the score, the error a user would accept)"
+      }
+    }
+  ],
+  "to_chiron": "- Add a requirement in the 'eval_set' section to obtain at least one inference result for an unseen subject during the first session.\n- Specify a minimal configuration in the 'system' section that runs on CPU within 20 minutes.\n- Add a note in the 'question' section explicitly stating that the minimal configuration is for testing purposes only and must not be used as the final submission for the project defense.",
+  "to_teacher": "Ваші пропозиції щодо додавання етапу перевірки на нових даних та визначення мінімальної конфігурації для CPU прийнято. Я внесу відповідні зміни до розділів eval_set та system, а також додам застереження, що стартова конфігурація не є фінальним варіантом для захисту.",
+  "jury_notes": [],
+  "feedback": "A01. Я готова дати цей проєкт, якщо на першій парі ми встигнемо отримати хоча б один чесний результат для людини, якої модель не бачила. Напишіть, будь ласка, з якої маленької конфігурації стартувати на CPU. Можу сама один раз прогнати її перед заняттям. Якщо вкладаємось у 20 хвилин — супер, далі нехай розширюють. Не хотілося б, щоб цю стартову конфігурацію потім видали всім як єдиний варіант для захисту.",
+  "teacher_quote": "Я готова дати цей проєкт, якщо на першій парі ми встигнемо отримати хоча б один чесний результат для людини, якої модель не бачила. Напишіть, будь ласка, з якої маленької конфігурації стартувати на CPU."
+}

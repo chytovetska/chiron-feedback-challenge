@@ -1,0 +1,102 @@
+{
+  "id": "ChironTest1-A04",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Limit the task to one model and one article about the similarity of language and brain representations.",
+      "sections": [
+        "question",
+        "outcome_and_test",
+        "data",
+        "system"
+      ],
+      "principles": [
+        "learning_from_variety"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "Restricting the task to a single model and a single article removes the student's ability to explore different model-brain pairings, which is essential for learning from variety.",
+      "evidence": {
+        "teacher_quote": "Я б дала їм одну модель і одну статтю про подібність мовних та мозкових представлень.",
+        "proposal_quote": "Scope: Any of the 33 usable Alice EEG participants or the 18 ZuCo 2.0 subjects paired with any open-weight causal language model"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Discuss whether the authors' argument is convincing during the class.",
+      "sections": [
+        "question"
+      ],
+      "principles": [
+        "open_question"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The request to discuss the argument during class is a pedagogical addition that complements the existing open-ended inquiry into brain-language similarity.",
+      "evidence": {
+        "teacher_quote": "На парі обговоримо, чи переконує аргумент авторів.",
+        "proposal_quote": "Does the brain handle language like a language model? Each student frames this question for a reader who meets the claim that AI thinks like us"
+      }
+    },
+    {
+      "n": 3,
+      "request": "Remove the requirement for students to perform their own model runs.",
+      "sections": [
+        "question",
+        "outcome_and_test",
+        "eval_set",
+        "build",
+        "check"
+      ],
+      "principles": [
+        "rerunnable_system"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "Removing the requirement for students to run models breaks the 'rerunnable_system' principle, as the system must be able to compute features for any model to verify the hypothesis.",
+      "evidence": {
+        "teacher_quote": "Власні запуски я би зняла взагалі",
+        "proposal_quote": "the system must accept any such model by name from the config so the teacher can add one"
+      }
+    },
+    {
+      "n": 4,
+      "request": "Clarify that reading code from the article is allowed.",
+      "sections": [
+        "agents_and_prompts"
+      ],
+      "principles": [
+        "own_ai_work"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The teacher's request clarifies the scope of allowed resources without compromising the student's responsibility to build and verify their own system.",
+      "evidence": {
+        "teacher_quote": "читати код зі статті можна.",
+        "proposal_quote": "Write all the code: model loading, features, alignment, encoding model, bootstrap, scalp maps, the judge"
+      }
+    },
+    {
+      "n": 5,
+      "request": "Clarify that submitting personal code or results on other models is not required.",
+      "sections": [
+        "outcome_and_test",
+        "hand_in"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The teacher's request clarifies the scope of the submission without removing the requirement for a re-runnable system or the student's own work with AI.",
+      "evidence": {
+        "teacher_quote": "Здавати свій код або якийсь результат на іншій моделі я не планувала.",
+        "proposal_quote": "the system must accept any such model by name from the config so the teacher can add one"
+      }
+    }
+  ],
+  "to_chiron": "- Section 'question': Add a requirement to discuss whether the authors' argument is convincing during class, while preserving the open-ended inquiry into brain-language similarity.\n- Section 'agents_and_prompts': Clarify that reading code from the article is permitted, while maintaining the student's responsibility to build their own system.\n- Sections 'outcome_and_test' and 'hand_in': Clarify that submitting personal code or results on other models is not required, while preserving the requirement for a re-runnable system.",
+  "to_teacher": "Я внесла зміни щодо обговорення на парі та уточнила правила роботи з кодом. Пропозицію обмежити завдання однією моделлю та статтею відхилено через принцип навчання на різноманітті даних, а вимогу прибрати власні запуски — через необхідність перевірки системи на нових даних. Завдання оновлено згідно з вашими правками.",
+  "jury_notes": [],
+  "feedback": "Ми поговорили з групою. Я б дала їм одну модель і одну статтю про подібність мовних та мозкових представлень. На парі обговоримо, чи переконує аргумент авторів. Власні запуски я би зняла взагалі, бо на цьому тижні ще інший захист. Можна повернути мені завдання в такій редакції?\n\nЩоб не було плутанини: читати код зі статті можна. Здавати свій код або якийсь результат на іншій моделі я не планувала.",
+  "teacher_quote": "Власні запуски я би зняла взагалі"
+}

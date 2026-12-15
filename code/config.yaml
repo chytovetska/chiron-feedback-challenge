@@ -1,5 +1,5 @@
 provider: gemini           # anthropic | openai | gemini | mock (fixtures/, no API); env LLM_PROVIDER overrides
-mode: extractor            # extractor | direct
+mode: direct               # direct (main) | extractor (dropped 2026-12-15: over-splits requests, see dev_log)
 temperature: 0
 timeout: 120              # seconds per LLM request
 num_retries: 3            # retries on 429/5xx/timeout (backoff 5s, 15s, 45s)

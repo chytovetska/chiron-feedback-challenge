@@ -1,0 +1,45 @@
+{
+  "id": "ChironTest4-A06",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Include an example of a perfectly respectable negative result in the task.",
+      "sections": [
+        "build"
+      ],
+      "principles": [
+        "learning_from_variety"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Adding a requirement to document a negative result (e.g., a hypothesis that failed to predict replication) reinforces the learning goal of empirical rigor without breaking any existing checks.",
+      "evidence": {
+        "teacher_quote": "What I am missing in several places is an example of a perfectly respectable negative result.",
+        "proposal_quote": "Likely thrown away:\n- The first forecaster that asks the AI 'will this study replicate?' and gets an answer from memory\n- A rule using only the original p-value"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Add a section to the README explaining the interpretation of the Brier score and the limitations of the model when developed against a known bank of outcomes.",
+      "sections": [
+        "dates"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The teacher's concern about what a high score means can be addressed by requiring the student to explicitly document the model's limitations and the interpretation of the Brier score in the final submission.",
+      "evidence": {
+        "teacher_quote": "I would appreciate a concrete account of what I could still claim about a team that scores well, or a different arrangement using the same small bank.",
+        "proposal_quote": "Pass mark: Every number in the README reproduces to two decimals on the teacher's re-run; on the held-out studies the Brier score is lower than that of a constant forecast"
+      }
+    }
+  ],
+  "to_chiron": "- Add an example of a negative result (e.g., a failed hypothesis) to the 'build' section to ensure students document findings that do not support their claims, while preserving the existing learning objectives.\n- Add a section to the 'dates' (README) explaining the interpretation of the Brier score and the limitations of the model when developed against a known bank, while preserving the requirement that the Brier score must outperform a constant forecast.",
+  "to_teacher": "I have updated the task to include a requirement for documenting negative results and added a section to the README for students to explain the interpretation and limitations of their Brier scores when using a known bank of outcomes.",
+  "jury_notes": [],
+  "feedback": "I tried reading these five briefs as the person who will have to mark the work. What I am missing in several places is an example of a perfectly respectable negative result. The students in this group are quite good at making output look convincing. If the data do not support a claim, I want to be able to give full credit for finding that out. Below are my notes by proposal. The requests are different even where the marking concern is the same.\n\nA06 / Replication forecast — suggested shortcut from our meeting\n\nPreparing a genuinely new paper for every demonstration will be difficult. Could I publish the entire bank with the replication outcomes on Monday, let teams develop against it, and ask them to report their best score on that same bank on Friday? That would fit our timetable. I realise that the score would mean something different. I would appreciate a concrete account of what I could still claim about a team that scores well, or a different arrangement using the same small bank.\n\nFor the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs.",
+  "teacher_quote": "I would appreciate a concrete account of what I could still claim about a team that scores well"
+}

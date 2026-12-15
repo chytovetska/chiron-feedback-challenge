@@ -1,0 +1,29 @@
+{
+  "id": "ChironTest3-A22",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Provide a concrete example for one country explaining what wave the back-cast hides, what it records before opening it, and what it compares.",
+      "sections": [
+        "outcome_and_test"
+      ],
+      "principles": [
+        "rerunnable_system",
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Adding a concrete example clarifies the back-cast mechanism for the student without altering the system's logic or the verification requirements.",
+      "evidence": {
+        "teacher_quote": "Можете на прикладі однієї країни буквально написати, яку хвилю він ховає, що записує до її відкриття і що потім порівнює?",
+        "proposal_quote": "the system hides the latest wave, forecasts it from earlier waves, and prints the forecast range next to the observed value for each of the three measures."
+      }
+    }
+  ],
+  "to_chiron": "- In the 'outcome_and_test' section, add a concrete example for one country detailing the specific wave hidden by the back-cast, the data recorded before opening, and the comparison process. Maintain the 'rerunnable_system' and 'agreed_check' principles.",
+  "to_teacher": "Ваш запит на додавання конкретного прикладу роботи back-cast прийнято до виконання. Chiron оновить розділ 'outcome_and_test', щоб детально розписати механізм приховування хвилі, запису даних та порівняння результатів.",
+  "jury_notes": [],
+  "feedback": "У тексті далі бачила слово back-cast. Можете на прикладі однієї країни буквально написати, яку хвилю він ховає, що записує до її відкриття і що потім порівнює? Якщо це вже є, просто покажіть де. Поки що не розсилаю групі.",
+  "teacher_quote": "Можете на прикладі однієї країни буквально написати, яку хвилю він ховає, що записує до її відкриття і що потім порівнює?"
+}

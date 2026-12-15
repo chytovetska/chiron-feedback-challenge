@@ -1,0 +1,27 @@
+{
+  "id": "ChironTest2-A11",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Додати у звіт інформацію про те, чи є нульові продажі справжніми, чи це відсутність даних.",
+      "sections": [
+        "system",
+        "data"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Це уточнення вимог до звіту, яке покращує якість даних без зміни логіки системи чи принципів перевірки.",
+      "evidence": {
+        "teacher_quote": "Бо якщо мені для цього треба буде лізти в код кожного, то давайте одразу додамо це у звіт.",
+        "proposal_quote": "document missing or suppressed cells (several regions since 2022)"
+      }
+    }
+  ],
+  "to_chiron": "- Add a distinction between zero sales and missing data in the report (sections: system, data) to ensure clarity without requiring manual code checks.",
+  "to_teacher": "Ваш запит прийнято: у звіт буде додано розмежування між нульовими продажами та відсутністю даних, щоб ви могли бачити це без перевірки коду.",
+  "jury_notes": [],
+  "feedback": "Бачу пункт про пропуски. А я у звіті зможу відрізнити, де справді продали нуль, а де за цей місяць нічого не опублікували? Бо якщо мені для цього треба буде лізти в код кожного, то давайте одразу додамо це у звіт.",
+  "teacher_quote": "давайте одразу додамо це у звіт"
+}

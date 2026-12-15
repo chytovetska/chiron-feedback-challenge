@@ -1,0 +1,33 @@
+{
+  "id": "ChironTest5-A06",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Додати приклад того, як має виглядати перший рядок сертифіката, на початку умови.",
+      "sections": [
+        "system"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Додавання прикладу формату виводу допомагає студентам краще зрозуміти очікування щодо звітності, не порушуючи принципи системи.",
+      "evidence": {
+        "teacher_quote": "Нам обом бракує прикладу, як має виглядати перший рядок сертифіката.",
+        "proposal_quote": ""
+      }
+    }
+  ],
+  "to_chiron": "- Add an example of the certificate's first line (specifying the point, radius, and conditions for uniqueness) at the beginning of the 'system' section, ensuring the format remains clear and illustrative.",
+  "to_teacher": "Ми додамо приклад першого рядка сертифіката на початку умови, щоб чітко показати очікуваний формат звітності.",
+  "jury_notes": [
+    {
+      "section": "question",
+      "principle": "own_ai_work",
+      "issue": "The proposal explicitly allows the student to use AI during the defence, which contradicts the requirement that the student must perform the task without AI in the room.",
+      "proposal_quote": "In the defence the student certifies a new map in the room without AI."
+    }
+  ],
+  "feedback": "1. Нам обом бракує прикладу, як має виглядати перший рядок сертифіката. От я відкриваю студентську роботу і хочу одразу бачити, навколо якої точки, в якому радіусі і за яких умов студент гарантує однозначність. Можете показати це на одній простій функції на початку умови?",
+  "teacher_quote": "Можете показати це на одній простій функції на початку умови?"
+}

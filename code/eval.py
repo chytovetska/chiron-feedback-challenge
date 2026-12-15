@@ -2,12 +2,17 @@
 
 labels.json: {id: {teacher_stance, items: [{request, decision}]}}
 Item matching: --match llm (matcher agent, light model; default) or fuzzy (text similarity).
-Matching is saved to eval/matching/<mode>/<id>.json.
+Many-to-one: one label item may match several predicted items (the system split one request
+into parts); each predicted item matches at most one label. A label is scored by the dominant
+(majority) decision of its group; a group with conflicting decisions is reported as `mixed`
+(a revise fragment inside a refuse still leaks into the letters).
+Matching is saved to eval/matching_m2o/<mode>/<id>.json.
 Outputs: eval/eval_summary.csv (per mode) and eval/errors.md (per mode, per case).
 """
 import argparse
 import csv
 import json
+from collections import Counter
 from difflib import SequenceMatcher
 
 from src.agents.common import load_prompt
@@ -28,8 +33,8 @@ def match_llm(label: list[dict], pred: list[dict]) -> list[tuple[int, int]]:
         ls, ps = [p.label_n for p in o.pairs], [p.pred_n for p in o.pairs]
         if any(not 1 <= n <= len(label) for n in ls) or any(not 1 <= n <= len(pred) for n in ps):
             return f"indices out of range (label 1..{len(label)}, predicted 1..{len(pred)})"
-        if len(set(ls)) != len(ls) or len(set(ps)) != len(ps):
-            return "an item is used more than once"
+        if len(set(ps)) != len(ps):
+            return "a predicted item is used more than once"
         return None
 
     return [(p.label_n - 1, p.pred_n - 1) for p in call_llm("matcher", load_prompt("matcher"), user, MatchOut, check).pairs]
@@ -38,11 +43,17 @@ def match_llm(label: list[dict], pred: list[dict]) -> list[tuple[int, int]]:
 def match_fuzzy(label: list[dict], pred: list[dict], threshold: float = 0.3) -> list[tuple[int, int]]:
     cand = sorted(((SequenceMatcher(None, l["request"].lower(), p["request"].lower()).ratio(), i, j)
                    for i, l in enumerate(label) for j, p in enumerate(pred)), reverse=True)
-    used_l, used_p, pairs = set(), set(), []
-    for s, i, j in cand:
-        if s >= threshold and i not in used_l and j not in used_p:
-            used_l.add(i), used_p.add(j), pairs.append((i, j))
+    used_p, pairs = set(), []
+    for s, i, j in cand:  # each predicted item goes to its most similar label
+        if s >= threshold and j not in used_p:
+            used_p.add(j), pairs.append((i, j))
     return pairs
+
+
+def dominant(decisions: list[str]) -> str:
+    """Majority decision of a group; a tie between the top decisions -> 'tie'."""
+    top = Counter(decisions).most_common()
+    return "tie" if len(top) > 1 and top[0][1] == top[1][1] else top[0][0]
 
 
 def evaluate(labels: dict, how: str) -> None:
@@ -52,7 +63,7 @@ def evaluate(labels: dict, how: str) -> None:
         rdir = results_dir(mode)
         if not rdir.exists():
             continue
-        st_ok = n_cases = matched = dec_ok = missed = extra = no_result = 0
+        st_ok = n_cases = matched = dec_ok = missed = extra = no_result = mixed = split = 0
         md.append(f"## {mode}\n")
         for cid, lab in labels.items():
             rp = rdir / f"{cid}.json"
@@ -68,20 +79,32 @@ def evaluate(labels: dict, how: str) -> None:
             else:
                 errs.append(f"- stance: label `{lab['teacher_stance']}` vs predicted `{res['teacher_stance']}`")
             L, P = lab.get("items", []), res.get("items", [])
-            mp = edir / "matching" / mode / f"{cid}.json"
+            mp = edir / "matching_m2o" / mode / f"{cid}.json"
             if mp.exists():
                 pairs = [tuple(x) for x in json.loads(mp.read_text(encoding="utf-8"))]
             else:
                 pairs = match_llm(L, P) if how == "llm" else match_fuzzy(L, P)
                 mp.parent.mkdir(parents=True, exist_ok=True)
                 mp.write_text(json.dumps(pairs), encoding="utf-8")
+            groups: dict[int, list[int]] = {}
             for i, j in pairs:
+                groups.setdefault(i, []).append(j)
+            for i, js in sorted(groups.items()):
                 matched += 1
-                if L[i]["decision"] == P[j]["decision"]:
+                split += len(js) - 1
+                decs = [P[j]["decision"] for j in js]
+                dom = dominant(decs)
+                if len(set(decs)) > 1:
+                    mixed += 1
+                    errs.append(f"- mixed: {L[i]['request']} split into {len(js)} items: "
+                                + ", ".join(f"#{P[j].get('n', j + 1)} {P[j]['decision']}" for j in js)
+                                + f" (label `{L[i]['decision']}`, dominant `{dom}`)")
+                if dom == L[i]["decision"]:
                     dec_ok += 1
                 else:
-                    errs.append(f"- decision: label `{L[i]['decision']}` vs predicted `{P[j]['decision']}` — "
-                                f"{L[i]['request']}  \n  model reason: {P[j].get('reason', '')}")
+                    reasons = " | ".join(P[j].get("reason", "") for j in js if P[j]["decision"] != L[i]["decision"])
+                    errs.append(f"- decision: label `{L[i]['decision']}` vs predicted `{dom}` — "
+                                f"{L[i]['request']}  \n  model reason: {reasons}")
             mi = [L[i] for i in range(len(L)) if i not in {a for a, _ in pairs}]
             ex = [P[j] for j in range(len(P)) if j not in {b for _, b in pairs}]
             missed += len(mi)
@@ -94,7 +117,8 @@ def evaluate(labels: dict, how: str) -> None:
             "mode": mode, "cases": n_cases, "no_result": no_result,
             "stance_acc": round(st_ok / n_cases, 3) if n_cases else "",
             "decision_acc": round(dec_ok / matched, 3) if matched else "",
-            "matched": matched, "missed_items": missed, "extra_items": extra,
+            "matched": matched, "mixed_groups": mixed, "split_items": split,
+            "missed_items": missed, "extra_items": extra,
         })
     edir.mkdir(parents=True, exist_ok=True)
     with open(edir / "eval_summary.csv", "w", newline="", encoding="utf-8") as f:

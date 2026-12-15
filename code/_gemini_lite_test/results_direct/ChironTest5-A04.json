@@ -1,0 +1,41 @@
+{
+  "id": "ChironTest5-A04",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Дозволити письмову відповідь на захисті замість усної.",
+      "sections": [
+        "check"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Allowing a written format for the defence does not compromise the requirement that the student runs the classifier live and explains the logic, which remains the core of the assessment.",
+      "evidence": {
+        "teacher_quote": "А можна на захисті відповідати письмово?",
+        "proposal_quote": "the student runs the classifier, explains the dual witness or the epsilon, and makes one live change (moves the sequence to the other space) and reruns"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Включити цю опцію (письмовий захист) для всіх студентів.",
+      "sections": [
+        "check"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Standardizing the defence format as an option for all students ensures fairness and transparency without altering the learning goals.",
+      "evidence": {
+        "teacher_quote": "я б одразу вписала цю опцію для всіх, щоб не довелося окремо просити при всій групі",
+        "proposal_quote": "Defence: Ten minutes in the tutorial of 2026-12-18: the teacher names one held-out sequence, the student runs the classifier, explains the dual witness or the epsilon"
+      }
+    }
+  ],
+  "to_chiron": "- Update the 'check' section to explicitly state that students may choose between an oral or written format for the defence, provided they still run the classifier live and explain the logic as originally required.",
+  "to_teacher": "Ваш запит на можливість письмового захисту для всіх студентів прийнято. У розділ 'check' буде внесено відповідні зміни, що дозволяють обирати формат відповіді за умови збереження вимоги щодо демонстрації роботи класифікатора та пояснення логіки.",
+  "jury_notes": [],
+  "feedback": "А можна на захисті відповідати письмово? Нову послідовність даю на місці, студент при мені запускає класифікатор і тут же на аркуші пояснює, звідки взявся такий висновок.\n\nМаю конкретну людину на увазі, але я б одразу вписала цю опцію для всіх, щоб не довелося окремо просити при всій групі.",
+  "teacher_quote": "А можна на захисті відповідати письмово?"
+}

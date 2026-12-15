@@ -1,0 +1,43 @@
+{
+  "id": "ChironTest5-A02",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Limit the scope of the task to maps on intervals only, removing the requirement for boxes in the plane.",
+      "sections": [
+        "system",
+        "eval_set",
+        "held_out_check"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Simplifying the scope to intervals is a pedagogical adjustment that does not compromise the core learning goals or the system's re-runnability.",
+      "evidence": {
+        "teacher_quote": "Давайте цього разу тільки відображення інтервалу в себе.",
+        "proposal_quote": "Scope: Self-maps of closed intervals in R and of closed boxes in R^2"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Keep one example on an interval for the defence.",
+      "sections": [
+        "check"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The teacher's request to reserve an example for the defence is compatible with the existing structure and maintains the requirement for a live demonstration.",
+      "evidence": {
+        "teacher_quote": "Один приклад на інтервалі я собі залишу на захист.",
+        "proposal_quote": "the teacher names one held-out map, the student runs the certifier, explains why the constant is valid, and makes one live change (shrinks the set) and reruns"
+      }
+    }
+  ],
+  "to_chiron": "- Section 'system', 'eval_set', and 'held_out_check': restrict the scope exclusively to self-maps of closed intervals, removing all references to boxes in the plane.\n- Section 'check': ensure the procedure for the defence remains, specifically reserving one interval-based example for the live demonstration.",
+  "to_teacher": "Прийнято: завдання обмежено лише відображеннями інтервалів, а один приклад на інтервалі зарезервовано для захисту.",
+  "jury_notes": [],
+  "feedback": "Давайте цього разу тільки відображення інтервалу в себе. Поки ми з ними випишемо все для двох координат, на запитання «а чому воно взагалі збігається?» знову залишиться хвилина в кінці пари. Один приклад на інтервалі я собі залишу на захист.",
+  "teacher_quote": "Давайте цього разу тільки відображення інтервалу в себе."
+}

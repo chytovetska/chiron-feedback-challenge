@@ -1,0 +1,80 @@
+{
+  "id": "ChironTest4-A04",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Include an explicit requirement for students to document a 'negative result' (e.g., finding no stable types) as a valid and successful outcome in the task description.",
+      "sections": [
+        "outcome_and_test",
+        "rubric"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The proposal already penalizes systems that 'always find types', but explicitly adding a negative result as a 'respectable' outcome reinforces the learning goal of empirical honesty.",
+      "evidence": {
+        "teacher_quote": "What I am missing in several places is an example of a perfectly respectable negative result.",
+        "proposal_quote": "A system that always finds types, or that reports a solution with no stability score, fails."
+      }
+    },
+    {
+      "n": 2,
+      "request": "Explain how the adjusted Rand index is calculated when comparing two lists of labels for different sets of respondents.",
+      "sections": [
+        "question"
+      ],
+      "principles": [
+        "open_question"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The teacher is asking for a conceptual clarification of the methodology, which helps the student understand the tool they are building without compromising the system's requirements or the student's autonomy.",
+      "evidence": {
+        "teacher_quote": "Whose labels am I comparing when I calculate the adjusted Rand index?",
+        "proposal_quote": "Do people really come in types, like introverts and extraverts, or is everyone on a sliding scale?"
+      }
+    },
+    {
+      "n": 3,
+      "request": "Include a toy example of the adjusted Rand index calculation in the documentation, specifying the two columns of cluster labels being compared.",
+      "sections": [
+        "question"
+      ],
+      "principles": [
+        "open_question"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Adding a concrete example of the calculation helps clarify the mechanism of the stability test without altering the student's task or the system's requirements.",
+      "evidence": {
+        "teacher_quote": "Could you walk me through one toy example, right down to the two columns I would put into the calculation?",
+        "proposal_quote": "Do people come in types, like introverts and extraverts, or is everyone on a sliding scale?"
+      }
+    },
+    {
+      "n": 4,
+      "request": "Include a demonstration of how a stability score just below the chosen threshold affects the final verdict.",
+      "sections": [
+        "question"
+      ],
+      "principles": [
+        "learning_from_variety"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The request asks for a specific demonstration of the system's sensitivity to the threshold, which aligns with the existing requirement for live threshold adjustment during the defence.",
+      "evidence": {
+        "teacher_quote": "I’d also like to see what a score just below the student’s chosen threshold would mean for the verdict.",
+        "proposal_quote": "On 2026-12-10 the teacher brings a file; the student runs the finder, explains the verdict and changes the stability threshold or the stopping rule live"
+      }
+    }
+  ],
+  "to_chiron": "- Add a requirement in 'outcome_and_test' and 'rubric' that documenting a 'negative result' (e.g., no stable types) is a valid and successful outcome; preserve the existing penalty for systems that always find types.\n- Add an explanation in the 'question' section on how the adjusted Rand index is calculated when comparing labels for different sets of respondents; preserve the student's autonomy in choosing the algorithm.\n- Include a toy example in the 'question' section showing the two columns of cluster labels used for the adjusted Rand index calculation; preserve the current task structure.\n- Add a demonstration in the 'question' section of how a stability score just below the chosen threshold affects the verdict; preserve the requirement for live threshold adjustment during the defence.",
+  "to_teacher": "I have accepted all your requests for revisions to the A04 brief. The proposal will now explicitly include negative results as a successful outcome, provide a conceptual explanation and a toy example for the adjusted Rand index calculation, and demonstrate the impact of scores near the stability threshold.",
+  "jury_notes": [],
+  "feedback": "I tried reading these five briefs as the person who will have to mark the work. What I am missing in several places is an example of a perfectly respectable negative result. The students in this group are quite good at making output look convincing. If the data do not support a claim, I want to be able to give full credit for finding that out. Below are my notes by proposal. The requests are different even where the marking concern is the same.\n\nA04 / Empirical types — question in the margin\n\nI got stuck on “matches solutions”. Suppose I split ten respondents into two sets of five and cluster each set separately. I now have two lists of labels for entirely different people. Whose labels am I comparing when I calculate the adjusted Rand index? Could you walk me through one toy example, right down to the two columns I would put into the calculation? I’d also like to see what a score just below the student’s chosen threshold would mean for the verdict. I’m happy to leave the choice of algorithm to them.\n\nFor the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs.",
+  "teacher_quote": "Could you walk me through one toy example, right down to the two columns I would put into the calculation?"
+}

@@ -1,0 +1,50 @@
+{
+  "id": "ChironTest5-A02",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Limit the scope to self-maps of intervals only.",
+      "sections": [
+        "question",
+        "system",
+        "eval_set",
+        "held_out_check"
+      ],
+      "principles": [
+        "learning_from_variety"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "Removing the 2D case breaks the learning_from_variety principle, as the proposal explicitly requires students to handle both intervals and boxes to understand the broader applicability of the contraction mapping theorem.",
+      "evidence": {
+        "teacher_quote": "Давайте цього разу тільки відображення інтервалу в себе.",
+        "proposal_quote": "five contractions with known constants (from the readings and tutorials, at least one on a box in the plane)"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Reserve one example on an interval for the defence.",
+      "sections": [
+        "question",
+        "check"
+      ],
+      "principles": [
+        "rerunnable_system",
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Reserving a specific example for the live defence is a valid pedagogical adjustment that does not compromise the re-runnable nature of the system or the objective criteria for passing.",
+      "evidence": {
+        "teacher_quote": "Один приклад на інтервалі я собі залишу на захист.",
+        "proposal_quote": "the teacher names one held-out map, the student runs the certifier, explains why the constant is valid, and makes one live change (shrinks the set) and reruns"
+      }
+    }
+  ],
+  "to_chiron": "- Section 'question' and 'check': remove the requirement for the 2D case example, keeping only the interval case, while preserving the re-runnable system and the agreed check criteria.",
+  "to_teacher": "Ваш запит щодо обмеження прикладами на інтервалі відхилено, оскільки це порушує принцип різноманітності навчальних завдань, необхідний для розуміння теореми про стискаюче відображення. Запит щодо винесення одного прикладу на інтервалі на захист прийнято до виконання.",
+  "jury_notes": [],
+  "feedback": "Давайте цього разу тільки відображення інтервалу в себе. Поки ми з ними випишемо все для двох координат, на запитання «а чому воно взагалі збігається?» знову залишиться хвилина в кінці пари. Один приклад на інтервалі я собі залишу на захист.",
+  "teacher_quote": "Давайте цього разу тільки відображення інтервалу в себе."
+}

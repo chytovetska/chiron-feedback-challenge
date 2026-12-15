@@ -1,0 +1,63 @@
+{
+  "id": "ChironTest2-A09",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Додати приклад з двома табличками прогнозів на той самий тур: одну з поточними обмеженнями, іншу — з послабленим активним обмеженням.",
+      "sections": [
+        "outcome_and_test",
+        "system"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Додавання порівняльного прикладу допомагає студенту краще зрозуміти вплив множників Лагранжа, що відповідає навчальній меті, не порушуючи принципи системи.",
+      "evidence": {
+        "teacher_quote": "А можна мені для пари один приклад з двома табличками прогнозів на той самий тур? Одну як є, другу — якщо трохи послабити активне обмеження.",
+        "proposal_quote": "The system takes any league on football-data.co.uk and a match-week, loads every result strictly before it through a tested date filter, and fits the strengths by a constrained optimization problem"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Додати пояснення того, чому змінилися шанси на перемогу в конкретному матчі при зміні обмежень.",
+      "sections": [
+        "outcome_and_test",
+        "system"
+      ],
+      "principles": [
+        "rerunnable_system",
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Це уточнення вимагає від студента глибшого аналізу результатів роботи системи, що відповідає принципам перевірюваності та інтерпретованості моделі.",
+      "evidence": {
+        "teacher_quote": "Хочу ткнути в конкретний матч і спитати, чому в них змінилися шанси на перемогу.",
+        "proposal_quote": "The system takes any league on football-data.co.uk and a match-week, loads every result strictly before it through a tested date filter, and fits the strengths by a constrained optimization problem"
+      }
+    },
+    {
+      "n": 3,
+      "request": "Дозволити студентам самостійно обирати лігу для роботи.",
+      "sections": [
+        "question",
+        "system",
+        "eval_set"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Дозвіл на вибір ліги не порушує принципи системи, оскільки вона вже спроєктована як універсальна для будь-яких даних з football-data.co.uk.",
+      "evidence": {
+        "teacher_quote": "Лігу для своєї роботи хай вибирають самі, будь ласка.",
+        "proposal_quote": "The system takes any league on football-data.co.uk and a match-week"
+      }
+    }
+  ],
+  "to_chiron": "- Add a comparative example in 'outcome_and_test' and 'system' sections showing two prediction tables for the same match-week: one with current constraints and one with a relaxed active constraint.\n- Include an analysis in 'outcome_and_test' and 'system' sections explaining why the win probabilities changed for a specific match when constraints were adjusted.\n- Update 'question', 'system', and 'eval_set' sections to specify that students are free to choose any league from football-data.co.uk.",
+  "to_teacher": "Ваші пропозиції прийнято: у роботу буде додано порівняльний приклад з двома таблицями прогнозів, аналіз зміни шансів на перемогу для конкретного матчу та можливість вільного вибору ліги студентами.",
+  "jury_notes": [],
+  "feedback": "А можна мені для пари один приклад з двома табличками прогнозів на той самий тур? Одну як є, другу — якщо трохи послабити активне обмеження. Хочу ткнути в конкретний матч і спитати, чому в них змінилися шанси на перемогу. Бо про множники минулого разу мені всі гарно розказали, а далі тиша.\n\nЛігу для своєї роботи хай вибирають самі, будь ласка.",
+  "teacher_quote": "А можна мені для пари один приклад з двома табличками прогнозів на той самий тур?"
+}

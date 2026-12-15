@@ -1,0 +1,43 @@
+{
+  "id": "ChironTest4-A07",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Add a requirement for a practitioner's note explaining when a comparison is too uncertain to call.",
+      "sections": [
+        "system",
+        "outcome_and_test"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Adding a requirement for students to interpret uncertainty in their practitioner's note enhances the learning goal without compromising the system's integrity.",
+      "evidence": {
+        "teacher_quote": "Could we ask for a line in the practitioner’s note saying when the comparison is too uncertain to call?",
+        "proposal_quote": "a one-page note for a practitioner who administers questionnaires, saying for whom the short form can and cannot be used."
+      }
+    },
+    {
+      "n": 2,
+      "request": "Include validation counts next to the intervals in the group loss table.",
+      "sections": [
+        "outcome_and_test",
+        "system"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Including sample sizes alongside intervals provides necessary context for interpreting uncertainty and supports the student's ability to justify their findings.",
+      "evidence": {
+        "teacher_quote": "I’d like the validation counts next to the intervals.",
+        "proposal_quote": "the group loss table (per-group correlation with the full score, per-group reliability, d on the full scale and on each short form, per-item differential functioning flags, each with an interval)"
+      }
+    }
+  ],
+  "to_chiron": "- Add a requirement to the practitioner's note (system and outcome_and_test sections) for students to explain when a comparison is too uncertain to call; preserve the existing requirement for a one-page note.\n- Include validation counts next to the intervals in the group loss table (outcome_and_test and system sections); preserve the existing table structure and the 200-respondent rule.",
+  "to_teacher": "I have updated the brief to include a requirement for students to address uncertainty in their practitioner's note and to display validation counts alongside intervals in the group loss table. The 200-respondent rule remains in place, requiring students to justify their judgment of uncertainty above that threshold.",
+  "jury_notes": [],
+  "feedback": "I tried reading these five briefs as the person who will have to mark the work. What I am missing in several places is an example of a perfectly respectable negative result. The students in this group are quite good at making output look convincing. If the data do not support a claim, I want to be able to give full credit for finding that out. Below are my notes by proposal. The requests are different even where the marking concern is the same.\n\nA07 / Short form of a scale — provisional request\n\nOne of the groups in my trial run had 215 respondents in the validation half, so it cleared the 200 cut-off. The two groups had almost identical correlations with the full scale. My colleague took that as a reason to recommend the short form for both. I’m less sure. The interval for the smaller group was wide enough that I’d hesitate to recommend it to anyone on that evidence. Could we ask for a line in the practitioner’s note saying when the comparison is too uncertain to call? I’d like the validation counts next to the intervals. Keep the 200 rule as it stands and let the students justify how they judge uncertainty above that cut-off.\n\nFor the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs.",
+  "teacher_quote": "Could we ask for a line in the practitioner’s note saying when the comparison is too uncertain to call? I’d like the validation counts next to the intervals."
+}

@@ -1,0 +1,44 @@
+{
+  "id": "ChironTest2-A09",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Додати приклад з двома таблицями прогнозів для одного туру (базовий та зі зміненим обмеженням) для обговорення на парі.",
+      "sections": [
+        "check"
+      ],
+      "principles": [
+        "learning_from_variety"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Це покращує навчальний процес під час захисту, дозволяючи студенту продемонструвати розуміння впливу обмежень на модель, що відповідає принципу навчання на різних рішеннях.",
+      "evidence": {
+        "teacher_quote": "А можна мені для пари один приклад з двома табличками прогнозів на той самий тур? Одну як є, другу — якщо трохи послабити активне обмеження.",
+        "proposal_quote": "The teacher makes one live change (tightens or loosens the binding constraint's bound, or adds a bound on home advantage); the student predicts the direction of the multiplier and the strengths before running, then runs and shows the certificate again."
+      }
+    },
+    {
+      "n": 2,
+      "request": "Дозволити студентам самостійно обирати лігу для роботи.",
+      "sections": [
+        "data",
+        "system"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Надання студентам свободи вибору ліги не порушує принципи системи, оскільки вимоги до даних та автоматизованої перевірки залишаються незмінними.",
+      "evidence": {
+        "teacher_quote": "Лігу для своєї роботи хай вибирають самі, будь ласка.",
+        "proposal_quote": "The system takes any league on football-data.co.uk and a match-week, loads every result strictly before it through a tested date filter"
+      }
+    }
+  ],
+  "to_chiron": "- Add a section in 'check' containing two prediction tables for the same match-week: one with current constraints and one with a loosened binding constraint, to facilitate discussion on probability shifts.\n- Update 'data' and 'system' sections to specify that students are free to choose any league from the supported data source.",
+  "to_teacher": "Ваш запит на додавання порівняльних таблиць прогнозів та надання студентам свободи вибору ліги прийнято в роботу. Chiron внесе відповідні зміни до інструкцій для студентів.",
+  "jury_notes": [],
+  "feedback": "А можна мені для пари один приклад з двома табличками прогнозів на той самий тур? Одну як є, другу — якщо трохи послабити активне обмеження. Хочу ткнути в конкретний матч і спитати, чому в них змінилися шанси на перемогу. Бо про множники минулого разу мені всі гарно розказали, а далі тиша.\n\nЛігу для своєї роботи хай вибирають самі, будь ласка.",
+  "teacher_quote": "А можна мені для пари один приклад з двома табличками прогнозів на той самий тур?"
+}

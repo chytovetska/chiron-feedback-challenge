@@ -1,0 +1,35 @@
+{
+  "id": "ChironTest5-A06",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Додати приклад того, як має виглядати перший рядок сертифіката, на початку умови на прикладі однієї простої функції.",
+      "sections": [
+        "question"
+      ],
+      "principles": [
+        "open_question"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Додавання прикладу формату виводу допомагає студентам краще зрозуміти очікуваний результат, не змінюючи при цьому суті завдання чи принципів перевірки.",
+      "evidence": {
+        "teacher_quote": "Нам обом бракує прикладу, як має виглядати перший рядок сертифіката. От я відкриваю студентську роботу і хочу одразу бачити, навколо якої точки, в якому радіусі і за яких умов студент гарантує однозначність. Можете показати це на одній простій функції на початку умови?",
+        "proposal_quote": "When a computer inverts a rule near a known answer, how far around that answer is the recovered input the only one, and which rules make that guarantee nearly useless?"
+      }
+    }
+  ],
+  "to_chiron": "- Add an example of the certificate's first line at the beginning of the 'question' section, demonstrating the point, radius, and conditions for uniqueness on a simple function, while preserving the original task requirements.",
+  "to_teacher": "Ваш запит на додавання прикладу формату сертифіката прийнято до виконання. Chiron оновить умову, додавши демонстрацію на простій функції на початку завдання.",
+  "jury_notes": [
+    {
+      "section": "question",
+      "principle": "own_ai_work",
+      "issue": "The proposal explicitly allows the student to use AI during the defence, which contradicts the requirement that the student must perform the task without AI in the room.",
+      "proposal_quote": "In the defence the student certifies a new map in the room without AI."
+    }
+  ],
+  "feedback": "1. Нам обом бракує прикладу, як має виглядати перший рядок сертифіката. От я відкриваю студентську роботу і хочу одразу бачити, навколо якої точки, в якому радіусі і за яких умов студент гарантує однозначність. Можете показати це на одній простій функції на початку умови?",
+  "teacher_quote": "Можете показати це на одній простій функції на початку умови?"
+}

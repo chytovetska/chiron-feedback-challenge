@@ -1,0 +1,28 @@
+{
+  "id": "ChironTest4-A02",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Provide examples of both a failed reproduction due to insufficient documentation and a failed reproduction due to a numerical discrepancy.",
+      "sections": [
+        "outcome_and_test"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Adding these examples clarifies the criteria for a 'respectable negative result' without altering the core logic of the reproduction test or the requirement for independent verification.",
+      "evidence": {
+        "teacher_quote": "Please give the student an example of each outcome and say what evidence should be saved.",
+        "proposal_quote": "The test is fixed: after the deadline you choose three papers the team has not seen; the headline effect must land within the stated tolerance of the published value"
+      }
+    }
+  ],
+  "to_chiron": "- Add examples of a failed reproduction due to insufficient documentation and a failed reproduction due to a numerical discrepancy in the 'outcome_and_test' section, while preserving the existing numerical tolerance threshold.",
+  "to_teacher": "I have instructed the rewrite to include specific examples of failed reproductions due to documentation issues versus numerical discrepancies, ensuring students understand how to document both outcomes while maintaining the established numerical tolerance.",
+  "jury_notes": [],
+  "feedback": "Review note for the teaching meeting\n\nI tried reading these five briefs as the person who will have to mark the work. What I am missing in several places is an example of a perfectly respectable negative result. The students in this group are quite good at making output look convincing. If the data do not support a claim, I want to be able to give full credit for finding that out. Below are my notes by proposal. The requests are different even where the marking concern is the same.\n\nA02 / Reproducing a published finding — return for editing\n\nI tested the input instructions with a colleague. We picked an open paper, found a CSV, and only then realised that the response categories were described in a supplement we could not download. Is that a failed reproduction? As an assessor I would record “insufficient documentation”. That is different from “the numbers disagree”. Please give the student an example of each outcome and say what evidence should be saved. If the existing tolerance already deals with a genuine numerical discrepancy, a pointer to that paragraph will do. I do not need a new threshold. I can prepare two complete input folders and one deliberately incomplete one.\n\nFor the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs.",
+  "teacher_quote": "return for editing"
+}

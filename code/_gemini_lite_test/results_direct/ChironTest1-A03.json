@@ -1,0 +1,45 @@
+{
+  "id": "ChironTest1-A03",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Додати речення про те, що купувати прилад не треба.",
+      "sections": [
+        "question"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Це уточнення не змінює навчальних цілей і допомагає уникнути непорозумінь щодо вимог до обладнання.",
+      "evidence": {
+        "teacher_quote": "Можна додати на початку одне речення, що купувати прилад не треба",
+        "proposal_quote": "What could a machine infer about a person from a cheap EEG cap, and under what conditions does that inference stop working?"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Уточнити, що саме в готовому записі ми змінюємо для порівняння.",
+      "sections": [
+        "question",
+        "system"
+      ],
+      "principles": [
+        "rerunnable_system",
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Це уточнення допомагає студентам краще зрозуміти механіку роботи з даними, не порушуючи принципи відтворюваності чи перевірки.",
+      "evidence": {
+        "teacher_quote": "і що саме в готовому записі ми змінюємо для порівняння?",
+        "proposal_quote": "Each student frames the question for a reader who wonders what a headset could learn about them: which inferences to test"
+      }
+    }
+  ],
+  "to_chiron": "- Add a sentence in the 'question' section clarifying that purchasing a headset is not required.\n- Specify in the 'question' and 'system' sections exactly what parameters are being modified in the provided recording for comparison, while maintaining the existing methodology.",
+  "to_teacher": "Ваш запит на уточнення прийнято до виконання. У завдання буде додано речення про відсутність потреби купувати прилад, а також деталізовано процес модифікації даних у записі для порівняння.",
+  "jury_notes": [],
+  "feedback": "A03. Тут я сама неправильно прочитала назву й уже встигла сказати групі, що потрібен дешевий шолом :) Бачу тепер, що працюємо із записами. Можна додати на початку одне речення, що купувати прилад не треба і що саме в готовому записі ми змінюємо для порівняння? Решту методики через мій коментар чіпати не варто.",
+  "teacher_quote": "Можна додати на початку одне речення, що купувати прилад не треба і що саме в готовому записі ми змінюємо для порівняння?"
+}

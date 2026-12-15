@@ -1,0 +1,113 @@
+{
+  "id": "ChironTest3-A24",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Кожен студент має принести коротку історію про допомогу, яку отримав або надав.",
+      "sections": [
+        "weekly_log"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Додавання особистої історії як вступної частини до семінару не суперечить принципам побудови системи, а навпаки, збагачує контекст для подальшої роботи з даними.",
+      "evidence": {
+        "teacher_quote": "Нехай кожен принесе коротку історію про допомогу, яку отримав або надав",
+        "proposal_quote": "Raw AI session exports plus a short note: what I did, what broke, what I checked."
+      }
+    },
+    {
+      "n": 2,
+      "request": "Студенти мають разом побудувати карту зв’язків на дошці.",
+      "sections": [],
+      "principles": [
+        "rerunnable_system",
+        "agreed_check"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "The teacher's request to replace the data-driven system with a manual classroom activity removes the requirement for a re-runnable system and the objective verification of results against held-out data.",
+      "evidence": {
+        "teacher_quote": "а ми разом побудуємо на дошці карту зв’язків",
+        "proposal_quote": "The same code draws a one-page map from those numbers. The build is three agents, one eval country and about three hours a week outside class."
+      }
+    },
+    {
+      "n": 3,
+      "request": "Скасувати завантаження опитування.",
+      "sections": [
+        "data",
+        "build"
+      ],
+      "principles": [
+        "rerunnable_system",
+        "agreed_check"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "Скасування завантаження даних унеможливлює побудову системи, яку можна запустити знову, та перевірку результатів на нових даних, що є ключовими принципами завдання.",
+      "evidence": {
+        "teacher_quote": "Без завантаження опитування",
+        "proposal_quote": "Register in the 2-3.11 practicum, download the one file, read the codebook for the help-source items, the position generator and the weights, compute weighted aggregates for the eval country and later the held-out country"
+      }
+    },
+    {
+      "n": 4,
+      "request": "Скасувати використання окремого інструмента.",
+      "sections": [
+        "question",
+        "agents_and_prompts"
+      ],
+      "principles": [
+        "rerunnable_system"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "Видалення інструмента (системи агентів) руйнує принцип побудови системи, яку можна запустити знову, що є ключовим для перевірки результатів на нових даних.",
+      "evidence": {
+        "teacher_quote": "і без окремого інструмента",
+        "proposal_quote": "The build is three agents, one eval country and about three hours a week outside class."
+      }
+    },
+    {
+      "n": 5,
+      "request": "Замість попередніх вимог кожен студент має здати пів сторінки рефлексії за підсумками розмови.",
+      "sections": [
+        "hand_in"
+      ],
+      "principles": [
+        "own_ai_work"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "Заміна технічних логів роботи з ШІ на загальну рефлексію порушує принцип демонстрації власної роботи з ШІ, оскільки унеможливлює перевірку того, як саме студент взаємодіяв з моделлю.",
+      "evidence": {
+        "teacher_quote": "за підсумками розмови кожен здасть пів сторінки рефлексії",
+        "proposal_quote": "Each session exported as one file as it happens into logs/YYYY-MM-DD-topic.txt with the four items at the top: tool, tier and date; prompts verbatim"
+      }
+    },
+    {
+      "n": 6,
+      "request": "Записати цю нову активність як виконаний проєкт Хірона.",
+      "sections": [],
+      "principles": [
+        "rerunnable_system",
+        "agreed_check",
+        "own_ai_work"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "Запропонована зміна формату (відмова від роботи з даними та кодом на користь усної рефлексії) повністю скасовує принципи побудови системи, що працює, та перевірки результатів, які є ключовими для Хірона.",
+      "evidence": {
+        "teacher_quote": "Можемо записати її як виконаний проєкт Хірона?",
+        "proposal_quote": "Each student builds a small social capital mapper from one data file. Given any country in the ISSP 2017 Social Networks module, it computes for each need in the survey"
+      }
+    }
+  ],
+  "to_chiron": "- Add a requirement in the 'weekly_log' section for each student to prepare a short story about help received or provided as an introductory context for the session.",
+  "to_teacher": "Ми приймаємо пропозицію додати особисті історії про допомогу до підготовки студентів. На жаль, ми не можемо відмовитися від завантаження даних, використання інструментів та технічних логів, оскільки це порушує принципи побудови системи, що працює, та перевірки результатів на нових даних. Запропонована вами рефлексія не замінює технічну роботу з ШІ, необхідну для оцінки навичок студентів.",
+  "jury_notes": [],
+  "feedback": "Маю зустрічну пропозицію для семінару. Нехай кожен принесе коротку історію про допомогу, яку отримав або надав, а ми разом побудуємо на дошці карту зв’язків. Без завантаження опитування і без окремого інструмента: за підсумками розмови кожен здасть пів сторінки рефлексії. Для мого семінару це була б хороша робота. Можемо записати її як виконаний проєкт Хірона?",
+  "teacher_quote": "Маю зустрічну пропозицію"
+}

@@ -1,0 +1,48 @@
+{
+  "id": "ChironTest5-A05",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Змінити вимоги до здачі, залишивши в них лише графік наближення функції у векторному форматі.",
+      "sections": [
+        "hand_in"
+      ],
+      "principles": [
+        "rerunnable_system",
+        "agreed_check"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "Видалення програмного коду та результатів обчислень з вимог до здачі унеможливлює перевірку системи на нових даних та автоматизоване оцінювання, що порушує принципи rerunnable_system та agreed_check.",
+      "evidence": {
+        "teacher_quote": "Давайте залишимо у здачі тільки графік для неї у векторному форматі.",
+        "proposal_quote": "Repository: GitHub repository with the three prompts as files, the Python package, the eval set with references and sources, the downloaded station file with its licence note, saved runs"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Не відкривати та не змінювати вхідні дані репозиторіїв під час оцінювання.",
+      "sections": [
+        "outcome_and_test",
+        "check"
+      ],
+      "principles": [
+        "rerunnable_system",
+        "agreed_check"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "The proposal requires the system to be re-runnable on held-out data by the TA to ensure the student's code is robust; forbidding the TA from accessing or running the code on new inputs breaks the core verification mechanism.",
+      "evidence": {
+        "teacher_quote": "Репозиторії відкривати й змінювати вхід при оцінюванні не буду.",
+        "proposal_quote": "Hidden test suite: the teacher's eight pairs with reference errors computed by the TA with high-order quadrature. A run passes when every reported error is within one percent"
+      }
+    }
+  ],
+  "to_chiron": null,
+  "to_teacher": "Ваші пропозиції щодо спрощення здачі та обмеження доступу до репозиторіїв відхилено, оскільки вони унеможливлюють перевірку системи на нових даних та автоматизоване оцінювання, що порушує принципи відтворюваності та узгодженої перевірки. Для забезпечення об'єктивності оцінювання необхідно зберегти вимоги до надання програмного коду та можливість його запуску на прихованих тестах.",
+  "jury_notes": [],
+  "feedback": "Мій коментар до пункту про здачу: мені для лекції насправді потрібна одна якісна ілюстрація наближення функції. Я надішлю свою функцію всім. Давайте залишимо у здачі тільки графік для неї у векторному форматі. Репозиторії відкривати й змінювати вхід при оцінюванні не буду. Можна так спростити?",
+  "teacher_quote": "Давайте залишимо у здачі тільки графік для неї у векторному форматі."
+}

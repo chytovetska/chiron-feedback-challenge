@@ -1,0 +1,29 @@
+{
+  "id": "ChironTest2-A01",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Додати в приклад вхідних даних візуалізацію прив'язки областей до вузлів та перелік вузлів, що залишилися без пари.",
+      "sections": [
+        "system",
+        "data"
+      ],
+      "principles": [
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Додавання логування або звіту про мапінг вузлів покращує прозорість системи та її відтворюваність, не порушуючи принципи.",
+      "evidence": {
+        "teacher_quote": "Хочу перед запуском AMPL бачити, яку область до якого вузла прив’язали і що залишилось без пари. Можна це додати в приклад вхідних даних?",
+        "proposal_quote": "Inputs: A scenario file in the published CSV format: supply nodes with volumes, demand nodes with volumes, a cost matrix (great-circle by default)"
+      }
+    }
+  ],
+  "to_chiron": "- Add a visualization or report of the mapping between supply/demand nodes and the list of unassigned nodes to the input data example in the 'system' and 'data' sections, ensuring the 'rerunnable_system' principle is maintained.",
+  "to_teacher": "Ваш запит на додавання звіту про прив'язку областей до вузлів та перелік вільних вузлів прийнято до виконання. Ці дані будуть додані до прикладу вхідних даних для забезпечення прозорості системи.",
+  "jury_notes": [],
+  "feedback": "Повертаю на доопрацювання. Хочу перед запуском AMPL бачити, яку область до якого вузла прив’язали і що залишилось без пари. Можна це додати в приклад вхідних даних?",
+  "teacher_quote": "Повертаю на доопрацювання"
+}

@@ -1,0 +1,73 @@
+{
+  "id": "ChironTest3-A25",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Змінити формулювання підписів під графіками та заголовків, щоб вони описували демографічні прогнози, а не «вибір» людей.",
+      "sections": [
+        "system",
+        "agents_and_prompts"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Зміна формулювань на більш нейтральні та науково точні не порушує жодного з принципів Chiron, а навпаки, покращує якість аналітичного звіту.",
+      "evidence": {
+        "teacher_quote": "Правка до підпису під графіком. У пробній версії група написала «ця когорта частіше обирає не мати дітей». Я б за таке на семінарі зняла бал. Звідки ми знаємо, хто що обирав?",
+        "proposal_quote": ""
+      }
+    },
+    {
+      "n": 2,
+      "request": "Використовувати для молодших когорт формулювання про прогноз частки жінок, які не народять до 40 років.",
+      "sections": [
+        "agents_and_prompts"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Зміна формулювання в інструкції для агента-письменника допомагає уникнути помилкових припущень про «вибір» і фокусується на демографічному прогнозі, що відповідає навчальній меті.",
+      "evidence": {
+        "teacher_quote": "Для молодших когорт я б написала приблизно так: «За прогнозом, частка жінок, які до 40 років не народять жодної дитини, у цій когорті буде вищою, ніж у попередній».",
+        "proposal_quote": "first it turns the numbers into a half page for a general reader using the deinstitutionalization reading for the mechanism"
+      }
+    },
+    {
+      "n": 3,
+      "request": "Для когорт, яким вже є 40 років, наводити фактичні частки замість прогнозів.",
+      "sections": [
+        "system",
+        "agents_and_prompts"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Уточнення вимог до виводу даних для завершених когорт не порушує принципи системи, а навпаки підвищує точність звіту для читача.",
+      "evidence": {
+        "teacher_quote": "Для тих, кому вже є 40, можна просто навести фактичні частки.",
+        "proposal_quote": ""
+      }
+    },
+    {
+      "n": 4,
+      "request": "Перевірити заголовок, щоб у ньому не було згадок про «вибір».",
+      "sections": [
+        "question"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Зміна заголовка не впливає на принципи системи, оскільки вона стосується лише формулювання, а не логіки роботи чи перевірки.",
+      "evidence": {
+        "teacher_quote": "Гляньте, будь ласка, щоб і в заголовку не було про вибір.",
+        "proposal_quote": "ChironTest3-A25 · Childless by forty: a cohort projector"
+      }
+    }
+  ],
+  "to_chiron": "- Section 'system' and 'agents_and_prompts': Rewrite all graph captions and titles to describe demographic trends instead of personal 'choices'.\n- Section 'agents_and_prompts': For younger cohorts, use the phrasing: 'According to the forecast, the share of women who will not have any children by age 40 will be higher in this cohort than in the previous one'.\n- Section 'system' and 'agents_and_prompts': For cohorts aged 40 and older, report actual historical shares instead of forecasts.\n- Section 'question': Ensure the title contains no references to 'choice'.",
+  "to_teacher": "Ваші зауваження щодо коректності формулювань прийнято. Завдання передано на доопрацювання: ми замінимо згадки про «вибір» на опис демографічних прогнозів, додамо вказівку використовувати фактичні дані для когорт 40+ та оновимо заголовки.",
+  "jury_notes": [],
+  "feedback": "Правка до підпису під графіком. У пробній версії група написала «ця когорта частіше обирає не мати дітей». Я б за таке на семінарі зняла бал. Звідки ми знаємо, хто що обирав?\n\nДля молодших когорт я б написала приблизно так: «За прогнозом, частка жінок, які до 40 років не народять жодної дитини, у цій когорті буде вищою, ніж у попередній». Звісно, якщо саме це показує прогноз. Для тих, кому вже є 40, можна просто навести фактичні частки.\n\nГляньте, будь ласка, щоб і в заголовку не було про вибір. До самого розрахунку питань немає.",
+  "teacher_quote": "Гляньте, будь ласка, щоб і в заголовку не було про вибір."
+}

@@ -1,0 +1,45 @@
+{
+  "id": "ChironTest4-A04",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Provide a toy example of how the adjusted Rand index is calculated between two sets of labels.",
+      "sections": [
+        "question",
+        "system"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Adding a conceptual explanation or a small example of the metric calculation helps the student understand the tool they are building without compromising the system's integrity.",
+      "evidence": {
+        "teacher_quote": "Could you walk me through one toy example, right down to the two columns I would put into the calculation?",
+        "proposal_quote": ""
+      }
+    },
+    {
+      "n": 2,
+      "request": "Clarify how the verdict changes if the stability score is just below the student's chosen threshold.",
+      "sections": [
+        "outcome_and_test",
+        "system"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Defining the behavior of the system near the threshold boundary strengthens the 'agreed_check' principle by making the pass/fail criteria more explicit.",
+      "evidence": {
+        "teacher_quote": "I’d also like to see what a score just below the student’s chosen threshold would mean for the verdict.",
+        "proposal_quote": "The stopping rule and the stability threshold are the student's, defended live."
+      }
+    }
+  ],
+  "to_chiron": "- Add a toy example of the adjusted Rand index calculation to the 'question' and 'system' sections, showing two columns of labels for comparison.\n- Update the 'outcome_and_test' and 'system' sections to specify the verdict when the stability score falls just below the student's chosen threshold, while preserving the student's right to defend their chosen threshold live.",
+  "to_teacher": "I have accepted your requests to include a toy example for the adjusted Rand index calculation and to clarify the verdict criteria for scores near the stability threshold. These updates will be incorporated into the proposal to ensure students understand the metric and the boundary conditions for their results.",
+  "jury_notes": [],
+  "feedback": "I tried reading these five briefs as the person who will have to mark the work. What I am missing in several places is an example of a perfectly respectable negative result. The students in this group are quite good at making output look convincing. If the data do not support a claim, I want to be able to give full credit for finding that out. Below are my notes by proposal. The requests are different even where the marking concern is the same.\n\nA04 / Empirical types — question in the margin\n\nI got stuck on “matches solutions”. Suppose I split ten respondents into two sets of five and cluster each set separately. I now have two lists of labels for entirely different people. Whose labels am I comparing when I calculate the adjusted Rand index? Could you walk me through one toy example, right down to the two columns I would put into the calculation? I’d also like to see what a score just below the student’s chosen threshold would mean for the verdict. I’m happy to leave the choice of algorithm to them.\n\nFor the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs.",
+  "teacher_quote": "Could you walk me through one toy example, right down to the two columns I would put into the calculation?"
+}

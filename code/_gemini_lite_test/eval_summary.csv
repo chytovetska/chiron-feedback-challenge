@@ -1,0 +1,3 @@
+mode,cases,no_result,stance_acc,decision_acc,matched,mixed_groups,split_items,missed_items,extra_items
+extractor,16,0,1.0,0.889,9,2,12,3,4
+direct,16,0,1.0,0.818,11,1,2,1,1

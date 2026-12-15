@@ -1,0 +1,45 @@
+{
+  "id": "ChironTest5-A04",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Allow students to provide written answers during the defense.",
+      "sections": [
+        "check"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Allowing written explanations during the defense does not compromise the requirement that the system must be re-runnable and the verdict verified against held-out data.",
+      "evidence": {
+        "teacher_quote": "А можна на захисті відповідати письмово?",
+        "proposal_quote": "the student runs the classifier, explains the dual witness or the epsilon, and makes one live change (moves the sequence to the other space) and reruns"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Include the option to answer in writing as a standard procedure for all students during the defence.",
+      "sections": [
+        "check"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Allowing a written response option for the defence maintains the integrity of the assessment while providing a more inclusive and consistent procedure for all students.",
+      "evidence": {
+        "teacher_quote": "я б одразу вписала цю опцію для всіх",
+        "proposal_quote": "Defence: Ten minutes in the tutorial of 2026-12-18: the teacher names one held-out sequence, the student runs the classifier, explains the dual witness or the epsilon, and makes one live change"
+      }
+    }
+  ],
+  "to_chiron": "- Update the 'check' section to explicitly state that students may provide their explanations in writing during the defense, while preserving the requirement that the student must run the classifier on a new sequence and verify the result against held-out data.\n- Update the 'check' section to reflect that this written response option is available to all students as a standard procedure.",
+  "to_teacher": "Ваш запит на можливість письмових відповідей під час захисту прийнято. У процедуру захисту внесено зміни, що дозволяють усім студентам обирати письмовий формат пояснень, зберігаючи при цьому обов'язкову перевірку класифікатора на нових даних.",
+  "jury_notes": [],
+  "feedback": "А можна на захисті відповідати письмово? Нову послідовність даю на місці, студент при мені запускає класифікатор і тут же на аркуші пояснює, звідки взявся такий висновок.\n\nМаю конкретну людину на увазі, але я б одразу вписала цю опцію для всіх, щоб не довелося окремо просити при всій групі.",
+  "teacher_quote": "А можна на захисті відповідати письмово?"
+}

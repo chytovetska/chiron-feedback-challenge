@@ -1,0 +1,27 @@
+{
+  "id": "ChironTest3-A25",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Змінити формулювання підпису під графіком та заголовка, щоб уникнути згадки про «вибір» жінок.",
+      "sections": [
+        "question",
+        "system"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Зміна формулювання на більш об'єктивне (прогноз частки, а не вибір) покращує точність опису демографічних даних, не порушуючи навчальних цілей чи принципів системи.",
+      "evidence": {
+        "teacher_quote": "Гляньте, будь ласка, щоб і в заголовку не було про вибір.",
+        "proposal_quote": "Will the people now in their twenties in your country have children by forty, and how sure can anyone be?"
+      }
+    }
+  ],
+  "to_chiron": "- Rewrite the graph caption and title in the 'question' and 'system' sections to remove references to women's 'choice' regarding childbearing. Use objective language describing demographic trends or forecasts (e.g., 'share of women who will not have children by age 40') while preserving the original data focus.",
+  "to_teacher": "Ваші зауваження щодо коректності формулювань прийнято. Завдання передано на доопрацювання: ми змінимо підпис під графіком та заголовок, щоб уникнути згадки про «вибір» і замінити її на опис демографічних прогнозів або фактичних часток.",
+  "jury_notes": [],
+  "feedback": "Правка до підпису під графіком. У пробній версії група написала «ця когорта частіше обирає не мати дітей». Я б за таке на семінарі зняла бал. Звідки ми знаємо, хто що обирав?\n\nДля молодших когорт я б написала приблизно так: «За прогнозом, частка жінок, які до 40 років не народять жодної дитини, у цій когорті буде вищою, ніж у попередній». Звісно, якщо саме це показує прогноз. Для тих, кому вже є 40, можна просто навести фактичні частки.\n\nГляньте, будь ласка, щоб і в заголовку не було про вибір. До самого розрахунку питань немає.",
+  "teacher_quote": "Гляньте, будь ласка, щоб і в заголовку не було про вибір."
+}

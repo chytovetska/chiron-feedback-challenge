@@ -1,0 +1,17 @@
+{
+  "id": "ChironTest3-A23",
+  "teacher_stance": "decline",
+  "items": [],
+  "to_chiron": null,
+  "to_teacher": "Завдання відхилено, оскільки ви плануєте повернутися до теми мобільності з іншим набором студентів.",
+  "jury_notes": [
+    {
+      "section": "question",
+      "principle": "open_question",
+      "issue": "The task restricts the student to a specific hypothesis and decision rule pre-registered in week one, limiting the scope for meaningful choice during the actual analysis.",
+      "proposal_quote": "tests one hypothesis the student wrote down in week one. The student chooses the mobility measure, the cohort cut and the model, and defends them."
+    }
+  ],
+  "feedback": "Не беремо. До теми мобільності повернуся з іншим набором студентів.",
+  "teacher_quote": "Не беремо."
+}

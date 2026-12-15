@@ -1,0 +1,31 @@
+{
+  "id": "ChironTest2-A07",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Simplify the task requirements to ensure students can complete it on time.",
+      "sections": [
+        "question",
+        "outcome_and_test",
+        "weekly_log"
+      ],
+      "principles": [
+        "rerunnable_system",
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The teacher's concern about the timeline is valid, and the task can be simplified (e.g., reducing the number of city-days or the complexity of the required optimizers) without compromising the core principles of a re-runnable system and verifiable checks.",
+      "evidence": {
+        "teacher_quote": "З другим етапом у такому вигляді не встигнемо.",
+        "proposal_quote": ""
+      }
+    }
+  ],
+  "to_chiron": "- Simplify the task requirements in the 'question', 'outcome_and_test', and 'weekly_log' sections to ensure timely completion, while preserving the 'rerunnable_system' and 'agreed_check' principles.",
+  "to_teacher": "Ваш запит щодо спрощення другого етапу прийнято в роботу для оптимізації термінів виконання. Ми адаптуємо завдання так, щоб воно залишалося перевірюваним та відтворюваним, але стало менш об'ємним.",
+  "jury_notes": [],
+  "feedback": "A07 / change. З другим етапом у такому вигляді не встигнемо. Пишу з дороги, детальніше зможу завтра.",
+  "teacher_quote": "A07 / change. З другим етапом у такому вигляді не встигнемо."
+}

@@ -1,0 +1,43 @@
+{
+  "id": "ChironTest1-A01",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Напишіть, з якої маленької конфігурації для CPU варто починати роботу.",
+      "sections": [
+        "question"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Додавання рекомендації щодо стартової конфігурації допомагає студентам швидше розпочати роботу, не обмежуючи їх у виборі фінальної конфігурації для захисту.",
+      "evidence": {
+        "teacher_quote": "Напишіть, будь ласка, з якої маленької конфігурації стартувати на CPU.",
+        "proposal_quote": "How much of a brain decoder's skill is about brains in general and how much about one person, and what would a new user have to do to make one work for them?"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Забезпечте отримання хоча б одного чесного результату для людини, яку модель не бачила, під час першої пари.",
+      "sections": [
+        "question"
+      ],
+      "principles": [
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Додавання вимоги щодо стартової конфігурації для першої пари допомагає студентам швидше налаштувати систему, не порушуючи принципу її відтворюваності.",
+      "evidence": {
+        "teacher_quote": "Я готова дати цей проєкт, якщо на першій парі ми встигнемо отримати хоча б один чесний результат для людини, якої модель не бачила.",
+        "proposal_quote": "The student pre-registers the framing and the measures before building, then builds a system that answers it for any (dataset, subject) pair in the public motor imagery datasets served by MOABB"
+      }
+    }
+  ],
+  "to_chiron": "- Add a section recommending a minimal CPU-based configuration for the first session to ensure results within 20 minutes; explicitly state that this is a starting point and not the final configuration for the project defense.\n- Update the project workflow to ensure students can obtain a validation result for an unseen subject during the first session, maintaining the principle of a rerunnable system.",
+  "to_teacher": "Ми додамо рекомендацію щодо мінімальної конфігурації для CPU, щоб студенти могли отримати перший результат за 20 хвилин, при цьому підкреслимо, що це лише стартовий варіант. Також ми оновимо план роботи так, щоб отримання результату для нової людини було частиною першого заняття.",
+  "jury_notes": [],
+  "feedback": "Пишу одним листом, поки ще пам’ятаю, де саме ми з асистенткою спіткнулися. Вчора ми сіли за звичайний ноутбук і спробували пройти шлях студента. До самої роботи з ЕЕГ дісталися хвилин через сорок: з’ясовували, що качати, що вже є у пакеті і що означає «нова людина». Це трохи змінило мою думку про перші три пропозиції.\n\nA01. Я готова дати цей проєкт, якщо на першій парі ми встигнемо отримати хоча б один чесний результат для людини, якої модель не бачила. Напишіть, будь ласка, з якої маленької конфігурації стартувати на CPU. Можу сама один раз прогнати її перед заняттям. Якщо вкладаємось у 20 хвилин — супер, далі нехай розширюють. Не хотілося б, щоб цю стартову конфігурацію потім видали всім як єдиний варіант для захисту.",
+  "teacher_quote": "Я готова дати цей проєкт, якщо"
+}
