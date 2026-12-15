@@ -44,24 +44,46 @@ Blue boxes are LLM calls, green boxes are code, and dashed grey boxes are disabl
 
 ## Quickstart
 
-```bash
-cd code
-python3 -m venv .venv && .venv/bin/pip install -r requirements.txt
-cp .env.example .env          # set ANTHROPIC_API_KEY (provider in config.yaml)
+**You need:** Python 3.10+ (tested on 3.15) and an Anthropic API key. Default models are `claude-haiku-5-5`: one case costs under $0.01 and takes 10–25 s. Without a key you can still run everything in mock mode (canned answers).
 
-# a new pair of texts
-.venv/bin/python run.py --task path/task.md --feedback path/feedback.txt --id ChironTest2-A07
-# one case from task/cases/index.json (prints the decision and both texts)
-.venv/bin/python run.py --cases ChironTest2-A07
-# a set of cases: full ids and/or course prefixes (ChironTest3 = all its cases)
-.venv/bin/python run.py --cases ChironTest2-A07 ChironTest4-A06 ChironTest3
-# all 25 cases from task/cases/index.json
-.venv/bin/python run.py --all
-# the single-prompt baseline takes the same ids
-.venv/bin/python baseline.py --id ChironTest2-A07 ChironTest4-A06
-# no API key: canned outputs
-LLM_PROVIDER=mock .venv/bin/python run.py --all
+**1. Install** (macOS / Linux):
+
+```bash
+git clone https://github.com/chytovetska/chiron-feedback-challenge.git
+cd chiron-feedback-challenge/code          # all commands below run from code/
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+cp .env.example .env                       # then put your key after ANTHROPIC_API_KEY= (no quotes)
 ```
+
+On Windows use `.venv\Scripts\python` instead of `.venv/bin/python`.
+
+**2. Check without a key** (no API calls):
+
+```bash
+.venv/bin/python -m unittest discover tests            # 14 tests
+LLM_PROVIDER=mock .venv/bin/python run.py --cases ChironTest2-A07
+```
+
+**3. Run with the model.** The repo already contains the results of all runs in `results/direct/` etc. Add `--out check` to write your run to `results/check/` instead of overwriting them.
+
+```bash
+# one case from task/cases/index.json (prints the decision and both texts)
+.venv/bin/python run.py --cases ChironTest2-A07 --out check
+# a set of cases: full ids and/or course prefixes (ChironTest3 = all its cases)
+.venv/bin/python run.py --cases ChironTest1-A01 ChironTest3 --out check
+# all 25 cases
+.venv/bin/python run.py --all --out check
+# a new pair of texts (your own files); --id only if the feedback covers several tasks
+.venv/bin/python run.py --task ../task/cases/ChironTest3/A24.md --feedback ../task/cases/ChironTest3/A24.feedback.txt --out check
+# the single-prompt baseline
+.venv/bin/python baseline.py --id ChironTest2-A07 --out baseline_check
+```
+
+**Troubleshooting:**
+- `AuthenticationError: Missing Anthropic API Key`: the key is not in `code/.env` (the file is `.env`, not `.env.example`).
+- `No such file or directory: .venv/bin/python`: run the commands from `code/`.
+- A second run of the same command returns instantly: every step is cached in `runs/<out>/`. Add `--fresh router,pillar,referee,writer` to call the model again.
 
 `--id` ends with the task label (for example `A07`). With `--id`, the Router cuts that task's part out of a letter that covers several tasks; general remarks in the letter are kept.
 
@@ -72,7 +94,7 @@ Example (`ChironTest2-A07`: "I'm not happy with stage 2, I'll write details tomo
 -> Teacher: Поки не можу прийняти зміни до другого етапу, бо з відгуку не видно, що саме треба змінити. Уточніть, будь ласка, що саме змінити в другому етапі: дедлайн, обсяг робіт чи вимоги ...
 ```
 
-The full result goes to `results/<mode>/<id>.json`: stance, items with decision, reason, principles, sections and quotes, plus `to_chiron` and `to_teacher` (and jury notes when the jury is on). Every step is also saved to `runs/<mode>/<id>/<step>.json` and reused as a cache; `--fresh router,referee,...` recomputes the listed steps. Tests run without API calls: `python -m unittest discover tests`.
+The full result goes to `results/<out>/<id>.json` (default `results/direct/`): stance, items with decision, reason, principles, sections and quotes, plus `to_chiron` and `to_teacher` (and jury notes when the jury is on). Every step is also saved to `runs/<out>/<id>/<step>.json` (local, not committed) and reused as a cache.
 
 ## Config
 
