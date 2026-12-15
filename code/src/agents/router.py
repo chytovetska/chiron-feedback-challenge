@@ -18,8 +18,8 @@ def run_router(feedback_raw: str, struct: dict[str, str], case_id: str, cut: boo
 
     def check(o: RouterOut) -> str | None:
         errs = []
-        if cut and not o.fragments and o.teacher_stance != "unclear":
-            errs.append("fragments is empty but the stance is not unclear")
+        if cut and not o.fragments and o.teacher_stance != "requests_changes":
+            errs.append("fragments is empty: if nothing can be tied to this task, the stance must be requests_changes")
         for i, f in enumerate(o.fragments if cut else []):
             if not is_verbatim(f, feedback_raw):
                 errs.append(f"fragments[{i}] is not a verbatim substring of the feedback: {f[:80]!r}")

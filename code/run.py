@@ -27,6 +27,7 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--id", help="case id; with --task/--feedback lets the Router cut a shared letter")
     p.add_argument("--mode", choices=["extractor", "direct"], help="overrides config.yaml mode")
     p.add_argument("--all", action="store_true", help="run all cases from cases/index.json")
+    p.add_argument("--fresh", default="", help="comma-separated steps to recompute despite the cache, e.g. router,referee,writer")
     args = p.parse_args()
     if not args.all and not (args.task and args.feedback):
         p.error("either --all or both --task and --feedback are required")
@@ -44,13 +45,14 @@ def show(r) -> None:
 def main() -> None:
     args = parse_args()
     mode = args.mode or load_config()["mode"]
+    fresh = frozenset(s.strip() for s in args.fresh.split(",") if s.strip())
     if args.all:
         failed = []
         for c in load_index():
             cid = c["id"]
             try:
                 case = load_case(cid)
-                r = process(cid, case["task"], case["feedback"], mode, cut=True)
+                r = process(cid, case["task"], case["feedback"], mode, cut=True, fresh=fresh)
                 print(f"{cid}: {r.teacher_stance}, {len(r.items)} items")
             except Exception as e:  # one case must not stop --all
                 failed.append(cid)
@@ -62,7 +64,7 @@ def main() -> None:
     else:
         task_p, fb_p = resolve(args.task), resolve(args.feedback)
         cid = args.id or f"new-{task_p.parent.name}-{task_p.stem}"
-        r = process(cid, task_p.read_text(encoding="utf-8"), fb_p.read_text(encoding="utf-8"), mode, cut=bool(args.id))
+        r = process(cid, task_p.read_text(encoding="utf-8"), fb_p.read_text(encoding="utf-8"), mode, cut=bool(args.id), fresh=fresh)
         write_summary(mode)
         show(r)
 

@@ -49,12 +49,13 @@ def save_step(mode: str, case_id: str, step: str, obj) -> Path:
     return path
 
 
-def cached_step(mode: str, case_id: str, step: str, fn: Callable, schema: type[BaseModel] | None = None):
+def cached_step(mode: str, case_id: str, step: str, fn: Callable, schema: type[BaseModel] | None = None,
+                fresh: bool = False):
     """Resume support: if runs/<mode>/<id>/<step>.json exists, load it (validated
     into `schema` if given) and skip `fn`; otherwise run `fn()`, save, return it.
-    Delete the file (or the case folder) to force a re-run."""
+    fresh=True ignores (and overwrites) the cached file, e.g. after a prompt change."""
     path = step_path(mode, case_id, step)
-    if path.exists():
+    if path.exists() and not fresh:
         data = json.loads(path.read_text(encoding="utf-8"))
         return schema.model_validate(data) if schema else data
     obj = fn()

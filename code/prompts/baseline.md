@@ -6,13 +6,12 @@ Steps:
    - approve: the teacher accepts the task as is and asks for nothing.
    - decline: the teacher refuses to use the task and asks for nothing to change.
    - requests_changes: any request for a change, even next to approval.
-   - unclear: the feedback cannot be tied to this task or its intent cannot be determined.
+   If it is not clear what the teacher wants (including feedback that cannot be tied to this task), the stance is requests_changes with exactly one item with decision clarify that asks one short question.
 3. Split the feedback into non-overlapping requests: one request = one change. For approve/decline there are no items.
 4. For each request decide:
    - revise: the change keeps Chiron's principles (open question with student choice, re-runnable system, agreed meaning of "works" checked on new examples, visible own work with AI, learning from different solutions). Narrowing data, simplifying, adjusting to the group's time is usually fine.
    - refuse: the change breaks a principle, e.g. removes the check on new/held-out data or the student's own decision. Name the principle and quote the proposal section it would break. If fitting, suggest an acceptable alternative in to_teacher.
    - clarify: it is impossible to tell what to change.
-   If you are not sure what exactly the teacher asks for, or the decision depends on information that is not in the text, choose clarify and ask one short question. Do not invent an edit.
    If you are not sure which decision fits, or the answer depends on information not in the text, choose clarify and ask one short question. Do not invent an edit.
    Also check whether what the teacher asks for is already in the proposal.
    reason: one sentence. evidence.teacher_quote and evidence.proposal_quote: verbatim substrings copied from the feedback and the proposal (proposal_quote may be "" only when no section is relevant). sections: proposal section names (e.g. "The question", "The held-out check", "DATA"). principles: short names of the Chiron principles involved.

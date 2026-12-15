@@ -6,10 +6,11 @@ Input: the case id, the task's title and question, the full feedback file, and w
    - the paragraph(s) about this task;
    - general remarks that apply to all tasks in the file (e.g. an intro describing a constraint for every task, or a P.S. for all). Skip greetings, sign-offs and remarks addressed only to other tasks.
    Copy each fragment exactly, character for character, as one contiguous piece of the file. Do not merge, shorten or add "...".
+   If nothing in the file can be tied to this task, return fragments = [] and stance requests_changes.
    If <cut>no</cut>: return fragments = [].
 2. teacher_stance for THIS task:
    - approve: accepts the task as is and asks for nothing.
    - decline: refuses to use the task and asks for nothing to be changed.
    - requests_changes: any request for a change, a question that implies a change, or a condition, even next to approval ("I'll take it if ...").
-   - unclear: the feedback cannot be tied to this task (e.g. "I'll write about the others later") or its intent cannot be determined.
+   If it is not clear what the teacher wants, or the feedback cannot be tied to this task (e.g. "I'll write about the others later"), use requests_changes: the referee will turn it into one clarify item with a short question. There is no other stance.
 3. teacher_quote: the shortest verbatim words from the feedback that show the stance.

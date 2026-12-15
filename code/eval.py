@@ -56,6 +56,17 @@ def dominant(decisions: list[str]) -> str:
     return "tie" if len(top) > 1 and top[0][1] == top[1][1] else top[0][0]
 
 
+def legacy_stance(res: dict) -> dict:
+    """Old results may carry the removed stance "unclear". Count it as
+    requests_changes with one clarify item, the way the pipeline answers such feedback now."""
+    if res.get("teacher_stance") == "unclear":
+        res = {**res, "teacher_stance": "requests_changes"}
+        if not res.get("items"):
+            q = res.get("to_teacher") or "Clarify what the teacher wants."
+            res["items"] = [{"n": 1, "request": q, "decision": "clarify", "reason": "legacy stance: intent not clear"}]
+    return res
+
+
 def evaluate(labels: dict, how: str) -> None:
     edir = out_root() / "eval"
     rows, md = [], ["# Eval errors\n"]
@@ -72,6 +83,7 @@ def evaluate(labels: dict, how: str) -> None:
                 md.append(f"### {cid}\n- no result\n")
                 continue
             res = json.loads(rp.read_text(encoding="utf-8"))
+            res = legacy_stance(res)
             n_cases += 1
             errs = []
             if res["teacher_stance"] == lab["teacher_stance"]:

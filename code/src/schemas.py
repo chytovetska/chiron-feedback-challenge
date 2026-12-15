@@ -5,7 +5,7 @@ from pydantic import BaseModel, Field
 
 from src.principles import PrincipleKey
 
-Stance = Literal["approve", "decline", "requests_changes", "unclear"]
+Stance = Literal["approve", "decline", "requests_changes"]  # intent not clear -> requests_changes + one clarify item
 Decision = Literal["revise", "refuse", "clarify"]
 
 

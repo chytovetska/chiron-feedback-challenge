@@ -1,5 +1,5 @@
 """Pipeline (architecture_v4.md, section 1):
-struct -> router -> approve/decline/unclear -> writer
+struct -> router -> approve/decline -> writer
                   -> requests_changes -> [extractor] -> referee -> writer
 pillar and jury start in parallel with the router. Every step: runs/<mode>/<id>/<step>.json
 (existing step files are reused, so a failed run resumes where it stopped)."""
@@ -18,8 +18,11 @@ from src.sections import split_task
 from src.store import cached_step, save_result, save_step
 
 
-def process(case_id: str, task_md: str, feedback_raw: str, mode: str, cut: bool) -> OrgFeedback:
-    step = lambda name, fn, schema=None: cached_step(mode, case_id, name, fn, schema)  # noqa: E731
+def process(case_id: str, task_md: str, feedback_raw: str, mode: str, cut: bool,
+            fresh: frozenset[str] = frozenset()) -> OrgFeedback:
+    """fresh: step names to recompute despite the cache (referee also covers referee_<n>)."""
+    def step(name, fn, schema=None):
+        return cached_step(mode, case_id, name, fn, schema, fresh=name.split("_")[0] in fresh)
     struct = split_task(task_md)
     save_step(mode, case_id, "struct", struct)
     jury_on = str(load_config().get("jury", "on")).lower() in ("on", "true")
