@@ -79,7 +79,7 @@ The full result goes to `results/<mode>/<id>.json`: stance, items with decision,
 
 `baseline.py` is a single-prompt baseline: one LLM call per case. `CHIRON_CONFIG=<file>` or `--config <file>` picks another config, for example `config_sonnet_ref.yaml`, and `--out <name>` writes to a separate results folder.
 
-Default: every agent on `claude-haiku-5-5`. The reference run puts Referee and Jury on `claude-sonnet-5-5`.
+Default: all Haiku (`claude-haiku-5-5`), jury off. Option: `--config config_sonnet_ref.yaml` (Sonnet referee) gives cleaner item lists (0 vs 3 extra) at ~5× cost, same decision accuracy (21/23). Single Sonnet call (baseline) reaches 20/23 but misses 2 items.
 
 ## Rationale
 
@@ -192,9 +192,14 @@ code/
   src/llm.py                        call_llm: provider-agnostic, JSON schema, retry, usage log
   labels.json                       labels for the 25 cases
   eval/                             eval_summary.csv, errors.md, process_errors.md, jury.md, synthetic cases + gold
-  results/<mode>/                   final outputs (direct, direct_sonnet_ref, baseline, synthetic)
-  runs/<mode>/<id>/                 every step's output
+  results/<mode>/                   final outputs: direct, direct_sonnet_ref, baseline, baseline_sonnet, synthetic, smoke_minimal
+  results/gemini_comparison/        early Gemini outputs on ChironTest1-A02, kept for comparison
+  scripts/                          usage.py (tokens and $), jury_eval.py, latency.py, dump_extractor.py
   tests/                            unittest, no API calls
+  runs/<mode>/<id>/                 every step's output (local cache, not committed)
+README_KSE.md, INSTRUCTIONS.md, CHIRON.md, cases/   the original assignment
+architecture_v3.md, architecture_v4.md              design: v4 is the current pipeline, v3 the earlier version
+roadmap.md                          build plan in blocks 0-10
 dev_log.md                          engineering log + process errors (spotted by human / by AI)
-ai_logs/                            exports of the AI conversations used during development
+ai_logs/                            exports of the AI conversations used during development (see ai_logs/README.md)
 ```

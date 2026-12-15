@@ -7,3 +7,4 @@ _mock/
 .DS_Store
 usage.jsonl
 archive/
+cache/

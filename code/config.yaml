@@ -7,7 +7,7 @@ num_retries: 3            # retries on 429/5xx/timeout (backoff 5s, 15s, 45s)
 models:                    # provider -> tier -> LiteLLM model id
   anthropic:
     light: anthropic/claude-haiku-5-5
-    strong: anthropic/claude-haiku-5-5    # 2026-12-15: all Haiku (was claude-sonnet-5-5)
+    strong: anthropic/claude-haiku-5-5    # default: all Haiku; Sonnet referee: --config config_sonnet_ref.yaml
   openai:                  # IDs to verify before running
     light: openai/gpt-6-luna
     strong: openai/gpt-6.3-astra
