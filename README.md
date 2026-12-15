@@ -211,4 +211,5 @@ architecture_v3.md, architecture_v4.md              design: v4 is the current pi
 roadmap.md                          build plan in blocks 0-10
 dev_log.md                          engineering log + process errors (spotted by human / by AI)
 ai_logs/                            exports of the AI conversations used during development (see ai_logs/README.md)
+old/                                superseded material: early Gemini flash-lite test run, mock labels
 ```
