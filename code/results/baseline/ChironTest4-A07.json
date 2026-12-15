@@ -1,0 +1,28 @@
+{
+  "id": "ChironTest4-A07",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Add to the practitioner's note a required statement of when a group comparison is too uncertain to call, and show the validation-half counts next to each interval in the group loss table. Keep the 200-respondent rule unchanged and let students justify their own uncertainty criterion above that cut-off.",
+      "sections": [
+        "The system",
+        "The held-out check"
+      ],
+      "principles": [
+        "agreed_check",
+        "open_question"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The request adds transparency about uncertainty without removing the validation check or the student's choice, although the proposal does not yet require counts beside intervals or an explicit 'too uncertain to call' statement.",
+      "evidence": {
+        "teacher_quote": "Could we ask for a line in the practitioner’s note saying when the comparison is too uncertain to call?",
+        "proposal_quote": "a one-page note for a practitioner who administers questionnaires, saying for whom the short form can and cannot be used"
+      }
+    }
+  ],
+  "to_chiron": "Edit ChironTest4-A07 as follows. (1) In the system Outputs, require the practitioner's one-page note to include a statement of when a group comparison is too uncertain to call. (2) Require the group loss table to show the validation-half count for each group next to its interval. Keep the 200-respondent minimum exactly as written. Let the student set and justify the uncertainty criterion for groups above 200. Preserve the requirement that every number in the note traces to the group loss table, the held-out check, and the student's own stated criterion.",
+  "to_teacher": "Accepted: the practitioner's note will include a statement of when a group comparison is too uncertain to call, and validation counts will appear beside each interval. The 200-respondent cut-off stays as it is, and students will justify their own uncertainty criterion above it. Nothing in this request is refused.",
+  "jury_notes": []
+}

@@ -1,0 +1,54 @@
+{
+  "id": "ChironTest3-A24",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Замінити дані ISSP і розрахунки на спільну збірку коротких історій про допомогу з картою зв'язків на дошці, без опитування й окремого інструмента, з half-page рефлексією як результатом.",
+      "sections": [
+        "question",
+        "system",
+        "agents_and_prompts",
+        "data",
+        "outcome_and_test",
+        "eval_set",
+        "held_out_check"
+      ],
+      "principles": [
+        "agreed_check",
+        "rerunnable_system"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "The proposal's check depends on a re-runnable system run on a held-out country and recomputed against a numbers file, and a story collection with a half-page reflection removes both, so the agreed check and the re-runnable system are lost.",
+      "evidence": {
+        "teacher_quote": "кожен здасть пів сторінки рефлексії",
+        "proposal_quote": "After the deadline you name a country the student has not run, run the system from a clean copy, recompute one share yourself and check the hypothesis decision follows the stated rule."
+      }
+    },
+    {
+      "n": 2,
+      "request": "Записати запропонований семінар як виконаний проєкт Хірона.",
+      "sections": [
+        "hand_in",
+        "rubric"
+      ],
+      "principles": [
+        "agreed_check",
+        "rerunnable_system"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "Recording the seminar as a completed Chiron project would certify a version that has no re-runnable system and no agreed check, which the proposal requires to count as this project.",
+      "evidence": {
+        "teacher_quote": "Можемо записати її як виконаний проєкт Хірона?",
+        "proposal_quote": "Not a pass when a number on the map cannot be traced to the numbers file."
+      }
+    }
+  ],
+  "to_chiron": null,
+  "to_teacher": "Пропозицію замінити дані ISSP збіркою історій з картою зв'язків і half-page рефлексією відхилено, бо вона прибирає перевірку на нових даних і відтворюваність системи, тож не може бути записана як виконаний проєкт Хірона. Цей семінар можна провести окремо як навчальну активність, не пов'язану з проєктом. Для самого проєкту лишаються вимоги: перевірка на країні, якої система ще не запускала, з перерахунком частки з файлу даних.",
+  "jury_notes": [],
+  "feedback": "Маю зустрічну пропозицію для семінару. Нехай кожен принесе коротку історію про допомогу, яку отримав або надав, а ми разом побудуємо на дошці карту зв’язків. Без завантаження опитування і без окремого інструмента: за підсумками розмови кожен здасть пів сторінки рефлексії. Для мого семінару це була б хороша робота. Можемо записати її як виконаний проєкт Хірона?",
+  "teacher_quote": "Можемо записати її як виконаний проєкт Хірона?"
+}

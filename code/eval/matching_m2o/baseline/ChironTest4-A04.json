@@ -1,0 +1,20 @@
+{
+ "label": [
+  "Розписати іграшковий приклад скоригованого індексу Ренда для двох половин із різними людьми, аж до двох стовпців міток; вибір алгоритму лишити студентам; разом із загальною нотаткою: показати приклад гідного негативного результату, за який можна дати повний бал",
+  "Показати, що означає для вердикту оцінка трохи нижча за поріг студента"
+ ],
+ "pred": [
+  "Explain how the split-half adjusted Rand index compares labels when each half is clustered separately, and add a worked toy example (ten respondents split into two sets of five) that shows the two label columns used in the calculation.",
+  "State explicitly what verdict a split-half score below the student's chosen stability threshold produces, with an illustrative number."
+ ],
+ "pairs": [
+  [
+   0,
+   0
+  ],
+  [
+   1,
+   1
+  ]
+ ]
+}

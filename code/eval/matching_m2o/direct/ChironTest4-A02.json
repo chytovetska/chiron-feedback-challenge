@@ -1,0 +1,14 @@
+{
+ "label": [
+  "Дати приклад кожного з двох результатів — «бракує документації» і «числа не збігаються» — та вказати, які докази зберігати; нового порогу не вводити; разом із загальною нотаткою: показати приклад гідного негативного результату, за який можна дати повний бал"
+ ],
+ "pred": [
+  "Give students an example of each negative outcome (insufficient documentation vs. numbers disagree), say what evidence to save for each, and point to the existing tolerance paragraph for genuine discrepancies instead of adding a new threshold."
+ ],
+ "pairs": [
+  [
+   0,
+   0
+  ]
+ ]
+}

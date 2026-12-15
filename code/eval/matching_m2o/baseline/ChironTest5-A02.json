@@ -1,0 +1,14 @@
+{
+ "label": [
+  "Звузити завдання до відображень інтервалу в себе, прибрати прямокутник на площині; один приклад на інтервалі викладачка лишає для захисту"
+ ],
+ "pred": [
+  "Limit the task to self-maps of closed intervals: drop closed boxes in the plane from the scope, the eval set and the held-out set. The teacher keeps one interval example for the defence."
+ ],
+ "pairs": [
+  [
+   0,
+   0
+  ]
+ ]
+}

@@ -1,0 +1,19 @@
+{
+ "label": [
+  "Дати приклад кожного з двох результатів — «бракує документації» і «числа не збігаються» — та вказати, які докази зберігати; нового порогу не вводити; разом із загальною нотаткою: показати приклад гідного негативного результату, за який можна дати повний бал"
+ ],
+ "pred": [
+  "Distinguish the outcome \"insufficient documentation\" (the variable or response coding cannot be reconstructed from the available files) from \"the numbers disagree\" (the documentation is complete but the reproduced statistic differs from the published one), and give the student an example of each.",
+  "State what evidence the student must save for each outcome: for a documentation gap, the note naming the missing item and where it is described; for a numerical discrepancy, the reproduced numbers and the teacher's independent re-run that confirms it."
+ ],
+ "pairs": [
+  [
+   0,
+   0
+  ],
+  [
+   0,
+   1
+  ]
+ ]
+}

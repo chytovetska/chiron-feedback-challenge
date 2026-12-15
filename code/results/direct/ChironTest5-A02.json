@@ -1,0 +1,42 @@
+{
+  "id": "ChironTest5-A02",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Звузити обсяг до відображень інтервалу в себе: прибрати прямокутники (бокси в R^2) з усіх частин завдання.",
+      "sections": [
+        "question",
+        "system",
+        "data",
+        "eval_set",
+        "held_out_check"
+      ],
+      "principles": [
+        "open_question",
+        "rerunnable_system",
+        "agreed_check",
+        "own_ai_work"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Звуження до одновимірного випадку прибирає лише другу координату, а питання, сертифікат, перевірка проти еталону, свідки та held-out перевірка лишаються, тож принципи зберігаються.",
+      "evidence": {
+        "teacher_quote": "тільки відображення інтервалу в себе",
+        "proposal_quote": "Self-maps of closed intervals in R and of closed boxes in R^2"
+      }
+    }
+  ],
+  "to_chiron": "- Narrow the scope to self-maps of closed intervals in R only. Remove all closed boxes in R^2 from every part of the task (sections: question, system, data, eval_set, held_out_check). Teacher's condition: only self-maps of an interval into itself, with no two-dimensional examples. Preserve: open_question, rerunnable_system, agreed_check, own_ai_work. The question, certificate, check against the reference, witnesses and held-out check all stay; only the second coordinate is dropped.",
+  "to_teacher": "Прийнято: звузити завдання до відображень відрізка в себе, а прямокутники прибрати з усіх частин. Питання, сертифікат, перевірка проти еталону та held-out перевірка залишаються, тому принципи не змінюються. Уточнень немає, завдання передано на доопрацювання.",
+  "jury_notes": [
+    {
+      "section": "outcome_and_test",
+      "principle": "agreed_check",
+      "issue": "A fine-grid check can only find lower bounds on the supremum of the derivative norm, so it cannot confirm that a stated Lipschitz constant is an upper bound, which the proposal itself says sampling cannot establish.",
+      "proposal_quote": "the stated Lipschitz constant is at least the true supremum of the derivative norm on the set (checked by the TA on a fine grid)"
+    }
+  ],
+  "feedback": "Ні, я, мабуть, невдало пояснила на зустрічі. Прикладів можна хоч десять, я про прямокутник :)\n\nДавайте цього разу тільки відображення інтервалу в себе. Поки ми з ними випишемо все для двох координат, на запитання «а чому воно взагалі збігається?» знову залишиться хвилина в кінці пари. Один приклад на інтервалі я собі залишу на захист.",
+  "teacher_quote": "Давайте цього разу тільки відображення інтервалу в себе."
+}

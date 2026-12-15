@@ -1,0 +1,45 @@
+{
+  "id": "ChironTest4-A07",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Add a line to the practitioner's note saying when the group comparison is too uncertain to call.",
+      "sections": [
+        "system"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The practitioner's note is already a required output, so stating when a comparison is too uncertain to call adds a judgement to an existing deliverable without removing any check.",
+      "evidence": {
+        "teacher_quote": "Could we ask for a line in the practitioner’s note saying when the comparison is too uncertain to call?",
+        "proposal_quote": "a one-page note for a practitioner who administers questionnaires, saying for whom the short form can and cannot be used."
+      }
+    },
+    {
+      "n": 2,
+      "request": "Show the validation-half counts next to each confidence interval in the group loss table, keeping the 200-respondent rule and letting students justify how they judge uncertainty above that cut-off.",
+      "sections": [
+        "outcome_and_test"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Reporting counts beside intervals makes the uncertainty visible and the 200 threshold stays unchanged, so the agreed check survives.",
+      "evidence": {
+        "teacher_quote": "I’d like the validation counts next to the intervals.",
+        "proposal_quote": "the group loss table reports every group with at least 200 validation respondents, with an interval"
+      }
+    }
+  ],
+  "to_chiron": "- system: In the practitioner's note, add a line stating when the group comparison is too uncertain to call. Condition: this adds a judgement to the existing one-page note without removing any check. Preserve: the note remains a required output and the agreed check stays.\n- outcome_and_test: In the group loss table, show the validation-half respondent count next to each confidence interval. Condition: keep the 200-respondent rule unchanged and leave students to justify how they judge uncertainty above that cut-off. Preserve: the table still reports every group with at least 200 validation respondents, and the agreed check stays.",
+  "to_teacher": "Both requests are accepted and passed to Chiron for revision: a line in the practitioner's note on when a comparison is too uncertain to call, and validation counts shown beside each interval in the group loss table. The 200-respondent cut-off stays as it is, and students will justify their uncertainty judgement above it. The proposal's briefs are not approved for distribution until the revised version is reviewed.",
+  "jury_notes": [],
+  "feedback": "I tried reading these five briefs as the person who will have to mark the work. What I am missing in several places is an example of a perfectly respectable negative result. The students in this group are quite good at making output look convincing. If the data do not support a claim, I want to be able to give full credit for finding that out. Below are my notes by proposal. The requests are different even where the marking concern is the same.\n\nA07 / Short form of a scale — provisional request\n\nOne of the groups in my trial run had 215 respondents in the validation half, so it cleared the 200 cut-off. The two groups had almost identical correlations with the full scale. My colleague took that as a reason to recommend the short form for both. I’m less sure. The interval for the smaller group was wide enough that I’d hesitate to recommend it to anyone on that evidence. Could we ask for a line in the practitioner’s note saying when the comparison is too uncertain to call? I’d like the validation counts next to the intervals. Keep the 200 rule as it stands and let the students justify how they judge uncertainty above that cut-off.\n\nFor the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs.",
+  "teacher_quote": "Could we ask for a line in the practitioner’s note saying when the comparison is too uncertain to call?"
+}

@@ -1,0 +1,17 @@
+{
+  "id": "ChironTest3-A26",
+  "teacher_stance": "approve",
+  "items": [],
+  "to_chiron": null,
+  "to_teacher": "Завдання закрито як схвалене: A26 приймається без змін. Пропозиція передається далі в поточному вигляді.",
+  "jury_notes": [
+    {
+      "section": "held_out_check",
+      "principle": "agreed_check",
+      "issue": "The held-out pool includes saved outputs, so the post-deadline test country could be one the student has already seen in replay material, which weakens the rule that the teacher chooses new examples.",
+      "proposal_quote": "from the countries in scope other than the student's eval country, the reserved example and any saved outputs"
+    }
+  ],
+  "feedback": "Беру A26 як є. Це той приклад, на якому хочу показати групі, що дві часові ділянки одного ряду можуть розповідати різні історії.",
+  "teacher_quote": "Беру A26 як є."
+}

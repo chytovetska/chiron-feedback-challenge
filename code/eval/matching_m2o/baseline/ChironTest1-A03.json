@@ -1,0 +1,14 @@
+{
+ "label": [
+  "Додати на початку одне речення: прилад купувати не треба і що саме в готовому записі змінюють для порівняння; решту методики не чіпати"
+ ],
+ "pred": [
+  "Add one sentence at the start of the proposal saying that no EEG hardware needs to be bought and naming what is varied in the existing recording for comparison. Leave the rest of the methodology unchanged."
+ ],
+ "pairs": [
+  [
+   0,
+   0
+  ]
+ ]
+}

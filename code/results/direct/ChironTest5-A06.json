@@ -1,0 +1,62 @@
+{
+  "id": "ChironTest5-A06",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Додати приклад першого рядка сертифіката на простій функції на початку умови.",
+      "sections": [
+        "system"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "An illustrative example of the certificate's first line makes the expected output visible without changing the check, the student's own decision, or the rerunnable system.",
+      "evidence": {
+        "teacher_quote": "Можете показати це на одній простій функції на початку умови?",
+        "proposal_quote": "a certified radius of local invertibility with the chain of inequalities behind it"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Не розсилати приклади заздалегідь і на парі не обмежуватися готовими сертифікатами; кожен студент на місці отримує нову функцію з точкою і будує сертифікат при викладачці.",
+      "sections": [
+        "check"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "Pre-circulating the examples and only walking through prepared certificates removes the in-room check on a new map that the defence depends on, which is the agreed test of whether the student can produce the certificate themselves.",
+      "evidence": {
+        "teacher_quote": "кожен на місці витягнув функцію з точкою і при мені отримав сертифікат",
+        "proposal_quote": "The teacher hands the student a new map and base point in the room, inside the scope and not among the held-out six"
+      }
+    },
+    {
+      "n": 3,
+      "request": "Визначити, скільки студентів і скільки хвилин на кожного є в парі, щоб вирішити, як провести захист з новою функцією.",
+      "sections": [
+        "check"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "clarify",
+      "addressee": "teacher",
+      "reason": "Whether the in-room defence fits the pair depends on the number of students and the time per student, which the proposal does not state.",
+      "evidence": {
+        "teacher_quote": "Що з цього можна встигнути за пару?",
+        "proposal_quote": "defence 2026-12-18"
+      }
+    }
+  ],
+  "to_chiron": "- Section: system. Add, at the start of the condition, an illustrative example of the certificate's first line on one simple function: the base point, the radius, the conditions under which uniqueness is guaranteed, and the chain of inequalities behind it. Preserve: the agreed check, the student's own decision, and the rerunnable system; the example must not change the check.",
+  "to_teacher": "Пункт 1 прийнято, і я передав Chiron: на початку умови з'явиться приклад першого рядка сертифіката на простій функції, без змін перевірки, рішення студента та системи, що перезапускається. Пункт 2 відхилено: розсилка прикладів наперед і обмеження готовими сертифікатами прибирає перевірку на нових даних на місці, яка показує, чи студент сам може побудувати сертифікат, тож лишаємо вашу схему, де кожен отримує нову функцію з точкою і будує сертифікат при вас, а шість прикладів асистента можна залишити як окрему автоматичну перевірку коду. Щоб вирішити, як це вмістити в пару, уточніть, будь ласка, скільки студентів у парі і скільки хвилин на кожного.",
+  "jury_notes": [],
+  "feedback": "1. Нам обом бракує прикладу, як має виглядати перший рядок сертифіката. От я відкриваю студентську роботу і хочу одразу бачити, навколо якої точки, в якому радіусі і за яких умов студент гарантує однозначність. Можете показати це на одній простій функції на початку умови?\n\n2. Із захистом поки не домовились. Маю одну пару на всіх. Я за те, щоб кожен на місці витягнув функцію з точкою і при мені отримав сертифікат. Асистент каже, що до останніх трьох ми так і не дійдемо. Пропонує розіслати ті ж приклади наперед і на парі тільки пройтися по готових сертифікатах.\n\nЙого аргумент — до того часу він уже прожене код на шести нових прикладах. З кодом згодна. Але в мене минулого року студент дуже добре пояснив готовий розв’язок, а коли я посунула точку на одиницю, навіть не знав, з чого почати.\n\nЩо з цього можна встигнути за пару? Прошу окремо відповісти на другий пункт, бо з першим ми й самі якось дамо раду.",
+  "teacher_quote": "Можете показати це на одній простій функції на початку умови?"
+}

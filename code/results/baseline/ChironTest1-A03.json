@@ -1,0 +1,28 @@
+{
+  "id": "ChironTest1-A03",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Add one sentence at the start of the proposal saying that no EEG hardware needs to be bought and naming what is varied in the existing recording for comparison. Leave the rest of the methodology unchanged.",
+      "sections": [
+        "The question",
+        "DATA"
+      ],
+      "principles": [
+        "open_question",
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The request only adds a clarifying sentence about working with existing THINGS-EEG2 recordings and does not touch the open question, the held-out check or any other principle, and the proposal does not yet state this explicitly.",
+      "evidence": {
+        "teacher_quote": "Можна додати на початку одне речення, що купувати прилад не треба і що саме в готовому записі ми змінюємо для порівняння?",
+        "proposal_quote": "Download the preprocessed EEG for their eval subjects and the shipped feature maps"
+      }
+    }
+  ],
+  "to_chiron": "Add one short sentence at the beginning of the proposal (in 'The question' or just before it) stating that students do not buy any EEG device and work with the existing preprocessed THINGS-EEG2 recordings. In the same sentence, name what is varied in that existing recording for comparison, using the condition grid already in the text (trial count, electrode subset, time window, within- or cross-subject split). Do not change the inferences, the held-out check, the success criteria, the data table or the grading.",
+  "to_teacher": "Приймаємо: на початку додамо одне речення, що прилад купувати не треба, і що саме в готовому записі змінюємо для порівняння. Решту методики не чіпаємо, як ви й просили. Окремо відповідатимемо на зауваження про два інші завдання в чаті.",
+  "jury_notes": []
+}

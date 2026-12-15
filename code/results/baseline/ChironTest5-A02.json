@@ -1,0 +1,31 @@
+{
+  "id": "ChironTest5-A02",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Limit the task to self-maps of closed intervals: drop closed boxes in the plane from the scope, the eval set and the held-out set. The teacher keeps one interval example for the defence.",
+      "sections": [
+        "The question",
+        "The system",
+        "The eval set",
+        "The held-out check",
+        "DATA"
+      ],
+      "principles": [
+        "agreed_check",
+        "open_question"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Narrowing the data and scope to intervals keeps the held-out check on new maps, the student's choice of expression class and the explanation of convergence, so the change is allowed.",
+      "evidence": {
+        "teacher_quote": "Давайте цього разу тільки відображення інтервалу в себе.",
+        "proposal_quote": "Self-maps of closed intervals in R and of closed boxes in R^2 given by elementary expressions"
+      }
+    }
+  ],
+  "to_chiron": "Narrow the scope to self-maps of closed intervals in R only. Remove the box and R^2 requirements from: the question text, the Scope and Inputs of the system, the eval set (drop 'at least one on a box in the plane'), and the held-out check (5 contractions on intervals, 3 non-contractions). Keep everything else unchanged: the 8-map held-out check after the deadline, the verdict and bound checks, the witness requirement, the verification rules, the rubric and the defence with one live interval change.",
+  "to_teacher": "Прийнято: завдання обмежується відображеннями інтервалу в себе, а вимоги щодо прямокутника прибираємо з набору даних, held-out перевірки та опису. Перевірка на нових картах після дедлайну, перевірка оцінок і захист лишаються, а один приклад на інтервалі ви залишаєте для захисту.",
+  "jury_notes": []
+}

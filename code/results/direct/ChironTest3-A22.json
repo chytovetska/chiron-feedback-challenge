@@ -1,0 +1,59 @@
+{
+  "id": "ChironTest3-A22",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Додати в проєкт конкретний приклад back-cast для однієї країни: яку хвилю приховують, що записують до її відкриття і що потім порівнюють.",
+      "sections": [
+        "outcome_and_test",
+        "check"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Back-cast уже визначений у тексті, тому додати покрокову ілюстрацію на одній країні є поясненням, яке не змінює перевірку.",
+      "evidence": {
+        "teacher_quote": "Можете на прикладі однієї країни буквально написати",
+        "proposal_quote": "a back-cast in which the same method runs on data truncated before the latest wave and forecasts that wave"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Уточнити, чи бал має ґрунтуватися на пройдених перевірках (повторне обчислення, back-cast, refusal), а не на переконливості розповіді студента.",
+      "sections": [
+        "outcome_and_test"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "clarify",
+      "addressee": "teacher",
+      "reason": "Фідбек є питанням про оцінювання, а не явною зміною, і неясно, чи вчителька хоче змінити критерії прохідного балу чи лише підтвердити, що вони вже стосуються перевірок.",
+      "evidence": {
+        "teacher_quote": "За що конкретно я сьогодні поставлю бал?",
+        "proposal_quote": "Pass (at least 10/20) when all three recomputed numbers fall inside the sampling interval the student reports"
+      }
+    }
+  ],
+  "to_chiron": "- Розділи outcome_and_test і check: додати покрокову ілюстрацію back-cast для однієї країни. Показати, яку хвилю приховують, які дані записують до її відкриття і як потім порівнюють прогноз з реальною хвилею. Умова вчительки: приклад має буквально показувати кроки, а не лише повторювати визначення. Зберегти: back-cast як повторне застосування того самого методу до даних, обрізаних перед останньою хвилею, з прогнозом цієї хвилі, а також існуючу перевірку (agreed_check) без змін.",
+  "to_teacher": "Прийнято: у розділах outcome_and_test і check додамо покрокову ілюстрацію back-cast на одній країні, а сам back-cast уже визначений у тексті розділу outcome_and_test, тому перевірка не змінюється. Відмовлено в тому, щоб оцінка спиралася на переконливість розповіді студента, бо це не відтворюваний критерій. Уточніть, будь ласка, чи має бал залежати лише від пройдених перевірок (повторне обчислення, back-cast, refusal), і чи це та відповідь, яку ви шукаєте.",
+  "jury_notes": [
+    {
+      "section": "agents_and_prompts",
+      "principle": "rerunnable_system",
+      "issue": "The data reader works only from the student's own frozen aggregate extracts, so a new country outside those extracts cannot be run by another person, which undercuts the held-out and re-run checks.",
+      "proposal_quote": "pulls the country's series by cohort and wave from the frozen aggregate extracts"
+    },
+    {
+      "section": "held_out_check",
+      "principle": "agreed_check",
+      "issue": "The held-out pass condition accepts a flagged low-confidence number as an alternative to a refusal, which contradicts the outcome section's requirement that the single-wave country produce a refusal, not a number.",
+      "proposal_quote": "a thin-data country produces a refusal or a flagged low-confidence output, not an invented one"
+    }
+  ],
+  "feedback": "Думки після читання, можливо, я пропустила потрібний абзац. Приходить до мене студент з прогнозом на 2036 рік. Він дуже добре розповідає, чому сценарій правдоподібний, і мені особисто близька його інтерпретація. За що конкретно я сьогодні поставлю бал? До 2036-го ми обоє не чекатимемо :)\n\nУ тексті далі бачила слово back-cast. Можете на прикладі однієї країни буквально написати, яку хвилю він ховає, що записує до її відкриття і що потім порівнює? Якщо це вже є, просто покажіть де. Поки що не розсилаю групі.",
+  "teacher_quote": "Можете на прикладі однієї країни буквально написати"
+}

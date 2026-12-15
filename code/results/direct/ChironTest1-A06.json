@@ -1,0 +1,17 @@
+{
+  "id": "ChironTest1-A06",
+  "teacher_stance": "approve",
+  "items": [],
+  "to_chiron": null,
+  "to_teacher": "Завдання закрито як затверджене: проєкт A06 приймається без змін. Місце на захисті під цей проєкт залишено.",
+  "jury_notes": [
+    {
+      "section": "eval_set",
+      "principle": "agreed_check",
+      "issue": "The five eval subjects are known to the student from launch and are used for weekly tuning against the success metric, so the pass condition is not judged on examples the student could not iterate against.",
+      "proposal_quote": "the forecast error on the five eval subjects is below the constant baseline"
+    }
+  ],
+  "feedback": "A06 — approve. Місце на захисті під цей проєкт залишила.",
+  "teacher_quote": "approve"
+}

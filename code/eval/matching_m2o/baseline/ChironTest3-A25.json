@@ -1,0 +1,24 @@
+{
+ "label": [
+  "Прибрати з підпису й заголовка графіка мову про «вибір»: для молодших когорт писати про прогнозовану частку, для тих, кому вже є 40, — фактичну; розрахунок не чіпати"
+ ],
+ "pred": [
+  "For younger cohorts, the reader text should state the projected result as a projection, not as a choice made by women in that cohort (e.g. 'according to the projection, the share childless by forty will be higher in this cohort than in the previous one').",
+  "For cohorts that have already reached forty, the reader text should report the observed childlessness shares directly from the numbers file, not a projection or a claim about choice.",
+  "The reader-page heading (and the task title shown to readers) should not refer to choice; it should describe the projected outcome neutrally."
+ ],
+ "pairs": [
+  [
+   0,
+   0
+  ],
+  [
+   0,
+   1
+  ],
+  [
+   0,
+   2
+  ]
+ ]
+}

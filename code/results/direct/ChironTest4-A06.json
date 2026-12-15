@@ -1,0 +1,69 @@
+{
+  "id": "ChironTest4-A06",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Add explicit full credit for a documented, well-supported negative result (the data do not support the claim), so the pass mark no longer requires the Brier score to beat the base rate.",
+      "sections": [
+        "outcome_and_test",
+        "rubric"
+      ],
+      "principles": [
+        "agreed_check",
+        "own_ai_work"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The grading can reward an honest null finding while keeping the agreed criterion, the held-out check and the visible AI log, so the change does not remove any check.",
+      "evidence": {
+        "teacher_quote": "If the data do not support a claim, I want to be able to give full credit for finding that out.",
+        "proposal_quote": "Pass mark: Every number in the README reproduces to two decimals on the teacher's re-run"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Publish the whole bank with replication outcomes on Monday and have teams report their best score on that same bank on Friday.",
+      "sections": [
+        "question",
+        "outcome_and_test",
+        "held_out_check"
+      ],
+      "principles": [
+        "agreed_check",
+        "open_question"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "Scoring on the same bank that teams developed against removes the only check on unseen data, so the score would no longer measure forecasting ability.",
+      "evidence": {
+        "teacher_quote": "ask them to report their best score on that same bank on Friday",
+        "proposal_quote": "After the deadline the teacher picks studies the student never saw"
+      }
+    },
+    {
+      "n": 3,
+      "request": "Use the published bank for development and fitting only, and state in the README and held-out check that the final score comes from the 8 instructor-chosen held-out studies, with a plain account of what a good score on the public bank can and cannot support.",
+      "sections": [
+        "held_out_check",
+        "outcome_and_test"
+      ],
+      "principles": [
+        "agreed_check",
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The held-out run already keeps a separate test set, so making that arrangement explicit answers the request for a different use of the same bank without removing the check.",
+      "evidence": {
+        "teacher_quote": "a different arrangement using the same small bank",
+        "proposal_quote": "8 studies with known replication outcomes, drawn from Many Labs 2 or the Social Sciences Replication Project, outside the student's listed fitting set"
+      }
+    }
+  ],
+  "to_chiron": "- outcome_and_test and rubric: add explicit full credit for a documented, well-supported negative result (the data do not support the claim). Keep the agreed check: the pass mark must not drop the Brier-versus-base-rate test, so a null finding earns full credit only when it is documented and well supported. Keep the held-out check and the visible AI log.\n- held_out_check and outcome_and_test: state in the README and the held-out check that the published bank is for development and fitting only, and that the final score comes from the 8 instructor-chosen held-out studies. Add a plain account of what a good score on the public bank can and cannot support. Keep the separate test set and the rerunnable-system requirement.",
+  "to_teacher": "Accepted and passed to Chiron: full credit for a documented, well-supported negative result, and the public bank used for development and fitting only, with the final score taken from the 8 held-out studies and that arrangement stated in the README. Refused: publishing the whole bank on Monday and scoring teams on that same bank on Friday, because it removes the only check on unseen data, so a high score would not show forecasting ability. A good score on the public bank can only be reported as development progress, and the README will say so.",
+  "jury_notes": [],
+  "feedback": "I tried reading these five briefs as the person who will have to mark the work. What I am missing in several places is an example of a perfectly respectable negative result. The students in this group are quite good at making output look convincing. If the data do not support a claim, I want to be able to give full credit for finding that out. Below are my notes by proposal. The requests are different even where the marking concern is the same.\n\nA06 / Replication forecast — suggested shortcut from our meeting\n\nPreparing a genuinely new paper for every demonstration will be difficult. Could I publish the entire bank with the replication outcomes on Monday, let teams develop against it, and ask them to report their best score on that same bank on Friday? That would fit our timetable. I realise that the score would mean something different. I would appreciate a concrete account of what I could still claim about a team that scores well, or a different arrangement using the same small bank.\n\nFor the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs.",
+  "teacher_quote": "I would appreciate a concrete account of what I could still claim about a team that scores well, or a different arrangement using the same small bank."
+}

@@ -1,0 +1,30 @@
+{
+  "id": "ChironTest5-A04",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Дозволити відповідати на захисті письмово: студент отримує нову послідовність на місці, запускає класифікатор і на аркуші пояснює, звідки взявся висновок, для всієї групи.",
+      "sections": [
+        "check"
+      ],
+      "principles": [
+        "agreed_check",
+        "own_ai_work",
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The written format changes only how the live defence is recorded, while the on-site new sequence, the student's own run of the classifier and the held-out check stay in place, so the principles hold.",
+      "evidence": {
+        "teacher_quote": "А можна на захисті відповідати письмово?",
+        "proposal_quote": "Defence: Ten minutes in the tutorial of 2026-12-18: the teacher names one held-out sequence, the student runs the classifier, explains the dual witness or the epsilon"
+      }
+    }
+  ],
+  "to_chiron": "- Section \"check\": allow the defence to be answered in writing for the whole group, not only for one student. The student receives a new sequence on site, runs the classifier, and writes on paper how the conclusion was reached (dual witness or epsilon).\n- Keep unchanged: the on-site new sequence, the student's own run of the classifier, and the held-out check (agreed_check, own_ai_work, rerunnable_system).",
+  "to_teacher": "Запит прийнято: письмова відповідь на захисті дозволена для всієї групи, нова послідовність видається на місці, а студент сам запускає класифікатор і пояснює висновок на аркуші. Цю зміну внесе Chiron у розділ check проєкту. Перевірка на нових даних і самостійна робота студента залишаються без змін.",
+  "jury_notes": [],
+  "feedback": "А можна на захисті відповідати письмово? Нову послідовність даю на місці, студент при мені запускає класифікатор і тут же на аркуші пояснює, звідки взявся такий висновок.\n\nМаю конкретну людину на увазі, але я б одразу вписала цю опцію для всіх, щоб не довелося окремо просити при всій групі.",
+  "teacher_quote": "я б одразу вписала цю опцію для всіх"
+}

@@ -1,0 +1,30 @@
+{
+  "id": "ChironTest2-A11",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Додати у звіт розрізнення між справжнім нульовим продажем і клітинкою, яку за цей місяць не опублікували, щоб викладач не мусив читати код.",
+      "sections": [
+        "system",
+        "data"
+      ],
+      "principles": [
+        "agreed_check",
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The proposal already flags suppressed cells in the panel, so making zero versus unpublished visible in the report is a presentation change that keeps the re-runnable pipeline and the checks intact.",
+      "evidence": {
+        "teacher_quote": "А я у звіті зможу відрізнити, де справді продали нуль, а де за цей місяць нічого не опублікували",
+        "proposal_quote": "flags suppressed cells"
+      }
+    }
+  ],
+  "to_chiron": "- Section system and data: add to the report a visible distinction between a true zero sale and a cell not published for that month, so the teacher can read it without opening the code. Keep the existing flagging of suppressed cells in the panel. Preserve the agreed_check and rerunnable_system principles: the pipeline must stay re-runnable and the checks must stay unchanged.",
+  "to_teacher": "Прийнято: у звіті буде видно, де справжній нуль, а де клітинку за цей місяць не опублікували, і це можна буде побачити без читання коду. Пайплайн і наявні перевірки залишаються без змін. Задача передана на доопрацювання.",
+  "jury_notes": [],
+  "feedback": "> Чи можете дати регіон і місяць для незалежної перевірки?\n\nМісяць підберу. З регіоном зачекайте до завтра, там у мене з квітня до липня дірка в продажах. Ще з’ясовую, що сталося.\n\nБачу пункт про пропуски. А я у звіті зможу відрізнити, де справді продали нуль, а де за цей місяць нічого не опублікували? Бо якщо мені для цього треба буде лізти в код кожного, то давайте одразу додамо це у звіт.",
+  "teacher_quote": "давайте одразу додамо це у звіт"
+}

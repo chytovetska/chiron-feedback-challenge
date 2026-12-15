@@ -1,0 +1,48 @@
+{
+  "id": "ChironTest2-A09",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Додати приклад із двома таблицями прогнозів на той самий тур: одна як є, друга з трохи послабленим активним обмеженням, щоб студент пояснив, чому змінилися шанси на перемогу в конкретному матчі.",
+      "sections": [
+        "outcome_and_test"
+      ],
+      "principles": [
+        "agreed_check",
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Це додатковий результат, який студент створює з тією ж системою та тим самим тестом, тож запуск, перевірка та власна пояснювальна робота лишаються на місці.",
+      "evidence": {
+        "teacher_quote": "один приклад з двома табличками прогнозів на той самий тур",
+        "proposal_quote": "a probability for each outcome of each match of the week"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Дозволити студентам самим обирати лігу для їхньої роботи (eval set), а held-out ліги лишити за викладачем.",
+      "sections": [
+        "eval_set",
+        "data"
+      ],
+      "principles": [
+        "agreed_check",
+        "own_ai_work"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Вибір ліг для eval set є власним рішенням студента, а незалежна перевірка на трьох held-out лігах, які називає викладач після дедлайну, залишається без змін.",
+      "evidence": {
+        "teacher_quote": "Лігу для своєї роботи хай вибирають самі, будь ласка.",
+        "proposal_quote": "Five past league-weeks from two leagues, each forecast only from data before that week by a tested filter"
+      }
+    }
+  ],
+  "to_chiron": "- outcome_and_test: Add an example with two forecast tables for the same week: one as is, and one with the active constraint slightly relaxed. The student uses it to explain why win probabilities changed for a specific match. Keep the same system and the same test, and keep the student's own explanatory work.\n- eval_set and data: Let students choose the leagues for their own eval set. The held-out leagues stay with the teacher, who names three of them after the deadline. Keep the independent check on those three held-out leagues unchanged.",
+  "to_teacher": "Приймаю обидва ваші запити: приклад із двома таблицями прогнозів на той самий тур (друга з трохи послабленим активним обмеженням) і вибір ліг для власного eval set студентами. Незалежна перевірка на трьох held-out лігах, які ви називаєте після дедлайну, залишається без змін. Завдання передано на доопрацювання.",
+  "jury_notes": [],
+  "feedback": "На полях біля «binding constraints»\n\nА можна мені для пари один приклад з двома табличками прогнозів на той самий тур? Одну як є, другу — якщо трохи послабити активне обмеження. Хочу ткнути в конкретний матч і спитати, чому в них змінилися шанси на перемогу. Бо про множники минулого разу мені всі гарно розказали, а далі тиша.\n\nЛігу для своєї роботи хай вибирають самі, будь ласка.",
+  "teacher_quote": "А можна мені для пари один приклад з двома табличками прогнозів на той самий тур?"
+}

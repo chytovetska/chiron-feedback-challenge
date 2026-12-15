@@ -1,0 +1,56 @@
+{
+  "id": "ChironTest3-A25",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "For younger cohorts, the reader text should state the projected result as a projection, not as a choice made by women in that cohort (e.g. 'according to the projection, the share childless by forty will be higher in this cohort than in the previous one').",
+      "sections": [
+        "The agents and prompts",
+        "Outputs"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Rewording the explainer to present younger-cohort results as projections keeps the writer's use of the reading and the numbers-file constraint intact, and it removes an unsupported claim about individual choice.",
+      "evidence": {
+        "teacher_quote": "ця когорта частіше обирає не мати дітей",
+        "proposal_quote": "explains the result for a general reader with the deinstitutionalization reading as the mechanism"
+      }
+    },
+    {
+      "n": 2,
+      "request": "For cohorts that have already reached forty, the reader text should report the observed childlessness shares directly from the numbers file, not a projection or a claim about choice.",
+      "sections": [
+        "Outputs",
+        "The agents and prompts"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Completed cohorts have observed values, so stating them as observed keeps the text tied to the data and does not change the projection, back-cast or the critic step.",
+      "evidence": {
+        "teacher_quote": "Для тих, кому вже є 40, можна просто навести фактичні частки.",
+        "proposal_quote": "the observed childlessness curves by cohort, the projection with a range for the incomplete cohorts"
+      }
+    },
+    {
+      "n": 3,
+      "request": "The reader-page heading (and the task title shown to readers) should not refer to choice; it should describe the projected outcome neutrally.",
+      "sections": [
+        "Outputs"
+      ],
+      "principles": [],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The heading is generated text, so it can be made neutral without changing the method, the eval or the back-cast; the current title does not name a choice, so the generated page heading must be checked too.",
+      "evidence": {
+        "teacher_quote": "щоб і в заголовку не було про вибір",
+        "proposal_quote": "Childless by forty: a cohort projector"
+      }
+    }
+  ],
+  "to_chiron": "Revise the reader-page text and heading as follows. (1) For cohorts not yet at forty, phrase results as projections, e.g. 'according to the projection, the share childless by forty will be higher in this cohort than in the previous one', and never attribute the outcome to women's choices. (2) For cohorts already at forty, state the observed shares from the numbers file. (3) Make the generated page heading neutral about choice; check the task title as well. Preserve: the deinstitutionalization reading as the mechanism, checked against the PDF; the numbers-only constraint with the diff check; the critic's objections (postponement versus forgoing, migration, war, HFD coverage changes, fairness of older cohorts) each marked answered or open; the projection method, back-cast, eval and held-out checks unchanged.",
+  "to_teacher": "Приймаємо: текст для молодших когорт сформулюємо як прогноз, для когорт, яким уже 40, наведемо фактичні частки, а заголовок зробимо без посилань на вибір. Розрахунок, back-cast та перевірки залишаються без змін. Це змінить лише формулювання в тексті для читача, а не методику.",
+  "jury_notes": []
+}

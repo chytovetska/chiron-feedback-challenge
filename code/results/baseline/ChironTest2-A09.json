@@ -1,0 +1,44 @@
+{
+  "id": "ChironTest2-A09",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Add a worked classroom example for the pair: two forecast tables for the same match-week, one as produced and one with the binding constraint slightly relaxed, so a student can point at one match and ask why its win probabilities changed.",
+      "sections": [
+        "The defence"
+      ],
+      "principles": [
+        "agreed_check",
+        "open_question"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "A paired worked example that explains a multiplier through changed probabilities is a teaching aid that keeps the open question and the held-out check intact.",
+      "evidence": {
+        "teacher_quote": "можна мені для пари один приклад з двома табличками прогнозів на той самий тур?",
+        "proposal_quote": "The teacher makes one live change"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Let the student choose the league(s) for their own eval set; the instructor still picks the held-out leagues from outside the student's eval set.",
+      "sections": [
+        "The eval set"
+      ],
+      "principles": [
+        "open_question"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Letting the student choose the eval leagues keeps a meaningful student decision, provided the held-out leagues stay outside that set and are chosen after the deadline.",
+      "evidence": {
+        "teacher_quote": "Лігу для своєї роботи хай вибирають самі, будь ласка.",
+        "proposal_quote": "Five past league-weeks from two leagues"
+      }
+    }
+  ],
+  "to_chiron": "1) Add a paired worked example for the pair session: two forecast tables for the same match-week, one as produced and one with the binding constraint's bound slightly relaxed, plus a single match whose win probabilities change, with the question why. Keep it as teaching material. It must not replace the student's own framing, must not reveal the student's constraint, and must leave the sealed held-out check unchanged. 2) In The eval set, state explicitly that the student chooses the two eval leagues for their own work. Keep the rule that held-out leagues are named by the instructor after the deadline, are not in the student's eval set, and that the eval set stays tested and run on every version.",
+  "to_teacher": "Пару прикладу з двома таблицями прогнозів і зміною активного обмеження можна додати як демонстрацію, не змінюючи самостійного вибору студента та перевірки на нових даних. Вибір ліги для власного eval-набору за студентом також можна зафіксувати в завданні, а ліги для held-out оберете ви після дедлайну з-поза цього набору. Щодо змін у прикладі, дайте, будь ласка, знати, чи потрібен у ньому окремий матч і ліга, або обирати їх мені.",
+  "jury_notes": []
+}

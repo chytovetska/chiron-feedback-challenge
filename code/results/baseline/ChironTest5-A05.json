@@ -1,0 +1,48 @@
+{
+  "id": "ChironTest5-A05",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Залишити у здачі лише векторний графік наближення функції для лекції, без репозиторію, логу ШІ та решти здачі.",
+      "sections": [
+        "The hand-in",
+        "The outcome and its test",
+        "The weekly log"
+      ],
+      "principles": [
+        "rerunnable_system",
+        "own_ai_work"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "Без репозиторію з кодом, eval-набору та логу ШІ студент не зможе показати систему, яку можна запустити знову, а викладач не побачить власних рішень студента з ШІ.",
+      "evidence": {
+        "teacher_quote": "Давайте залишимо у здачі тільки графік для неї у векторному форматі.",
+        "proposal_quote": "Repository: GitHub repository with the three prompts as files, the Python package, the eval set with references and sources"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Не відкривати репозиторії та не змінювати вхідні дані під час оцінювання.",
+      "sections": [
+        "The held-out check",
+        "The check"
+      ],
+      "principles": [
+        "agreed_check",
+        "rerunnable_system"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "Перевірка на нових прихованих прикладах після дедлайну є основою того, що «працює» означає в цьому завданні, тому її не можна прибрати.",
+      "evidence": {
+        "teacher_quote": "Репозиторії відкривати й змінювати вхід при оцінюванні не буду.",
+        "proposal_quote": "Hidden or re-run check: Eight held-out pairs chosen after the deadline with references the student never sees; the TA re-runs every number from a clean clone with independent quadrature"
+      }
+    }
+  ],
+  "to_chiron": null,
+  "to_teacher": "Графік для лекції можна додати як окрему ілюстрацію поза здачею, але скасувати репозиторій, лог ШІ та перевірку на нових прикладах я не можу, бо тоді зникає перевірка того, що система справді працює. Якщо потрібно спростити, можна звузити дані або кількість пар у held-out перевірці, зберігши запуск системи на нових вхідних даних.",
+  "jury_notes": []
+}

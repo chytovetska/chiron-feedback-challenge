@@ -1,0 +1,46 @@
+{
+  "id": "ChironTest4-A04",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Explain how the split-half adjusted Rand index compares labels when each half is clustered separately, and add a worked toy example (ten respondents split into two sets of five) that shows the two label columns used in the calculation.",
+      "sections": [
+        "The agents and prompts",
+        "The outcome and its test"
+      ],
+      "principles": [
+        "agreed_check",
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The proposal says the type finder 'matches solutions' without saying which respondents the two label lists refer to, so the stability check is underspecified, and clarifying the comparison keeps the check intact.",
+      "evidence": {
+        "teacher_quote": "Whose labels am I comparing when I calculate the adjusted Rand index?",
+        "proposal_quote": "matches solutions, computes the adjusted Rand index and applies the student's threshold to return the verdict."
+      }
+    },
+    {
+      "n": 2,
+      "request": "State explicitly what verdict a split-half score below the student's chosen stability threshold produces, with an illustrative number.",
+      "sections": [
+        "The outcome and its test",
+        "The agents and prompts"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The verdict rule for scores below the threshold is only implied, and stating it explicitly makes the no-stable-types outcome checkable without changing the student's threshold choice.",
+      "evidence": {
+        "teacher_quote": "what a score just below the student’s chosen threshold would mean for the verdict",
+        "proposal_quote": "applies the student's threshold to return the verdict."
+      }
+    }
+  ],
+  "to_chiron": "1) In the type finder description and the outcome section, specify how the two labelings are made comparable. Both labelings must cover the same respondents: for example, cluster one half, assign the other half's respondents to that solution using a stated rule, then compare the two label vectors on the same people. Add a short worked toy example with ten respondents split five and five, showing the two label columns that enter the adjusted Rand index. 2) State the verdict rule explicitly: a split-half adjusted Rand index below the student's threshold gives 'no stable types', with one illustrative number. Preserve: the student chooses the algorithm, the stopping rule and the threshold; the planted-k, null and re-run checks on held-out data; respondent rows stay out of the repository and chat.",
+  "to_teacher": "The request to explain the adjusted Rand index is accepted: the brief will specify that both labelings cover the same respondents and will include a worked ten-respondent toy example. The request to state what a below-threshold score means is also accepted, and the brief will say explicitly that it yields 'no stable types'. The choice of algorithm already sits with the student in the brief, so no change is needed there.",
+  "jury_notes": []
+}

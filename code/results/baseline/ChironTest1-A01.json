@@ -1,0 +1,28 @@
+{
+  "id": "ChironTest1-A01",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Add a small starter configuration that runs on free Colab CPU in about 20 minutes, to be used as the first-session step that gets one honest held-out result. It must not become the only option for the defence.",
+      "sections": [
+        "The build",
+        "The system"
+      ],
+      "principles": [
+        "rerunnable_system",
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "A smaller first-session configuration fits the principle of narrowing data and simplifying to fit the group's time, provided the student's own framing and the full held-out check stay in place.",
+      "evidence": {
+        "teacher_quote": "Напишіть, будь ласка, з якої маленької конфігурації стартувати на CPU.",
+        "proposal_quote": "run one measure within subject and across subjects on one dataset with the control"
+      }
+    }
+  ],
+  "to_chiron": "Add to 'The build' a starter configuration for the first session: one MOABB dataset (e.g. BNCI2014_001), one subject, one measure with the shuffled-label control, and a leave-other-subjects-out split, all runnable on free Colab CPU in about 20 minutes. Mark it explicitly as an entry step. Keep the student's own framing, the full grid, the held-out check and the defence as they are, and do not present the starter as the only option for the defence.",
+  "to_teacher": "Приймаю запит: додамо стартову конфігурацію для першої пари на CPU орієнтовно на 20 хвилин, з одним датасетом, одним суб'єктом і одним показником із контрольною міткою. Вона позначиться як перший крок, а не єдиний варіант захисту. Повна методика, самостійне формулювання «працює» і перевірка на нових людях залишаються без змін.",
+  "jury_notes": []
+}

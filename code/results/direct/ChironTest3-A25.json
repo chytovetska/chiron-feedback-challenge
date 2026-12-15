@@ -1,0 +1,58 @@
+{
+  "id": "ChironTest3-A25",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Переписати підпис під графіком: для молодших когорт формулювати як прогноз частки бездітних до 40, а для когорт, яким уже 40, наводити фактичні частки, без твердження про вибір.",
+      "sections": [
+        "system"
+      ],
+      "principles": [
+        "open_question",
+        "agreed_check",
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Це зміна формулювання вихідного тексту для читача, а метод, перевірка на минулих когортах і відтворюваність системи лишаються без змін.",
+      "evidence": {
+        "teacher_quote": "Для молодших когорт я б написала приблизно так",
+        "proposal_quote": "the observed childlessness curves by cohort, the projection with a range for the incomplete cohorts"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Прибрати з назви слово «Childless», що може натякати на вибір, і зробити назву нейтральною, наприклад про частку бездітних до сорока.",
+      "sections": [],
+      "principles": [
+        "open_question"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Назва є лише рамкою проєкту, тож нейтральніше формулювання не впливає на питання, перевірку чи власну роботу студента.",
+      "evidence": {
+        "teacher_quote": "щоб і в заголовку не було про вибір",
+        "proposal_quote": "ChironTest3-A25 · Childless by forty: a cohort projector"
+      }
+    }
+  ],
+  "to_chiron": "- Section: system (caption under the graph). Rewrite the caption so that for younger cohorts it states the projected share of women childless by age 40, and says that this share is higher than in the previous cohort only if the projection shows that. For cohorts already aged 40, state the observed shares. Remove any claim about women choosing not to have children. Keep the method, the back-test on past cohorts, and the rerunnable system unchanged.\n- Title (\"ChironTest3-A25 · Childless by forty: a cohort projector\"): replace the word \"Childless\" with a neutral wording, for example the share of women without children by forty. Change only the title wording; the project frame stays the same.",
+  "to_teacher": "Прийнято: підпис під графіком буде переписано (для молодших когорт як прогноз частки бездітних до 40, для когорт, яким уже 40, як фактичні частки, без твердження про вибір), а слово «Childless» у назві буде замінено на нейтральне формулювання. Відмови та уточнень немає. Сам розрахунок і перевірка на минулих когортах не змінюються.",
+  "jury_notes": [
+    {
+      "section": "data",
+      "principle": "rerunnable_system",
+      "issue": "The repository keeps only derived series and no raw HFD files, yet the held-out run from a clean clone must run the data reader on a new country, which needs the raw tables the clone does not contain.",
+      "proposal_quote": "commit only the derived series with a SOURCES.md"
+    },
+    {
+      "section": "outcome_and_test",
+      "principle": "agreed_check",
+      "issue": "The pass mark does not bind the back-cast to the agreed tolerance, so a very wide projection range could pass the coverage test, and the eval's critic criterion is met merely by listing objections as open.",
+      "proposal_quote": "the back-cast range covers the observed value for at least four of the five cohorts"
+    }
+  ],
+  "feedback": "Правка до підпису під графіком. У пробній версії група написала «ця когорта частіше обирає не мати дітей». Я б за таке на семінарі зняла бал. Звідки ми знаємо, хто що обирав?\n\nДля молодших когорт я б написала приблизно так: «За прогнозом, частка жінок, які до 40 років не народять жодної дитини, у цій когорті буде вищою, ніж у попередній». Звісно, якщо саме це показує прогноз. Для тих, кому вже є 40, можна просто навести фактичні частки.\n\nГляньте, будь ласка, щоб і в заголовку не було про вибір. До самого розрахунку питань немає.",
+  "teacher_quote": "Гляньте, будь ласка, щоб і в заголовку не було про вибір."
+}

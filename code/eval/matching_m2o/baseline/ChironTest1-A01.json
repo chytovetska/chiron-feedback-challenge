@@ -1,0 +1,14 @@
+{
+ "label": [
+  "Додати маленьку стартову конфігурацію на CPU, яка за ~20 хв на першій парі дає чесний результат для людини, якої модель не бачила; не робити її єдиним варіантом для захисту"
+ ],
+ "pred": [
+  "Add a small starter configuration that runs on free Colab CPU in about 20 minutes, to be used as the first-session step that gets one honest held-out result. It must not become the only option for the defence."
+ ],
+ "pairs": [
+  [
+   0,
+   0
+  ]
+ ]
+}

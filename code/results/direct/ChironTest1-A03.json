@@ -1,0 +1,29 @@
+{
+  "id": "ChironTest1-A03",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Додати на початку завдання одне речення: купувати прилад не треба, і пояснити, що саме в готовому записі THINGS-EEG2 змінюють для порівняння.",
+      "sections": [
+        "question"
+      ],
+      "principles": [
+        "open_question",
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The teacher's clarification fits the existing text, which already works from downloaded THINGS-EEG2 recordings and a defined condition grid, so a sentence pointing to those makes the no-hardware premise explicit without changing the method.",
+      "evidence": {
+        "teacher_quote": "купувати прилад не треба і що саме в готовому записі ми змінюємо для порівняння",
+        "proposal_quote": "The students find and download the EEG, the metadata, the feature maps and the model weights themselves"
+      }
+    }
+  ],
+  "to_chiron": "- Section: question. Add one sentence at the beginning of the task stating that students do not need to buy any device, and explain what exactly is changed in the ready-made THINGS-EEG2 recording for comparison.\n- Condition: the sentence must point to the already-downloaded recordings, feature maps, metadata and model weights that the proposal uses, without adding new steps or requirements.\n- Preserve: the open-question framing and the rerunnable system; the rest of the method and the existing text stay unchanged.",
+  "to_teacher": "Прийнято: на початку завдання додамо одне речення, що купувати прилад не треба, і що саме в готовому записі THINGS-EEG2 змінюємо для порівняння. Решту методики не чіпаємо, як ви й просили.",
+  "jury_notes": [],
+  "feedback": "A03. Тут я сама неправильно прочитала назву й уже встигла сказати групі, що потрібен дешевий шолом :) Бачу тепер, що працюємо із записами. Можна додати на початку одне речення, що купувати прилад не треба і що саме в готовому записі ми змінюємо для порівняння? Решту методики через мій коментар чіпати не варто.",
+  "teacher_quote": "Можна додати на початку одне речення, що купувати прилад не треба"
+}

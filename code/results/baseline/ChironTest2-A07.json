@@ -1,0 +1,24 @@
+{
+  "id": "ChironTest2-A07",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Second stage in this form is not feasible in time; the specific change is not stated yet.",
+      "sections": [
+        "Dates"
+      ],
+      "principles": [],
+      "decision": "clarify",
+      "addressee": "teacher",
+      "reason": "The teacher says the second stage cannot be met as written but does not say which part to change, so no edit can be made.",
+      "evidence": {
+        "teacher_quote": "З другим етапом у такому вигляді не встигнемо.",
+        "proposal_quote": "Newton and a second first-order method added"
+      }
+    }
+  ],
+  "to_chiron": null,
+  "to_teacher": "Зрозуміло, що другий етап у поточному вигляді забагато для часу, але з відгуку не видно, що саме змінити. Який елемент другого етапу скоротити або спростити: Newton, другий метод першого порядку, криві збіжності чи повний leave-one-station-out на всіх eval-днях? Деталі можна надіслати завтра.",
+  "jury_notes": []
+}

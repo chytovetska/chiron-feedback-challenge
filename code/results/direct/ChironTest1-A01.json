@@ -1,0 +1,56 @@
+{
+  "id": "ChironTest1-A01",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Додати стартову малу конфігурацію для CPU, яка за ~20 хвилин дає перший чесний результат на людині, якої модель не бачила, і яку викладачка може прогнати перед заняттям.",
+      "sections": [
+        "build"
+      ],
+      "principles": [
+        "agreed_check",
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "A small warm-up configuration that runs leave-subject-out with the leakage guard and control keeps the agreed check and the re-runnable system intact, so it can be added to the build section as a first step.",
+      "evidence": {
+        "teacher_quote": "Напишіть, будь ласка, з якої маленької конфігурації стартувати на CPU.",
+        "proposal_quote": "write the leakage guard and run one measure within subject and across subjects on one dataset with the control"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Зробити явним, що стартова конфігурація є розминкою, а не єдиним варіантом для захисту: студент сам обирає framing, метрики та сітку, а захист іде на його власній замороженій системі.",
+      "sections": [
+        "build",
+        "question",
+        "outcome_and_test"
+      ],
+      "principles": [
+        "open_question",
+        "own_ai_work"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The proposal already makes the framing, measures and grid the student's own and frozen before the deadline, so stating that the starter is only a warm-up keeps the student's choice visible and does not remove any check.",
+      "evidence": {
+        "teacher_quote": "Не хотілося б, щоб цю стартову конфігурацію потім видали всім як єдиний варіант для захисту.",
+        "proposal_quote": "The task, the models, the measures, the grid and the success criteria are the student's"
+      }
+    }
+  ],
+  "to_chiron": "- Section build: add a small warm-up configuration for CPU that runs leave-subject-out with the leakage guard and control, gives a first honest result on a subject the model did not see within about 20 minutes, and that the teacher can rerun before class. Preserve the agreed check (leakage guard and control) and the re-runnable system.\n- Sections build, question, outcome_and_test: state explicitly that the starter configuration is a warm-up, not the only option for the defence. The student chooses the framing, measures and grid, and the defence runs on the student's own frozen system. Preserve the open question and the student's own AI work, with the framing, measures, grid and success criteria still the student's and frozen before the deadline.",
+  "to_teacher": "Ваш запит прийнято: додамо стартову малу конфігурацію для CPU, яка за ~20 хвилин дає перший чесний результат на людині, якої модель не бачила, і яку ви зможете прогнати перед заняттям. Також уточнимо, що ця конфігурація є розминкою, а не єдиним варіантом для захисту: студент сам обирає постановку, метрики й сітку, а захист проходить на його власній замороженій системі. Зміни внесуть у розділи build, question та outcome_and_test.",
+  "jury_notes": [
+    {
+      "section": "outcome_and_test",
+      "principle": "rerunnable_system",
+      "issue": "For the held-out pairs, the readout is written live by the student with their own tool, outside the frozen system, so another person cannot regenerate that output from the system alone.",
+      "proposal_quote": "the readout the student writes live at the defence for one held-out pair must pass the code number checker with zero unmatched numbers"
+    }
+  ],
+  "feedback": "A01. Я готова дати цей проєкт, якщо на першій парі ми встигнемо отримати хоча б один чесний результат для людини, якої модель не бачила. Напишіть, будь ласка, з якої маленької конфігурації стартувати на CPU. Можу сама один раз прогнати її перед заняттям. Якщо вкладаємось у 20 хвилин — супер, далі нехай розширюють. Не хотілося б, щоб цю стартову конфігурацію потім видали всім як єдиний варіант для захисту.",
+  "teacher_quote": "Напишіть, будь ласка, з якої маленької конфігурації стартувати на CPU."
+}

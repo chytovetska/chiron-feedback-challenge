@@ -1,0 +1,26 @@
+{
+  "id": "ChironTest2-A07",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Уточніть, що саме змінити в другому етапі (дедлайн, обсяг робіт чи вимоги), бо зараз незрозуміло, яку версію етапу ви пропонуєте.",
+      "sections": [
+        "weekly_log"
+      ],
+      "principles": [],
+      "decision": "clarify",
+      "addressee": "teacher",
+      "reason": "The feedback says the second stage in its current form cannot be finished but does not say whether the change is to the date, the scope, or the requirements, and the teacher promised details tomorrow.",
+      "evidence": {
+        "teacher_quote": "З другим етапом у такому вигляді не встигнемо",
+        "proposal_quote": "launch + 2 weeks, Sunday 23:59 Kyiv (course week 9 of the next run): Final tag; Newton and a second first-order method added"
+      }
+    }
+  ],
+  "to_chiron": null,
+  "to_teacher": "Поки не можу прийняти зміни до другого етапу, бо з відгуку не видно, що саме треба змінити. Уточніть, будь ласка, що саме змінити в другому етапі: дедлайн, обсяг робіт чи вимоги, адже зараз незрозуміло, яку версію етапу ви пропонуєте. Деталі можна надіслати завтра.",
+  "jury_notes": [],
+  "feedback": "A07 / change. З другим етапом у такому вигляді не встигнемо. Пишу з дороги, детальніше зможу завтра.",
+  "teacher_quote": "З другим етапом у такому вигляді не встигнемо"
+}

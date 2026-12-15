@@ -1,0 +1,48 @@
+{
+  "id": "ChironTest4-A02",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Distinguish the outcome \"insufficient documentation\" (the variable or response coding cannot be reconstructed from the available files) from \"the numbers disagree\" (the documentation is complete but the reproduced statistic differs from the published one), and give the student an example of each.",
+      "sections": [
+        "The outcome and its test",
+        "The rails",
+        "The eval set"
+      ],
+      "principles": [
+        "agreed_check",
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Adding named outcome categories with examples keeps the check on the published value and the student's own reasoning, and it uses the existing tolerance rule for numerical discrepancies rather than a new threshold.",
+      "evidence": {
+        "teacher_quote": "Please give the student an example of each outcome",
+        "proposal_quote": "No invented data to fill gaps when a variable is missing; the engine reports the gap instead"
+      }
+    },
+    {
+      "n": 2,
+      "request": "State what evidence the student must save for each outcome: for a documentation gap, the note naming the missing item and where it is described; for a numerical discrepancy, the reproduced numbers and the teacher's independent re-run that confirms it.",
+      "sections": [
+        "The hand-in",
+        "The outcome and its test"
+      ],
+      "principles": [
+        "agreed_check",
+        "own_ai_work"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "Specifying saved evidence for each outcome makes both kinds of negative result checkable without changing the test or allowing unverified claims.",
+      "evidence": {
+        "teacher_quote": "say what evidence should be saved",
+        "proposal_quote": "or the discrepancy must be real, confirmed by your own re-run"
+      }
+    }
+  ],
+  "to_chiron": "Revise the A02 brief. (1) Add a distinction between 'insufficient documentation' (a variable or coding cannot be reconstructed from the files) and 'the numbers disagree' (complete documentation, but the reproduced statistic differs from the published one), with one worked example of each. Point to the existing tolerance rule in test (1) for numerical discrepancies; do not add a new threshold. (2) For each outcome, state the evidence the student must save: for a documentation gap, a note naming the missing item and its location; for a numerical discrepancy, the reproduced numbers plus the teacher's independent re-run. Preserve the student's own choices, the clean-clone re-run, the held-out check, and the verification by hand in Jamovi or R.",
+  "to_teacher": "The A02 requests are accepted: the brief will distinguish 'insufficient documentation' from 'the numbers disagree', with an example of each and the evidence to save. The numerical-discrepancy case stays under the existing tolerance and independent re-run rule, with no new threshold. Your offer to prepare two complete input folders and one incomplete one fits this structure.",
+  "jury_notes": []
+}

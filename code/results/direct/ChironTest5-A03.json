@@ -1,0 +1,24 @@
+{
+  "id": "ChironTest5-A03",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Повернути завдання: не збігається з тим, що викладачка хотіла перевіряти в цій темі.",
+      "sections": [],
+      "principles": [],
+      "decision": "clarify",
+      "addressee": "teacher",
+      "reason": "The feedback rejects the task as misaligned with the teacher's intended check but does not say which learning goal or check she wants instead, so no specific edit can be made.",
+      "evidence": {
+        "teacher_quote": "не збігається з тим, що я хотіла перевіряти в цій темі",
+        "proposal_quote": ""
+      }
+    }
+  ],
+  "to_chiron": null,
+  "to_teacher": "Завдання A03 поки не можна доопрацювати, бо незрозуміло, що саме воно має перевіряти, тому змін ми не вносимо. Будь ласка, уточніть, яку навчальну мету або яку перевірку (наприклад, конкретну компетенцію чи тип завдання) ви хотіли б бачити в цій темі. Після обговорення на кафедрі надішліть, будь ласка, відповідь, і ми внесемо потрібні зміни.",
+  "jury_notes": [],
+  "feedback": "A03 | рішення: повернути | причина: не збігається з тим, що я хотіла перевіряти в цій темі. Потрібно ще обговорити на кафедрі.",
+  "teacher_quote": "рішення: повернути"
+}

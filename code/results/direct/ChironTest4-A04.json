@@ -1,0 +1,48 @@
+{
+  "id": "ChironTest4-A04",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Add a worked toy example showing which two label sets are compared in the split-half adjusted Rand index and how they are aligned on shared respondents.",
+      "sections": [
+        "agents_and_prompts",
+        "outcome_and_test"
+      ],
+      "principles": [
+        "agreed_check",
+        "rerunnable_system"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The proposal says the type finder re-clusters each half and matches solutions, but does not say how the two label sets refer to the same people, so an explanation can be added without touching the check.",
+      "evidence": {
+        "teacher_quote": "Whose labels am I comparing when I calculate the adjusted Rand index?",
+        "proposal_quote": "re-clusters each half, matches solutions, computes the adjusted Rand index"
+      }
+    },
+    {
+      "n": 2,
+      "request": "Explain, with a worked case, what a stability score just below the student's chosen threshold means for the verdict.",
+      "sections": [
+        "system",
+        "outcome_and_test"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The threshold is the student's choice and the verdict rule already exists, so adding an example of a below-threshold result only clarifies the stated check and leaves the student's decision intact.",
+      "evidence": {
+        "teacher_quote": "I'd also like to see what a score just below the student's chosen threshold would mean for the verdict.",
+        "proposal_quote": "under a stated stopping rule and stability threshold, or the verdict that there are none"
+      }
+    }
+  ],
+  "to_chiron": "- Item 1 (sections: agents_and_prompts, outcome_and_test): Add a worked toy example with ten respondents split into two sets of five, each clustered separately. Show which two label sets are compared in the split-half adjusted Rand index and how they are aligned on shared respondents. Preserve the agreed check and the rerunnable system.\n- Item 2 (sections: system, outcome_and_test): Add a worked case showing what a stability score just below the student's chosen threshold means for the verdict. The threshold stays the student's choice and the existing verdict rule stays unchanged. Preserve the agreed check.",
+  "to_teacher": "Both of your questions are accepted and will go to Chiron as revisions: a worked toy example showing which two label sets are compared in the adjusted Rand index and how they are aligned, and a worked case of a score just below the student's threshold and its verdict. Nothing is refused, and the threshold and the verdict rule stay as they are. The proposal is not approved for distribution until the revised version is reviewed.",
+  "jury_notes": [],
+  "feedback": "A04 / Empirical types — question in the margin\n\nI got stuck on “matches solutions”. Suppose I split ten respondents into two sets of five and cluster each set separately. I now have two lists of labels for entirely different people. Whose labels am I comparing when I calculate the adjusted Rand index? Could you walk me through one toy example, right down to the two columns I would put into the calculation? I’d also like to see what a score just below the student’s chosen threshold would mean for the verdict. I’m happy to leave the choice of algorithm to them.\n\nFor the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs.",
+  "teacher_quote": "Could you walk me through one toy example"
+}

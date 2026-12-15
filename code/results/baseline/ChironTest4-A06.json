@@ -1,0 +1,28 @@
+{
+  "id": "ChironTest4-A06",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Publish the entire bank with the replication outcomes on Monday, let teams develop against it, and have them report their best score on that same bank on Friday.",
+      "sections": [
+        "The held-out check",
+        "DATA",
+        "The eval set"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "refuse",
+      "addressee": "teacher",
+      "reason": "Publishing the outcomes and scoring on the same bank would let teams fit to the test cases, so the score would no longer show performance on unseen studies, which breaks the held-out check and the rule that the replication outcome of a test study stays out of the student's work.",
+      "evidence": {
+        "teacher_quote": "Could I publish the entire bank with the replication outcomes on Monday, let teams develop against it, and ask them to report their best score on that same bank on Friday?",
+        "proposal_quote": "The replication outcome of any study used as a test case"
+      }
+    }
+  ],
+  "to_chiron": null,
+  "to_teacher": "I can't accept publishing the full bank with outcomes and scoring teams on that same bank, because the score would then measure fitting to known answers rather than prediction on unseen studies (the held-out check in the brief). A workable alternative is to keep the 8 held-out studies hidden until the 2026-12-09 run and let teams tune only on the fitting set and their own eval set. With that arrangement, the only claim about a well-scoring team is that its rule predicts the studies it never saw.",
+  "jury_notes": []
+}

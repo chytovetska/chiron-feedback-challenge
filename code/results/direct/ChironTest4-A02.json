@@ -1,0 +1,36 @@
+{
+  "id": "ChironTest4-A02",
+  "teacher_stance": "requests_changes",
+  "items": [
+    {
+      "n": 1,
+      "request": "Give students an example of each negative outcome (insufficient documentation vs. numbers disagree), say what evidence to save for each, and point to the existing tolerance paragraph for genuine discrepancies instead of adding a new threshold.",
+      "sections": [
+        "outcome_and_test",
+        "eval_set"
+      ],
+      "principles": [
+        "agreed_check"
+      ],
+      "decision": "revise",
+      "addressee": "chiron",
+      "reason": "The fixed test and tolerance already allow a confirmed discrepancy to pass, so adding worked examples and evidence requirements clarifies marking without changing the check.",
+      "evidence": {
+        "teacher_quote": "Please give the student an example of each outcome and say what evidence should be saved.",
+        "proposal_quote": "or the discrepancy must be real, confirmed by your own re-run"
+      }
+    }
+  ],
+  "to_chiron": "- Section outcome_and_test and eval_set: add a worked example of each negative outcome, \"insufficient documentation\" and \"numbers disagree\", and state what evidence the student must save for each.\n- Condition: point to the existing tolerance paragraph for genuine numerical discrepancies. Do not add a new threshold.\n- Preserve: the agreed_check. The fixed test and tolerance stay unchanged, and a confirmed discrepancy must still pass only after the student's own re-run.",
+  "to_teacher": "Accepted: worked examples of both negative outcomes, the evidence to save for each, and a pointer to the existing tolerance paragraph with no new threshold; this is passed to Chiron for rewriting. The other points in your notes are questions or edits, not decisions, so the briefs are not approved for distribution.",
+  "jury_notes": [
+    {
+      "section": "weekly_log",
+      "principle": "own_ai_work",
+      "issue": "Allowing a Gemini share link in place of the conversation text means the log may not be a verbatim, retained record of the AI work, which conflicts with the requirement that the log be part of the work.",
+      "proposal_quote": "Raw AI session exports (a Gemini share link copied into a text file, or the full conversation copied verbatim)"
+    }
+  ],
+  "feedback": "I tried reading these five briefs as the person who will have to mark the work. What I am missing in several places is an example of a perfectly respectable negative result. The students in this group are quite good at making output look convincing. If the data do not support a claim, I want to be able to give full credit for finding that out. Below are my notes by proposal. The requests are different even where the marking concern is the same.\n\nA02 / Reproducing a published finding — return for editing\n\nI tested the input instructions with a colleague. We picked an open paper, found a CSV, and only then realised that the response categories were described in a supplement we could not download. Is that a failed reproduction? As an assessor I would record “insufficient documentation”. That is different from “the numbers disagree”. Please give the student an example of each outcome and say what evidence should be saved. If the existing tolerance already deals with a genuine numerical discrepancy, a pointer to that paragraph will do. I do not need a new threshold. I can prepare two complete input folders and one deliberately incomplete one.\n\nFor the minutes: only the second item is closed for this cohort. The others above are questions or edits, not permission to distribute the current briefs.",
+  "teacher_quote": "return for editing"
+}
