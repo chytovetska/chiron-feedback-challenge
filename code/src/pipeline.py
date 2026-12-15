@@ -28,7 +28,7 @@ def process(case_id: str, task_md: str, feedback_raw: str, mode: str, cut: bool,
     jury_on = str(load_config().get("jury", "on")).lower() in ("on", "true")
 
     with ThreadPoolExecutor(max_workers=3) as pool:
-        f_pillar = pool.submit(step, "pillar", lambda: run_pillar(task_md, struct, case_id if cut else None), PillarMap)
+        f_pillar = pool.submit(step, "pillar", lambda: run_pillar(task_md, struct, case_id if cut else None, fresh="pillar" in fresh), PillarMap)
         f_jury = pool.submit(step, "jury", lambda: run_jury(task_md, struct), JuryOut) if jury_on else None
         org = step("router", lambda: run_router(feedback_raw, struct, case_id, cut), OrgFeedback)
 

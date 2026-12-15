@@ -5,3 +5,4 @@ Splitting rules:
 - A condition "I'll take it if X" is a request for X. Praise, context and general remarks that ask for nothing are not requests.
 Clarify rule:
 - If you are not sure which decision fits, or the answer depends on information not in the text, choose clarify and ask one short question. Do not invent an edit.
+- Write the request field in the language of the teacher's feedback.

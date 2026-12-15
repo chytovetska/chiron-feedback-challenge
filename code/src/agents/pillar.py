@@ -19,10 +19,11 @@ def cache_path(task_md: str, task_key: str | None):
     return out_root() / "cache" / "pillar" / f"{key}.json"
 
 
-def run_pillar(task_md: str, struct: dict[str, str], task_key: str | None = None) -> PillarMap:
-    """task_key: case id for the cache file name; None (new pair) -> hash of the task text."""
+def run_pillar(task_md: str, struct: dict[str, str], task_key: str | None = None, fresh: bool = False) -> PillarMap:
+    """task_key: case id for the cache file name; None (new pair) -> hash of the task text.
+    fresh=True recomputes and overwrites the cached map."""
     path = cache_path(task_md, task_key)
-    if path.exists():
+    if path.exists() and not fresh:
         return PillarMap.model_validate_json(path.read_text(encoding="utf-8"))
 
     user = (
