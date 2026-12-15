@@ -2,7 +2,7 @@
 
 A teacher reads a task proposal written by Chiron and sends feedback. This system takes **one proposal + one feedback text**. It decides what happens to each request and writes the text for whoever acts next. The original assignment is in [task/README_KSE.md](task/README_KSE.md) and [task/INSTRUCTIONS.md](task/INSTRUCTIONS.md).
 
-**Video (≤ 2 min):** _link to be added_
+**Video (≤ 2 min):** https://drive.google.com/drive/folders/1sFSB3MbNp-SqSpOA9Tamu-TFP3IKmALk?usp=sharing
 
 ## What it does
 
