@@ -175,7 +175,7 @@ The refusal says which principle breaks and, where possible, suggests an accepta
 
 These are known errors from the eval (`code/eval/errors.md`):
 - **Extra items.** The Referee sometimes turns a remark into an extra request (T1-A04 "read the paper's code", T4-A06 general note about the bank).
-- **Revise vs clarify on borderline requests.** T5-A04: the label is clarify, the agent chose revise. T5-A06: one request was split into refuse + clarify.
+- **Under-asking (T5-A04, T5-A06 #2).** When key info is missing (does written defence replace the live check? how many students?), the model fills the gap with an assumption and picks revise instead of clarify. Both models, both runs. Fix: explicit check "does the decision depend on an assumption?" + few-shot clarify examples.
 - **The matcher in eval is itself an LLM.** It can mis-match; one known case is T5-A03 in baseline.
 - **Model variance.** Claude 5.5 runs at temperature 1, so a rerun can change a borderline decision.
 
