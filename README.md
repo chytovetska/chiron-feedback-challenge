@@ -176,6 +176,10 @@ These are known errors from the eval (`code/eval/errors.md`):
 - **Under-asking (T5-A04, T5-A06 #2).** When key info is missing (does written defence replace the live check? how many students?), the model fills the gap with an assumption and picks revise instead of clarify. Both models, both runs. Fix: explicit check "does the decision depend on an assumption?" + few-shot clarify examples.
 - **The matcher in eval is itself an LLM.** It can mis-match; one known case is T5-A03 in baseline.
 - **Model variance.** Claude 5.5 runs at temperature 1, so a rerun can change a borderline decision.
+- **Language.** The request field is sometimes in English instead of the feedback's language (T4-A06).
+- **Edge inputs.** Empty feedback and Cyrillic look-alike letters in task IDs broke the Router; both are now fixed in code.
+- **Hallucinated quotes.** Models sometimes return quotes that are not in the text; the code quote check catches them and triggers a retry.
+- **Stance boundary.** Decline vs clarify is ambiguous when the teacher's refusal is conditional (T5-A03).
 
 ## Limitations
 
