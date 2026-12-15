@@ -51,8 +51,14 @@ cp .env.example .env          # set ANTHROPIC_API_KEY (provider in config.yaml)
 
 # a new pair of texts
 .venv/bin/python run.py --task path/task.md --feedback path/feedback.txt --id ChironTest2-A07
+# one case from cases/index.json (prints the decision and both texts)
+.venv/bin/python run.py --cases ChironTest2-A07
+# a set of cases: full ids and/or course prefixes (ChironTest3 = all its cases)
+.venv/bin/python run.py --cases ChironTest2-A07 ChironTest4-A06 ChironTest3
 # all 25 cases from cases/index.json
 .venv/bin/python run.py --all
+# the single-prompt baseline takes the same ids
+.venv/bin/python baseline.py --id ChironTest2-A07 ChironTest4-A06
 # no API key: canned outputs
 LLM_PROVIDER=mock .venv/bin/python run.py --all
 ```
