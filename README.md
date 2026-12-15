@@ -1,6 +1,6 @@
 # Chiron feedback agent
 
-A teacher reads a task proposal written by Chiron and sends feedback. This system takes **one proposal + one feedback text**. It decides what happens to each request and writes the text for whoever acts next. The original assignment is in [README_KSE.md](README_KSE.md) and [INSTRUCTIONS.md](INSTRUCTIONS.md).
+A teacher reads a task proposal written by Chiron and sends feedback. This system takes **one proposal + one feedback text**. It decides what happens to each request and writes the text for whoever acts next. The original assignment is in [task/README_KSE.md](task/README_KSE.md) and [task/INSTRUCTIONS.md](task/INSTRUCTIONS.md).
 
 **Video (≤ 2 min):** _link to be added_
 
@@ -51,11 +51,11 @@ cp .env.example .env          # set ANTHROPIC_API_KEY (provider in config.yaml)
 
 # a new pair of texts
 .venv/bin/python run.py --task path/task.md --feedback path/feedback.txt --id ChironTest2-A07
-# one case from cases/index.json (prints the decision and both texts)
+# one case from task/cases/index.json (prints the decision and both texts)
 .venv/bin/python run.py --cases ChironTest2-A07
 # a set of cases: full ids and/or course prefixes (ChironTest3 = all its cases)
 .venv/bin/python run.py --cases ChironTest2-A07 ChironTest4-A06 ChironTest3
-# all 25 cases from cases/index.json
+# all 25 cases from task/cases/index.json
 .venv/bin/python run.py --all
 # the single-prompt baseline takes the same ids
 .venv/bin/python baseline.py --id ChironTest2-A07 ChironTest4-A06
@@ -156,7 +156,7 @@ Seconds per case, average / max, from the step files' write times in `runs/` (`c
 
 ## What the agent refuses
 
-The agent refuses a teacher's request when it would remove what makes the task a Chiron task (see [CHIRON.md](CHIRON.md)):
+The agent refuses a teacher's request when it would remove what makes the task a Chiron task (see [task/CHIRON.md](task/CHIRON.md)):
 - the open question;
 - a system that another person can re-run;
 - the agreed check on new data;
@@ -201,15 +201,14 @@ code/
   src/llm.py                        call_llm: provider-agnostic, JSON schema, retry, usage log
   labels.json                       labels for the 25 cases
   eval/                             eval_summary.csv, errors.md, process_errors.md, jury.md, synthetic cases + gold
-  results/<mode>/                   final outputs: direct, direct_sonnet_ref, baseline, baseline_sonnet, synthetic, smoke_minimal
+  results/<mode>/                   final outputs: direct, direct_sonnet_ref, baseline, baseline_sonnet, synthetic
   results/gemini_comparison/        early Gemini outputs on ChironTest1-A02, kept for comparison
-  scripts/                          usage.py (tokens and $), jury_eval.py, latency.py, dump_extractor.py
+  scripts/                          usage.py (tokens and $), jury_eval.py, latency.py
   tests/                            unittest, no API calls
   runs/<mode>/<id>/                 every step's output (local cache, not committed)
-README_KSE.md, INSTRUCTIONS.md, CHIRON.md, cases/   the original assignment
-architecture_v3.md, architecture_v4.md              design: v4 is the current pipeline, v3 the earlier version
-roadmap.md                          build plan in blocks 0-10
+task/                               the original assignment: README_KSE.md, INSTRUCTIONS.md, CHIRON.md, cases/ (+ lecture notes)
+architecture_v5.md                  current architecture
 dev_log.md                          engineering log + process errors (spotted by human / by AI)
 ai_logs/                            exports of the AI conversations used during development (see ai_logs/README.md)
-old/                                superseded material: early Gemini flash-lite test run, mock labels
+old/                                superseded material: architecture v3/v4, early Gemini flash-lite test run, mock labels
 ```

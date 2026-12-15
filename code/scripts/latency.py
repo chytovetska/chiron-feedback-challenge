@@ -14,7 +14,7 @@ import json
 from pathlib import Path
 
 CODE = Path(__file__).resolve().parents[1]
-IDS = [c["id"] for c in json.loads((CODE.parent / "cases/index.json").read_text())]
+IDS = [c["id"] for c in json.loads((CODE.parent / "task/cases/index.json").read_text())]
 
 
 def mt(folder: str, cid: str, step: str) -> float | None:

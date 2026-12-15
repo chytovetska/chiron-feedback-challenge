@@ -3,7 +3,7 @@
 Conversations with AI tools during development, so that decisions and checks can be traced.
 
 - **Claude Code**: exported sessions that built and evaluated the pipeline in `code/` (implementation, runs, eval, fixes).
-- **Project chat (Claude)**: the conversation used for architecture, labels review and planning (`architecture_v*.md`, `roadmap.md`).
+- **Project chat (Claude)**: the conversation used for architecture, labels review and planning (`architecture_v5.md`, earlier versions in `old/`).
 
 Before publishing, API keys and personal data (names, e-mail addresses) were removed from the exports. Keys were only ever kept in `code/.env`, which is not committed.
 

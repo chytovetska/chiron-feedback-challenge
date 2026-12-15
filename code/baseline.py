@@ -3,10 +3,10 @@ import argparse
 
 from src.llm import call_llm
 from src.schemas import Result, set_addressees
-from src.store import CODE_DIR, REPO_DIR, cached_step, load_case, load_index, save_result, write_summary
+from src.store import CODE_DIR, TASK_DIR, cached_step, load_case, load_index, save_result, write_summary
 
 PROMPT = (CODE_DIR / "prompts" / "baseline.md").read_text(encoding="utf-8")
-CHIRON = (REPO_DIR / "CHIRON.md").read_text(encoding="utf-8")
+CHIRON = (TASK_DIR / "CHIRON.md").read_text(encoding="utf-8")
 MODE = "baseline"
 
 

@@ -1,2 +1,8 @@
 .DS_Store
-cases/Claude outputs/
+task/cases/Claude outputs/
+
+# local-only dev files (temporary during development)
+roadmap.md
+code/check_struct.py
+code/scripts/dump_extractor.py
+code/results/smoke_minimal/

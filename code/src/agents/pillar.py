@@ -7,11 +7,11 @@ from src.llm import call_llm
 from src.principles import PRINCIPLES, principles_legend
 from src.schemas import PillarMap
 from src.sections import SECTION_KEYS, format_struct
-from src.store import REPO_DIR, out_root
+from src.store import TASK_DIR, out_root
 from src.text import is_verbatim
 
 PROMPT = load_prompt("pillar")
-CHIRON = (REPO_DIR / "CHIRON.md").read_text(encoding="utf-8")
+CHIRON = (TASK_DIR / "CHIRON.md").read_text(encoding="utf-8")
 
 
 def cache_path(task_md: str, task_key: str | None):

@@ -8,7 +8,8 @@ from pydantic import BaseModel
 
 CODE_DIR = Path(__file__).resolve().parent.parent
 REPO_DIR = CODE_DIR.parent
-CASES_INDEX = REPO_DIR / "cases" / "index.json"
+TASK_DIR = REPO_DIR / "task"            # the assignment: CHIRON.md, INSTRUCTIONS.md, cases/
+CASES_INDEX = TASK_DIR / "cases" / "index.json"  # paths inside are relative to TASK_DIR
 
 
 def out_root() -> Path:
@@ -29,8 +30,8 @@ def load_case(case_id: str) -> dict:
         if c["id"] == case_id:
             return {
                 "id": c["id"],
-                "task": (REPO_DIR / c["assignment"]).read_text(encoding="utf-8"),
-                "feedback": (REPO_DIR / c["feedback"]).read_text(encoding="utf-8"),
+                "task": (TASK_DIR / c["assignment"]).read_text(encoding="utf-8"),
+                "feedback": (TASK_DIR / c["feedback"]).read_text(encoding="utf-8"),
             }
     raise KeyError(f"case not found: {case_id}")
 

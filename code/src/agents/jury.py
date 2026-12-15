@@ -5,11 +5,11 @@ from src.llm import call_llm
 from src.principles import principles_legend
 from src.schemas import JuryOut
 from src.sections import SECTION_KEYS, format_struct
-from src.store import REPO_DIR
+from src.store import TASK_DIR
 from src.text import is_verbatim
 
 PROMPT = load_prompt("jury").replace("{principles}", principles_legend())
-CHIRON = (REPO_DIR / "CHIRON.md").read_text(encoding="utf-8")
+CHIRON = (TASK_DIR / "CHIRON.md").read_text(encoding="utf-8")
 
 
 def run_jury(task_md: str, struct: dict[str, str]) -> JuryOut:

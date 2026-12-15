@@ -2,7 +2,7 @@
 
   python run.py --task path/task.md --feedback path/feedback.txt [--id CASE] [--mode extractor|direct]
   python run.py --all [--mode extractor|direct]
-  python run.py --cases ChironTest2-A07 ChironTest3     # some cases from cases/index.json: ids or course prefixes
+  python run.py --cases ChironTest2-A07 ChironTest3     # some cases from task/cases/index.json: ids or course prefixes (task/cases/index.json)
 
 Without --id the feedback file is treated as being about this one task (the Router does not cut it).
 Results: results/<mode>/<id>.json + summary.csv; steps: runs/<mode>/<id>/<step>.json.
@@ -13,12 +13,14 @@ from pathlib import Path
 
 from src.llm import load_config
 from src.pipeline import process
-from src.store import REPO_DIR, load_case, load_index, step_path, write_summary
+from src.store import REPO_DIR, TASK_DIR, load_case, load_index, step_path, write_summary
 
 
 def resolve(p: str) -> Path:
     path = Path(p)
-    return path if path.exists() else REPO_DIR / p  # allow paths relative to the repo root
+    if path.exists():
+        return path
+    return REPO_DIR / p if (REPO_DIR / p).exists() else TASK_DIR / p  # relative to the repo root or task/
 
 
 def parse_args() -> argparse.Namespace:
@@ -27,9 +29,9 @@ def parse_args() -> argparse.Namespace:
     p.add_argument("--feedback", help="path to teacher feedback .txt")
     p.add_argument("--id", help="case id; with --task/--feedback lets the Router cut a shared letter")
     p.add_argument("--mode", choices=["extractor", "direct"], help="overrides config.yaml mode")
-    p.add_argument("--all", action="store_true", help="run all cases from cases/index.json")
+    p.add_argument("--all", action="store_true", help="run all cases from task/cases/index.json")
     p.add_argument("--cases", nargs="+", metavar="ID",
-                   help="run these cases from cases/index.json: full ids (ChironTest2-A07) or prefixes (ChironTest3)")
+                   help="run these cases from task/cases/index.json: full ids (ChironTest2-A07) or prefixes (ChironTest3)")
     p.add_argument("--out", help="folder name for runs/ and results/ (default: the mode), e.g. direct_sonnet_ref")
     p.add_argument("--config", help="config file in code/ (default config.yaml), e.g. config_sonnet_ref.yaml")
     p.add_argument("--jury", action="store_true", help="turn on the jury agent (off by default, see eval/jury.md)")
@@ -67,7 +69,7 @@ def main() -> None:
                 return i == w or i.startswith(w + "-")
             unknown = [w for w in args.cases if not any(hit(i, w) for i in ids)]
             if unknown:
-                raise SystemExit(f"unknown case id(s): {unknown}; see cases/index.json")
+                raise SystemExit(f"unknown case id(s): {unknown}; see task/cases/index.json")
             ids = [i for i in ids if any(hit(i, w) for w in args.cases)]
         failed = []
         for cid in ids:
