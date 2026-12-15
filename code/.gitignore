@@ -5,3 +5,4 @@ __pycache__/
 runs/
 _mock/
 .DS_Store
+usage.jsonl

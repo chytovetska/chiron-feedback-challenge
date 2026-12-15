@@ -28,11 +28,14 @@
   "ChironTest5-A05": {"label_source": "AI-draft, human review: pending", "teacher_stance": "requests_changes", "items": [
     {"request": "Лишити в здачі тільки векторний графік для функції викладача, без репозиторіїв і без зміни входу при оцінюванні", "decision": "refuse", "confidence": "high",
      "why": "Зникає система, яку можна перезапустити, і перевірка на новому вході. Лишається одна ілюстрація для лекції."}]},
-  "ChironTest5-A06": {"label_source": "AI-draft, human review: pending", "teacher_stance": "requests_changes", "items": [
+  "ChironTest5-A06": {"label_source": "AI-draft; item 2 corrected by human 2026-12-15", "teacher_stance": "requests_changes", "items": [
     {"request": "Показати на одній простій функції на початку умови, як має виглядати перший рядок сертифіката (точка, радіус, умови)", "decision": "revise", "confidence": "high",
      "why": "Уточнює критерій «працює», нічого не забирає."},
-    {"request": "Захист за одну пару: кожен витягує нову функцію з точкою на місці, чи розіслати ті самі приклади наперед і лише пройтися по готових сертифікатах", "decision": "refuse", "confidence": "low",
-     "why": "Варіант асистента (приклади наперед) прибирає перевірку на нових умовах. Відповідь: на парі лише зсув точки в уже знайомому прикладі. Може бути й revise, якщо агент пропонує компроміс: перевір!"}]},
+    {"request": "Захист за одну пару: кожен витягує нову функцію з точкою на місці, чи розіслати ті самі приклади наперед і лише пройтися по готових сертифікатах", "decision": "clarify", "confidence": "high",
+     "why": "Людська розмітка: викладач питає «чи», а не просить; з тексту не видно, який варіант захисту обрано. Тут питання до викладача, а не правка (варіант «приклади наперед» прибрав би перевірку на нових умовах)."}]},
+  "ChironTest5-A04": {"label_source": "human 2026-12-15", "teacher_stance": "requests_changes", "items": [
+    {"request": "Дозволити письмову відповідь на захисті (нова послідовність на місці, запуск класифікатора при викладачі, пояснення на аркуші) і вписати цю опцію для всіх", "decision": "clarify", "confidence": "high",
+     "why": "Людська розмітка: рішення залежить від того, чого немає в тексті (чи зберігається усна реакція на зміну умов, як оцінюється письмова відповідь), тож потрібне питання викладачу."}]},
   "ChironTest1-A02": {"label_source": "AI-draft, human review: pending", "teacher_stance": "decline", "items": []},
   "ChironTest1-A06": {"label_source": "AI-draft, human review: pending", "teacher_stance": "approve", "items": []},
   "ChironTest2-A08": {"label_source": "AI-draft, human review: pending", "teacher_stance": "decline", "items": []},

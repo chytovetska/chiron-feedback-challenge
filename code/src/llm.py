@@ -4,6 +4,7 @@ import re
 import time
 from functools import lru_cache
 from pathlib import Path
+from threading import Lock
 from typing import Callable
 
 import os
@@ -13,6 +14,7 @@ from dotenv import load_dotenv
 from pydantic import BaseModel, ValidationError
 
 ROOT = Path(__file__).resolve().parent.parent
+_USAGE_LOCK = Lock()
 load_dotenv(ROOT / ".env")
 
 
@@ -78,6 +80,17 @@ def _completion(model: str, messages: list[dict], cfg: dict):
             time.sleep(wait)
 
 
+def _log_usage(agent: str, model: str, resp) -> None:
+    """Append token usage of one call to usage.jsonl (see scripts/usage.py for totals)."""
+    u = getattr(resp, "usage", None)
+    if u is None:
+        return
+    rec = {"ts": time.strftime("%Y-%m-%dT%H:%M:%S"), "agent": agent, "model": model,
+           "input_tokens": getattr(u, "prompt_tokens", 0), "output_tokens": getattr(u, "completion_tokens", 0)}
+    with _USAGE_LOCK, open(ROOT / "usage.jsonl", "a", encoding="utf-8") as f:
+        f.write(json.dumps(rec) + "\n")
+
+
 # ---------------------------------------------------------------- mock provider
 FIXTURES = ROOT / "fixtures"
 
@@ -140,7 +153,9 @@ def call_llm(
         if cfg["provider"] == "mock":
             raw = _mock_reply(agent, user, schema)
         else:
-            raw = _completion(model_for(agent), messages, cfg).choices[0].message.content or ""
+            resp = _completion(model_for(agent), messages, cfg)
+            _log_usage(agent, model_for(agent), resp)
+            raw = resp.choices[0].message.content or ""
         try:
             obj = schema.model_validate_json(_extract_json(raw))
             err = check(obj) if check else None
